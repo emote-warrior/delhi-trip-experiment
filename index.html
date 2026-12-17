@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi public transport dashboard</title>
+<meta name="description" content="Delhi's bus, metro, Namo Bharat and surveyed IPT network from the Transport Stack open data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title-block">
+    <h1>Delhi public transport dashboard</h1>
+    <p class="question" id="tab-question">Where do buses, metro, Namo Bharat and surveyed IPT run, and how often?</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Dashboard tabs">
+    <button role="tab" class="tab" data-tab="network" aria-selected="true">1 Network</button>
+    <button role="tab" class="tab" data-tab="coverage" aria-selected="false" disabled title="In preparation">2 Coverage and last mile</button>
+    <button role="tab" class="tab" data-tab="gates" aria-selected="false" disabled title="In preparation">3 Metro gate access</button>
+    <button role="tab" class="tab" data-tab="journeys" aria-selected="false" disabled title="In preparation">4 Neighbourhood to neighbourhood</button>
+    <button role="tab" class="tab" data-tab="actual" aria-selected="false" disabled title="In preparation">5 Schedule against actual</button>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel" id="panel" aria-label="About this map">
+    <div class="search">
+      <label for="search-box" class="label">Find a stop or station</label>
+      <input id="search-box" type="search" list="search-list" placeholder="Type a name, for example Kashmere Gate" autocomplete="off">
+      <datalist id="search-list"></datalist>
+    </div>
+    <details open class="box" id="box-how"><summary>How to use</summary><div class="box-body"></div></details>
+    <details open class="box" id="box-legend"><summary>Legend</summary><div class="box-body"></div></details>
+    <details class="box" id="box-method"><summary>Method</summary><div class="box-body"></div></details>
+    <details class="box" id="box-assumptions"><summary>Assumptions</summary><div class="box-body"></div></details>
+    <details class="box" id="box-limitations"><summary>Limitations</summary><div class="box-body"></div></details>
+    <details class="box" id="box-sources"><summary>Notes and sources</summary><div class="box-body"></div></details>
+  </aside>
+
+  <section class="map-wrap">
+    <div id="map" role="region" aria-label="Map"></div>
+    <button class="map-clear" id="map-clear" type="button" title="Clear the selection on this map">✕ Clear selection</button>
+    <article class="card" id="card" hidden aria-live="polite">
+      <button class="card-close" id="card-close" aria-label="Close card">×</button>
+      <div class="card-body" id="card-body"></div>
+    </article>
+    <div class="loading" id="loading">Loading the network…</div>
+    <footer class="caption" id="caption"></footer>
+  </section>
+</main>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="data/bus_routes.js"></script>
+<script src="data/bus_stops.js"></script>
+<script src="data/metro.js"></script>
+<script src="data/namo_bharat.js"></script>
+<script src="data/ipt.js"></script>
+<script src="js/frame.js"></script>
+<script src="js/tab_network.js"></script>
+<script src="data/coverage.js"></script>
+<script src="js/tab_coverage.js"></script>
+<script src="data/gates.js"></script>
+<script src="js/tab_gates.js"></script>
+<script src="data/journeys_index.js"></script>
+<script src="js/tab_journeys.js"></script>
+</body>
+</html>
