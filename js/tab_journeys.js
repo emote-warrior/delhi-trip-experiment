@@ -235,8 +235,9 @@
       (p.range ? `<p class="note">Cab fares vary from ${rs(p.range[0])} to ${rs(p.range[1])} with demand.</p>` : "");
   }
   // one option block: the summary line always; route and charts once opened (click anywhere on it)
-  function block(p, key, tag, note) {
-    const open = S.open === key;
+  function block(p, key, tag, note, idx) {
+    // a merged top block also stays open when the kept key was one of the picks it now stands for
+    const open = S.open === key || (idx != null && S.open != null && S.open[0] !== "o" && S.keyIdx[S.open] === idx);
     const cost = p.range ? `${rs(p.cost)}<span class="note"> (${rs(p.range[0])} to ${rs(p.range[1])})</span>` : rs(p.cost);
     const sub = p.g === "pt" ? `${X.classes[p.cls]}${p.a.mode !== "walk" || p.e.mode !== "walk" ? ` · ${[p.a, p.e].filter((x) => x.mode !== "walk").map((x) => MODE[x.mode].lbl.toLowerCase()).join(" and ")} for the first or last mile` : ""}` : GROUP[p.g];
     return `<div class="jr-block${open ? " on" : ""}" data-k="${key}" role="button" tabindex="0" aria-expanded="${open}">` +
@@ -276,11 +277,25 @@
       const v = vot();
       const iG = v > 0 ? ops.reduce((bi, p, i) => (gen(p) < gen(ops[bi]) - 1e-9 || (Math.abs(gen(p) - gen(ops[bi])) < 1e-9 && p.tot < ops[bi].tot) ? i : bi), 0) : -1;
       const fareTag = v > 0 ? "Cheapest (fare only)" : "Cheapest";
-      const blocks = [["cheap", 0, fareTag, ""]];
-      if (iG >= 0) blocks.push(["gen", iG, "Cheapest with time cost", iG === 0 ? `Same option as ${fareTag.toLowerCase()}.` : ""]);
-      blocks.push(["fast", iF, "Shortest time", iF === 0 ? `Same option as ${fareTag.toLowerCase()}, listed apart because it is picked on time, not fare.` : (iF === iG ? "Same option as cheapest with time cost." : "")]);
-      S.keyIdx = Object.fromEntries(blocks.map(([k, i]) => [k, i]));
-      html += `<h3>Options (click one for the route and its breakup)</h3>` + blocks.map(([k, i, t, n]) => block(ops[i], k, t, n)).join("");
+      // One block per distinct option: when the cheapest by fare, the cheapest with time cost and the
+      // shortest are the same journey, they share a block whose label names every reason it is picked.
+      const picks = [["cheap", 0, fareTag]];
+      if (iG >= 0) picks.push(["gen", iG, "Cheapest with time cost"]);
+      picks.push(["fast", iF, "Shortest time"]);
+      const blocks = [];
+      picks.forEach(([k, i, t]) => {
+        const b = blocks.find((x) => x[1] === i);
+        if (b) b[2].push(t); else blocks.push([k, i, [t]]);
+      });
+      const and = (a) => (a.length < 2 ? a[0] : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+      S.keyIdx = Object.fromEntries(picks.map(([k, i]) => [k, i]));
+      html += `<h3>Options (click one for the route and its breakup)</h3>` + blocks.map(([k, i, tags]) => {
+        const ks = picks.filter((x) => x[1] === i).map((x) => x[0]).join(" ");
+        const tag = { "cheap gen fast": "Cheapest and shortest", "cheap gen": "Cheapest, with or without time cost", "cheap fast": v > 0 ? "Cheapest (fare only) and shortest" : "Cheapest and shortest", "gen fast": "Cheapest with time cost and shortest" }[ks] || tags[0];
+        const what = ops[i].title.replace(/ [\d.]+ k?m$/, "").toLowerCase();
+        const note = tags.length > 1 ? `${and(tags.map((t, n) => (n ? t.toLowerCase() : t)))} are ${tags.length === 2 ? "both" : "all"} the same option here: ${what}.` : "";
+        return block(ops[i], k, tag, note, i);
+      }).join("");
       const shown = new Set(blocks.map((x) => x[1]));
       const rest = ops.map((p, i) => [p, i]).filter(([, i]) => !shown.has(i));
       if (rest.length) {
@@ -301,7 +316,7 @@
     DASH.showCard(html);
     bindActs();
     document.querySelectorAll("#card-body .jr-block").forEach((b) => {
-      const go = () => { S.open = S.open === b.dataset.k ? null : b.dataset.k; pairCard(); };
+      const go = () => { S.open = b.classList.contains("on") ? null : b.dataset.k; pairCard(); };
       b.addEventListener("click", (e) => { if (!e.target.closest(".jr-body")) go(); });
       b.addEventListener("keydown", (e) => { if (e.target === b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(); } });
     });
