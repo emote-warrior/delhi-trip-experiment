@@ -393,7 +393,7 @@
       // an open block by road (own vehicle, cab, auto, e-rickshaw, walk): its road path is drawn in colour, the bus and metro options in grey
       if (oi >= 0 && ops[oi] && ops[oi].g !== "pt") roadI = oi;
     }
-    html += `<p class="note small">One person, one way. The map draws the open option in colour (by road for private transport, cabs and autos) and the fastest bus and metro journeys in grey.</p>` +
+    html += `<p class="note small">One person, one way. The map draws the open option in colour (by road for private transport, cabs and autos) and the fastest bus and metro journeys in grey. Click any route on the map to open it here.</p>` +
       `<p><button class="chip" data-act="swap">Swap direction</button> <button class="chip" data-act="orig">Back to origin</button> <button class="chip" data-act="new">New origin</button></p>`;
     DASH.showCard(html);
     bindActs();
@@ -407,12 +407,23 @@
       const five = topPT(ops);
       if (roadI >= 0) {
         const o = S.o, d = S.d, hex = MODE[ops[roadI].mode].hex;
-        loadRoads(o, () => { if (S.o === o && S.d === d) drawPaths(five.map((i) => ops[i]), { coords: roadLine(o, d), hex }); });
+        loadRoads(o, () => { if (S.o === o && S.d === d) drawPaths(five.map((i) => ops[i]), { coords: roadLine(o, d), hex, i: roadI }, five); });
         return;
       }
       const order = primary != null && primary >= 0 ? [primary, ...five.filter((i) => ops[i].k !== ops[primary].k).slice(0, 4)] : five;
-      drawPaths(order.map((i) => ops[i]));
+      drawPaths(order.map((i) => ops[i]), null, order);
     } else clearPath();
+  }
+  // open an option from the map: its own top block if it has one, else its block under "Other options"
+  function openOpt(i) {
+    const ki = S.keyIdx || {}, priv = PRIV.has(S.ops[i].mode);
+    const key = Object.keys(ki).find((k) => ki[k] === i || (priv && PRIV.has(S.ops[ki[k]].mode))) || "o" + i;
+    S.open = key; pairCard();
+    const b = document.querySelector(`#card-body .jr-block[data-k="${key}"]`);
+    if (!b) return;
+    const more = b.closest("details"); if (more) more.open = true;
+    const card = document.getElementById("card"); if (card.classList.contains("folded")) document.getElementById("card-min").click();
+    b.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   function setDep(i) {
     S.di = Math.max(0, Math.min(X.deps.length - 1, i));
@@ -458,14 +469,16 @@
     if (fromStop) cs = cs.slice().reverse();
     return cs;
   }
-  function drawPaths(list, road) {
+  function drawPaths(list, road, idx) {
     const m = DASH.map; if (!m.getSource("jr_path")) return;
     if (!list.length && !road) return clearPath();
     const o = locById.get(S.o), d = locById.get(S.d), feats = [], pts = [];
-    const ln = (coords, k, r) => feats.push({ type: "Feature", properties: { k, r }, geometry: { type: "LineString", coordinates: coords } });
-    if (road) feats.push({ type: "Feature", properties: { k: "road", r: 0, c: road.hex }, geometry: { type: "LineString", coordinates: road.coords } });
+    let oi = -1;
+    const ln = (coords, k, r) => feats.push({ type: "Feature", properties: { k, r, i: oi }, geometry: { type: "LineString", coordinates: coords } });
+    if (road) feats.push({ type: "Feature", properties: { k: "road", r: 0, c: road.hex, i: road.i }, geometry: { type: "LineString", coordinates: road.coords } });
     list.forEach((p, r0) => {
       const r = road ? r0 + 1 : r0;
+      oi = idx ? idx[r0] : -1;
       const first = p.legs[0][1], last = p.legs[p.legs.length - 1][2];
       if (sxy(first)) ln(roadPath(o, first, p.a.mode, false), p.a.mode === "walk" ? "walk" : "ride", r);
       p.legs.forEach((l, i) => {
@@ -525,7 +538,7 @@
     legendHtml, toolsHtml,
     how: `<ul><li>Click a neighbourhood to start there, then click where you want to go.</li>
       <li>The card shows the cheapest and the fastest ways. Click any option for its legs and its breakup of distance, time and cost.</li>
-      <li>The map draws the open option in colour: its bus and metro route, or its road route for private transport, cabs and autos. The fastest bus and metro journeys are in grey.</li>
+      <li>The map draws the open option in colour: its bus and metro route, or its road route for private transport, cabs and autos. The fastest bus and metro journeys are in grey; click one on the map to open it on the card.</li>
       <li>Set the time, fares and your income at the top right of the map.</li></ul>`,
     method: `<ul><li>Each of the ${num(X.loc.length)} localities has one start and end point, in its built-up area.</li>
       <li>Bus and metro journeys are found from the timetables for every 15 minutes from 6 am to 11 pm, with up to three vehicles.</li>
@@ -576,16 +589,21 @@
         paint: { "line-color": MODE.erick.hex, "line-width": 3.5 } });
       map.addLayer({ id: "jr-path-walk", type: "line", source: "jr_path", filter: ["all", r0, ["==", ["get", "k"], "walk"]], layout: { "line-join": "round" },
         paint: { "line-color": "#1b1d1f", "line-width": 2.5, "line-dasharray": [1.5, 1.2] } });
+      // a wide invisible line over every drawn journey, so a grey route can be clicked to open its option
+      map.addLayer({ id: "jr-hit", type: "line", source: "jr_path", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#000", "line-width": 16, "line-opacity": 0.01 } });
       map.addLayer({ id: "jr-pstops", type: "circle", source: "jr_pstops", paint: { "circle-radius": 5, "circle-color": "#fff", "circle-stroke-color": "#1b1d1f", "circle-stroke-width": 2 } });
 
-      DASH.hover(["jr-pstops", "jr-fill"], (f, id) => {
+      DASH.hover(["jr-fill", "jr-hit", "jr-pstops"], (f, id) => {
         if (id === "jr-pstops") return f.properties.n;
+        if (id === "jr-hit") { const p = S.ops && S.ops[+f.properties.i]; return p ? `${PRIV.has(p.mode) ? "Private transport" : p.title}, ${dur(p.tot)}: click to open` : ""; }
         const d = +f.properties.id, n = f.properties.n;
         if (S.o == null) return `${n}: click to start here`;
         if (d === S.o) return `${n} (start)`;
         return `${n}: click to go here`;
       });
-      DASH.click(["jr-fill"], (f) => { const id = +f.properties.id; if (S.o == null) setOrigin(id); else setDest(id); });
+      DASH.click(["jr-hit", "jr-fill"], (f, id) => {
+        if (id === "jr-hit") { if (S.d != null && +f.properties.i >= 0) openOpt(+f.properties.i); return; }
+        const id2 = +f.properties.id; if (S.o == null) setOrigin(id2); else setDest(id2); });
       DASH.setSearch(X.loc.map(([id, n]) => ({ group: "Neighbourhoods", label: n, go: () => (S.o == null ? setOrigin(id) : setDest(id)) })).sort((a, b) => a.label.localeCompare(b.label)));
     },
     afterFill() {
