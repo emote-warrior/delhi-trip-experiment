@@ -106,11 +106,13 @@
     }
   }
   let seq = 0;
+  const STN_ICON = ["case", ["==", ["get", "sys"], "Namo Bharat"], ["case", ["==", ["get", "net"], 1], "ic-nb", "ic-nb-x"], ["case", ["==", ["get", "net"], 1], "ic-metro", "ic-metro-x"]];
+  const GATE_SIZE = ["interpolate", ["linear"], ["zoom"], 12, 0.32, 17, 0.5], GATE_BIG = ["interpolate", ["linear"], ["zoom"], 12, 0.5, 17, 0.75];
   // the gate markers swell twice while the map waits on them, so the eye finds them before the walks appear
   function pulseGates(token) {
-    const m = DASH.map, base = ["interpolate", ["linear"], ["zoom"], 12, 4, 17, 8], big = ["interpolate", ["linear"], ["zoom"], 12, 7, 17, 13];
-    [700, 1000, 1300, 1600].forEach((t, i) => setTimeout(() => { if (token === seq && m.getLayer("gt-origins")) m.setPaintProperty("gt-origins", "circle-radius", i % 2 ? base : big); }, t));
-    setTimeout(() => { if (m.getLayer("gt-origins")) m.setPaintProperty("gt-origins", "circle-radius", base); }, 1700);
+    const m = DASH.map;
+    [700, 1000, 1300, 1600].forEach((t, i) => setTimeout(() => { if (token === seq && m.getLayer("gt-origins")) m.setLayoutProperty("gt-origins", "icon-size", i % 2 ? GATE_SIZE : GATE_BIG); }, t));
+    setTimeout(() => { if (m.getLayer("gt-origins")) m.setLayoutProperty("gt-origins", "icon-size", GATE_SIZE); }, 1700);
   }
   // After a click the rail lines fade to a washed-out tint so the walks stand out; stations stay as they are.
   function fadeLines(on) {
@@ -119,6 +121,12 @@
       if (!m.getLayer(id)) return;
       m.setPaintProperty(id, "line-opacity", on ? 0.14 : 0.45);
     });
+    // the other stations turn to their grey icon and fade, so the chosen station and its gates stand out
+    if (m.getLayer("gt-stations")) {
+      const nb = ["==", ["get", "sys"], "Namo Bharat"], grey = ["case", nb, "ic-nb-x", "ic-metro-x"];
+      m.setLayoutProperty("gt-stations", "icon-image", on && sel != null ? ["case", ["==", ["get", "id"], sel], STN_ICON, grey] : STN_ICON);
+      m.setPaintProperty("gt-stations", "icon-opacity", on && sel != null ? ["case", ["==", ["get", "id"], sel], 1, 0.45] : 1);
+    }
   }
   function styleSelStop() {
     const m = DASH.map;
@@ -178,7 +186,7 @@
       `<p class="gt-keyline">${GROUP.map((g, i) => (tot[i] > 0 ? `<span><i style="background:${g.hex}"></i>${g.n} ${Math.round((tot[i] / tot.reduce((a, b) => a + b, 0)) * 100)}%</span>` : "")).join("")}</p>` +
       `<h3>Bus stops reached, nearest first</h3>` +
       `<table class="cov-table gt-table"><thead><tr><th>Bus stop, gate and road types</th><th>Walk</th><th>Buses an hour, 8 to 10 am${DASH.ib("Average timetabled departures an hour at that stop between 8 and 10 am, all routes.")}</th></tr></thead><tbody>${rows}</tbody></table>` +
-      `<p class="note small">Shortest walk on the road network at 4.5 km/h. Buses an hour is the average of 8 to 9 am and 9 to 10 am in the bus timetable (v32), all routes at that stop. Stops on opposite sides of a road are listed separately. Click a stop to light up its walk. Walks start at the gates (white markers G1, G2 and so on, joined to the station symbol by a dashed line); at big stations these can be a few hundred metres from the symbol.</p>`);
+      `<p class="note small">Shortest walk on the road network at 4.5 km/h. Buses an hour is the average of 8 to 9 am and 9 to 10 am in the bus timetable (v32), all routes at that stop. Stops on opposite sides of a road are listed separately. Click a stop to light up its walk. Walks start at the gates (entry and exit icons G1, G2 and so on, joined to the station symbol by a dashed line); at big stations these can be a few hundred metres from the symbol.</p>`);
     document.querySelectorAll("#card-body tr[data-stop]").forEach((tr) => {
       tr.querySelector(".gt-stop").addEventListener("click", () => selectStop(tr.dataset.stop, false));
     });
@@ -193,7 +201,7 @@
     <div class="lg-group" data-g="walk"><div class="lg-head"><label class="lg-main"><span class="lg-name">Walking paths, by road type</span></label>
       <span class="lg-strip">${GROUP.slice(0, 4).map((g) => `<i style="background:${g.hex}"></i>`).join("")}</span><button type="button" class="lg-exp" aria-expanded="false">▸</button></div>
       <div class="lg-items" hidden>${GROUP.map((g, i) => `<div class="lg-row"><span></span><span class="sw ${i === 4 ? "sw-dash" : "sw-line"}" style="border-color:${g.hex};border-top-width:${i === 4 ? 2 : 4}px"></span><span>${esc(g.lbl)}</span></div>`).join("")}
-      <div class="lg-row"><span></span><span class="sw sw-dot" style="background:#1b1d1f;border:2px solid #fff;box-shadow:0 0 0 1px #1b1d1f"></span><span>Gate a walk starts from</span></div>
+      <div class="lg-row"><span></span><span class="sw sw-ic">${window.ICONS ? ICONS.tag("gate", 16) : ""}</span><span>Station gate (entry and exit) a walk starts from, labelled G1, G2 and so on; a dashed line joins it to its station</span></div>
       <div class="lg-row"><span></span><span class="sw sw-dot" style="background:#0b5563;border:2px solid #fff;box-shadow:0 0 0 1px #0b5563"></span><span>Bus stop within 1 km</span></div>
       <p class="note">${shareLine()}</p></div></div>
     ${DASH.legend([
@@ -212,7 +220,7 @@
     legendHtml,
     searchOrder: ["Metro stations", "Namo Bharat stations"],
     how: `<ul><li>Click a metro or Namo Bharat station, or search for one.</li>
-      <li>The map first zooms in on the station's gates (white markers G1, G2 and so on, joined to the station by dashed lines). It then draws the shortest walk from those gates to every bus stop within 1 km. Colours show the type of road.</li>
+      <li>The map first zooms in on the station's gates (entry and exit icons labelled G1, G2 and so on, joined to the station by dashed lines), and the other stations turn grey. It then draws the shortest walk from those gates to every bus stop within 1 km. Colours show the type of road.</li>
       <li>The card lists the stops, nearest first. Click a stop to light up its walk.</li></ul>`,
     method: `<ul><li>Walks follow the road network from the station's gates (or the station point where no gate is known) to each bus stop within 1 km.</li>
       <li>Each stop keeps the gate with the shortest walk. Walk time is at 4.5 km/h.</li>
@@ -273,16 +281,16 @@
       map.addLayer({ id: "gt-reached-hl", type: "circle", source: "gt_reached", filter: ["==", ["get", "id"], "__none__"],
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 7, 17, 11], "circle-color": "#0b5563", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
       map.addLayer({ id: "gt-stations", type: "symbol", source: "gt_stations",
-        layout: { "icon-image": ["case", ["==", ["get", "sys"], "Namo Bharat"], ["case", ["==", ["get", "net"], 1], "ic-nb", "ic-nb-x"], ["case", ["==", ["get", "net"], 1], "ic-metro", "ic-metro-x"]],
+        layout: { "icon-image": STN_ICON,
                   "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.3, 16, 0.6], "icon-allow-overlap": true, "icon-ignore-placement": true } });
       map.addLayer({ id: "gt-stations-hl", type: "circle", source: "gt_stations", filter: ["==", ["get", "id"], "__none__"],
         paint: { "circle-radius": z(6, 12), "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#0b5563", "circle-stroke-width": 3 } });
       map.addLayer({ id: "gt-gate-links", type: "line", source: "gt_origins", filter: ["==", ["get", "link"], 1],
         paint: { "line-color": "#1b1d1f", "line-width": 1.5, "line-dasharray": [2, 2], "line-opacity": 0.7 } });
-      map.addLayer({ id: "gt-origins", type: "circle", source: "gt_origins", filter: ["!=", ["get", "link"], 1],
-        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 4, 17, 8], "circle-color": "#fff", "circle-stroke-color": "#1b1d1f", "circle-stroke-width": 2.5 } });
+      map.addLayer({ id: "gt-origins", type: "symbol", source: "gt_origins", filter: ["all", ["!=", ["get", "link"], 1], ["!=", ["get", "g"], ""]],
+        layout: { "icon-image": "ic-gate", "icon-size": GATE_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true } });
       map.addLayer({ id: "gt-gate-labels", type: "symbol", source: "gt_origins", minzoom: 13.5, filter: ["!=", ["get", "g"], ""],
-        layout: { "text-field": ["get", "g"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, -1.1], "text-anchor": "bottom", "text-allow-overlap": true },
+        layout: { "text-field": ["get", "g"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0.9, 0], "text-anchor": "left", "text-allow-overlap": true },
         paint: { "text-color": "#1b1d1f", "text-halo-color": "#fff", "text-halo-width": 2 } });
       map.addLayer({ id: "gt-labels", type: "symbol", source: "gt_stations", minzoom: 12.5,
         layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-optional": true },
