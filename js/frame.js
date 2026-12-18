@@ -72,6 +72,60 @@
     });
   }
 
+  /* ---------------- side panel: thin bar when folded, sections in the reader's order ---------------- */
+  const SVG = {
+    search: '<circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>',
+    legend: '<rect x="4" y="5" width="4" height="4" rx="1"/><rect x="4" y="15" width="4" height="4" rx="1"/><path d="M11 7h9M11 17h9"/>',
+    how: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/><path d="M12 17.5v.1"/>',
+    method: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/>',
+    assumptions: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    limitations: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/>',
+    sources: '<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h8"/>',
+  };
+  const SEC = { "box-legend": ["legend", "Legend"], "box-how": ["how", "How to use"], "box-method": ["method", "Method"],
+    "box-assumptions": ["assumptions", "Assumptions"], "box-limitations": ["limitations", "Limitations"], "box-sources": ["sources", "Notes and sources"] };
+  function panelSections(setPanel) {
+    const panel = $("panel"), rail = $("rail");
+    const boxes = () => [...panel.querySelectorAll("details.box")];
+    const KEY = "dash-panel-order";
+    try {   // the reader's own order, kept between visits
+      const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+      saved.forEach((id) => { const b = $(id); if (b) panel.appendChild(b); });
+    } catch (e) { /* storage off: default order */ }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(boxes().map((b) => b.id))); } catch (e) { /* ignore */ } };
+    const drawRail = () => {
+      rail.innerHTML = `<button type="button" data-go="search" title="Find" aria-label="Find"><svg viewBox="0 0 24 24">${SVG.search}</svg></button>` +
+        boxes().map((b) => `<button type="button" data-go="${b.id}" title="${SEC[b.id][1]}" aria-label="${SEC[b.id][1]}"><svg viewBox="0 0 24 24">${SVG[SEC[b.id][0]]}</svg></button>`).join("");
+    };
+    drawRail();
+    // folded: anywhere on the bar reopens the panel as it was; an icon opens that section alone
+    panel.addEventListener("click", (e) => {
+      if (!$("layout").classList.contains("panel-off")) return;
+      const b = e.target.closest("[data-go]");
+      if (b) {
+        if (b.dataset.go === "search") setTimeout(() => $("search-box").focus(), 230);
+        else boxes().forEach((x) => { x.open = x.id === b.dataset.go; });
+      }
+      setPanel(false);
+      if (b && b.dataset.go !== "search") setTimeout(() => $(b.dataset.go).scrollIntoView({ block: "start", behavior: "smooth" }), 240);
+    });
+    // drag a section's title to move it; Alt + arrow keys on a title do the same
+    let drag = null;
+    boxes().forEach((b) => {
+      const sm = b.querySelector("summary"); sm.draggable = true; sm.title = "Click to open or close. Drag to move this section.";
+      sm.addEventListener("dragstart", (e) => { drag = b; b.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", b.id); });
+      sm.addEventListener("dragend", () => { if (drag) drag.classList.remove("dragging"); boxes().forEach((x) => x.classList.remove("drop-before")); drag = null; });
+      b.addEventListener("dragover", (e) => { if (!drag || drag === b) return; e.preventDefault(); boxes().forEach((x) => x.classList.toggle("drop-before", x === b)); });
+      b.addEventListener("drop", (e) => { if (!drag || drag === b) return; e.preventDefault(); b.before(drag); b.classList.remove("drop-before"); save(); drawRail(); });
+      sm.addEventListener("keydown", (e) => {
+        if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+        e.preventDefault(); const all = boxes(), i = all.indexOf(b);
+        if (e.key === "ArrowUp" && i > 0) all[i - 1].before(b); else if (e.key === "ArrowDown" && i < all.length - 1) all[i + 1].after(b);
+        sm.focus(); save(); drawRail();
+      });
+    });
+  }
+
   /* ---------------- search with results grouped by kind ---------------- */
   const search = { items: [], shown: [], active: -1 };
   function renderSearch(q) {
@@ -103,8 +157,104 @@
     it.go();
   }
 
+  /* ---------------- what each figure on a card means ----------------
+     DASH.dl(rows) draws label / value rows; a row's third item, or this glossary, adds an (i) button. */
+  const INFO = {
+    "Routes through stop": "How many bus routes have timetabled trips that stop here. A route number running both ways counts once.",
+    "Buses a day": "Timetabled bus departures from this stop on a weekday, all routes and both directions added up (bus timetable v32).",
+    "Buses an hour, 8 to 10 am": "Average timetabled departures in an hour between 8 and 10 am, all routes at this stop together.",
+    "First bus": "Earliest timetabled departure from this stop. Times after midnight carry “+1 day”.",
+    "Last bus": "Latest timetabled departure from this stop. Times after midnight carry “+1 day”.",
+    "Fare stage": "Whether the timetable marks this stop as a fare stage, where the bus fare steps up. “Not marked” can also mean the operator did not mark stages.",
+    "Operator": "The bus operator named in the timetable.",
+    "Trips a day (this direction)": "Timetabled trips on a weekday in the direction shown. The other direction is a separate route on the map.",
+    "First departure": "Earliest timetabled departure from the first stop.",
+    "Last departure": "Latest timetabled departure from the first stop.",
+    "Trip time in timetable": "Scheduled time from the first stop to the last. Real trips are often slower; see the journeys tab for live speeds.",
+    "Length": "Length along the route's drawn path on the map.",
+    "Timetable speed": "Length divided by the timetabled trip time, so the average speed the timetable assumes, stops included.",
+    "Fare stages marked": "Whether the timetable marks the stops where the fare steps up.",
+    "Trains a weekday (all lines, both ways)": "Timetabled train departures from this station on a weekday, every line and direction added up.",
+    "Trains a weekday (this direction)": "Timetabled trains on a weekday from the first station, in the direction shown.",
+    "First train": "Earliest timetabled train at this station.",
+    "Last train": "Latest timetabled train at this station. Times after midnight carry “+1 day”.",
+    "Station type": "Elevated, underground or at grade, as listed by DMRC.",
+    "Interchange": "Whether you can change between metro lines inside this station.",
+    "Lifts": "Number of lifts in the DMRC station file.",
+    "Gates on the map": "Entry and exit gates placed on the map from the DMRC gate sheet, after cleaning out wrong points.",
+    "Parking: cycles": "Cycle parking spaces in the DMRC parking file.",
+    "Parking: two-wheelers": "Two-wheeler parking spaces in the DMRC parking file.",
+    "Parking: cars": "Car parking spaces in the DMRC parking file.",
+    "Stretch": "The new stretch of line this station is on.",
+    "Status, Dec 2026": "Open or not yet open, from government announcements up to December 2026.",
+    "Opened": "Date the stretch opened to passengers.",
+    "Trains": "Whether this station has trains in the published timetable.",
+    "Trains a day (both ways)": "Timetabled trains a day at this station, both directions added up.",
+    "Trains a day (one direction)": "Timetabled trains a day in one direction.",
+    "Length in the timetable": "Length of the part of the corridor that has trains in the published timetable.",
+    "Type": "Whether this is a station, a depot (where trains are kept and serviced), or both.",
+    "Hours": "First and last vehicle the survey saw on this route.",
+    "Typical gap between vehicles": "Usual wait between one vehicle and the next on this route, from the survey.",
+    "Stops": "Number of stops on the route.",
+    "Trip time": "Typical time from one end of the route to the other, from the survey.",
+    "Modes": "Kinds of shared vehicle seen at this stop, such as shared autos or e-rickshaws.",
+    "Leads to": "The road or place the gate opens onto, from the DMRC gate sheet.",
+    "Distance from station point": "Straight-line distance from the gate to the station's point on the map.",
+    "Area": "Area of the locality or sub-locality.",
+    "Main MCD ward": "The Municipal Corporation of Delhi ward that covers most of this locality.",
+    "Middle walk to": "Median walking distance on the road network: half of the locality's area is closer than this to the nearest stop or station of the kind chosen on the map.",
+    "Bus stops inside": "Bus stops in the timetable that lie inside the locality.",
+    "Metro gates and stations inside": "Metro gates, or station points where no gate is known, inside the locality.",
+    "Walks start from": "Where the walks are measured from: the station's usable gates, or its point on the map when no gate is known.",
+    "Bus stops within a 1 km walk": "Bus stops you can reach on foot within 1 km of a gate, along roads, not as the crow flies.",
+    "Nearest bus stop": "The bus stop with the shortest walk from any gate, at 4.5 km/h.",
+    "Bus routes at these stops": "Different bus routes that stop at any of the bus stops within the 1 km walk.",
+  };
+  function ib(text) {
+    return text ? `<button type="button" class="ib" aria-expanded="false" aria-label="What this means" title="What this means" data-info="${esc(text)}">i</button>` : "";
+  }
+  function infoFor(k) {
+    if (INFO[k]) return INFO[k];
+    return k.startsWith("Middle walk to") ? INFO["Middle walk to"] : "";
+  }
+  function dl(rows) {
+    return `<dl>${rows.filter(Boolean).map(([k, v, info]) => `<dt>${esc(k)}${ib(info === undefined ? infoFor(k) : info)}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  }
+  // open or close the explanation under the row (or heading) that holds an (i) button
+  function toggleInfo(btn) {
+    if (btn._it) { btn._it.remove(); btn._it = null; btn.setAttribute("aria-expanded", "false"); return; }
+    const host = btn.closest("dt, h3, h2, th, summary, .jr-chart-h, .jr-tag, li, p") || btn.parentElement;
+    let el;
+    if (host.tagName === "DT") { el = document.createElement("div"); el.className = "it"; host.nextElementSibling.after(el); }
+    else { el = document.createElement("p"); el.className = "it-block"; (host.tagName === "TH" ? host.closest("table") : host.closest(".jr-chart-h") || host).after(el); }
+    el.textContent = btn.dataset.info; btn._it = el; btn.setAttribute("aria-expanded", "true");
+  }
+
+  /* ---------------- back button: sub-selections made from a card ---------------- */
+  const nav = { stack: [], busy: false };
+  function setBack() {
+    const b = $("card-back"); if (!b) return;
+    b.hidden = !nav.stack.length; $("card").classList.toggle("has-back", nav.stack.length > 0);
+    if (nav.stack.length) b.title = "Back to " + nav.stack[nav.stack.length - 1].label;
+  }
+
   const DASH = {
-    esc, time, num, map: null, legend, HOME,
+    esc, time, num, map: null, legend, HOME, dl, ib, INFO,
+    // From a card, open a card for one of its parts (a route of a stop, a sub-locality of a locality).
+    // parent re-draws the card we came from; Back returns to it with the map selection it had.
+    sub(parent, child) {
+      const h = document.querySelector("#card-body h2");
+      nav.stack.push({ fn: parent, label: h ? h.textContent : "the previous card" });
+      nav.busy = true; try { child(); } finally { nav.busy = false; }
+      setBack();
+    },
+    // for a card drawn later (after its data loads): set the trail it should get when it appears
+    trailNext(list) { nav.stack = list; nav.keep = true; setBack(); },
+    back() {
+      const it = nav.stack.pop(); if (!it) return;
+      nav.busy = true; try { it.fn(); } finally { nav.busy = false; }
+      setBack();
+    },
     register(tab) { tabs[tab.id] = tab; },
     current: null,
 
@@ -113,7 +263,12 @@
       const card = $("card"), body = $("card-body"), was = !card.hidden;
       const top = card.scrollTop, open = new Set();
       if (was) body.querySelectorAll("details").forEach((d) => { const k = d.dataset.k || (d.querySelector("summary") || {}).textContent; if (d.open) open.add(k); });
+      const oldH = was ? (body.querySelector("h2") || {}).textContent : null;
       body.innerHTML = html; card.hidden = false;
+      // a new card from the map or search starts a fresh trail; redrawing the same card keeps it
+      if (nav.keep) nav.keep = false;
+      else if (!nav.busy && (body.querySelector("h2") || {}).textContent !== oldH) nav.stack = [];
+      setBack();
       if (was) {
         body.querySelectorAll("details").forEach((d) => { const k = d.dataset.k || (d.querySelector("summary") || {}).textContent; if (open.has(k)) d.open = true; });
         card.scrollTop = top;
@@ -121,11 +276,11 @@
     },
     // Clear every selection on the current view: card, highlights and (where a tab has one) its origin.
     clear() {
-      $("card").hidden = true; const t = tabs[DASH.current];
+      $("card").hidden = true; nav.stack = []; setBack(); const t = tabs[DASH.current];
       if (t) { if (t.onClear) t.onClear(); else if (t.onCardClose) t.onCardClose(); }
       $("search-box").value = "";
     },
-    hideCard() { $("card").hidden = true; const t = tabs[DASH.current]; if (t && t.onCardClose) t.onCardClose(); },
+    hideCard() { $("card").hidden = true; nav.stack = []; setBack(); const t = tabs[DASH.current]; if (t && t.onCardClose) t.onCardClose(); },
     // padding that keeps a fitted shape clear of the card and the map tools
     pad() {
       if (window.innerWidth < 900) return 40;
@@ -244,6 +399,9 @@
       $("card-min").setAttribute("aria-label", on ? "Open the card" : "Fold the card");
     });
     $("map-clear").addEventListener("click", DASH.clear);
+    $("card-back").addEventListener("click", DASH.back);
+    $("card").addEventListener("scroll", () => $("card").classList.toggle("scrolled", $("card").scrollTop > 4), { passive: true });
+    document.addEventListener("click", (e) => { const b = e.target.closest(".ib"); if (b) { e.preventDefault(); e.stopPropagation(); toggleInfo(b); } }, true);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") DASH.hideCard(); });
 
     // search box
@@ -264,15 +422,16 @@
     list.addEventListener("mousedown", (e) => { const li = e.target.closest("[data-i]"); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
     box.addEventListener("blur", () => setTimeout(() => { list.hidden = true; }, 150));
 
-    // collapsible side panel
-    $("panel-toggle").addEventListener("click", () => {
-      const hide = !$("layout").classList.contains("panel-off");
+    // collapsible side panel: folds to a thin bar of section shortcuts
+    const setPanel = (hide) => {
       $("layout").classList.toggle("panel-off", hide);
       $("panel-toggle").setAttribute("aria-expanded", String(!hide));
       $("panel-toggle").textContent = hide ? "›" : "‹";
-      $("panel-toggle").title = hide ? "Show the side panel" : "Hide the side panel";
+      $("panel-toggle").title = hide ? "Show the side panel" : "Fold the side panel to a bar";
       setTimeout(() => map.resize(), 220);
-    });
+    };
+    $("panel-toggle").addEventListener("click", () => setPanel(!$("layout").classList.contains("panel-off")));
+    panelSections(setPanel);
 
     // links to sections anywhere in the text (href="#coverage" and so on)
     window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (tabs[id]) DASH.show(id); });

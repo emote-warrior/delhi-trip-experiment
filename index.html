@@ -28,7 +28,9 @@
 
 <main class="layout" id="layout">
   <aside class="panel" id="panel" aria-label="About this map">
-    <div class="search" id="search">
+    <nav class="rail" id="rail" aria-label="Side panel sections"></nav>
+    <p class="panel-hint" id="panel-hint">Drag a section by its title to change the order. Fold the panel with ‹ to keep a thin bar of shortcuts.</p>
+    <div class="search box-search" id="search">
       <label for="search-box" class="label">Find a stop or station</label>
       <input id="search-box" type="search" role="combobox" aria-expanded="false" aria-controls="search-list" aria-autocomplete="list"
              placeholder="Type a name, for example Kashmere Gate" autocomplete="off">
@@ -48,8 +50,11 @@
     <button class="map-clear" id="map-clear" type="button" title="Clear the selection on this map">✕ Clear selection</button>
     <div class="map-tools" id="map-tools" hidden></div>
     <article class="card" id="card" hidden aria-live="polite">
-      <button class="card-close" id="card-close" aria-label="Close card">×</button>
-      <button class="card-min" id="card-min" aria-label="Fold the card" aria-expanded="true" title="Fold or open the card">–</button>
+      <div class="card-tools" id="card-tools"><div class="card-tools-box">
+        <button class="card-back" id="card-back" type="button" hidden title="Back to the previous card">‹ Back</button>
+        <button class="card-min" id="card-min" type="button" aria-label="Fold the card" aria-expanded="true" title="Fold or open the card">–</button>
+        <button class="card-close" id="card-close" type="button" aria-label="Close card" title="Close the card">×</button>
+      </div></div>
       <div class="card-body" id="card-body"></div>
     </article>
     <div class="loading" id="loading">Loading the network…</div>

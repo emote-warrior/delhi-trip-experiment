@@ -46,19 +46,20 @@
   const surveyed = () => `<p class="note"><span class="tag tag-sur">Surveyed</span> by the ${SURVEY}. Published on Transport Stack.</p>`;
   const ic = (k) => (window.ICONS ? ICONS.tag(k, 18) : "");
 
-  function lineChip(name) {
+  function lineChip(name, link) {
     const key = lineKey(name), c = LINE_HEX[key] || "#888";
     const label = key === "ORANGE" ? "Airport Express" : key.charAt(0) + key.slice(1).toLowerCase();
-    return `<span class="chip" style="background:${c}22;border-left:4px solid ${c};border-radius:3px">${esc(label)}${key === "RAPID" ? " Metro" : " Line"}</span>`;
+    const tag = link ? "button" : "span";
+    return `<${tag} class="chip"${link ? ` data-lk="${esc(key)}" title="Open this line"` : ""} style="background:${c}22;border-left:4px solid ${c};border-radius:3px">${esc(label)}${key === "RAPID" ? " Metro" : " Line"}</${tag}>`;
   }
   function bars(h) {
     if (!h) return "";
     const max = Math.max(...h, 1);
-    return `<h3>Buses per hour through the day</h3><div class="bars" aria-label="Buses per hour">` +
+    return `<h3>Buses per hour through the day${DASH.ib("Timetabled departures from this stop in each clock hour of a weekday, all routes. The darker bars are 8 to 10 am.")}</h3><div class="bars" aria-label="Buses per hour">` +
       h.map((v, i) => `<div class="${i === 8 || i === 9 ? "pk" : ""}" style="height:${(v / max) * 100}%" title="${String(i).padStart(2, "0")}:00 to ${String(i + 1).padStart(2, "0")}:00: ${v} buses"></div>`).join("") +
       `</div><div class="bars-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span></div>`;
   }
-  const dl = (rows) => `<dl>${rows.filter(Boolean).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const dl = DASH.dl;
   const cap = (s) => (s ? String(s).charAt(0).toUpperCase() + String(s).slice(1).toLowerCase() : s);
 
   /* ---------------- selection: bring the chosen routes and stops forward, grey the rest ---------------- */
@@ -132,7 +133,7 @@
     if (p.lc) flags.push("This stop is more than 300 m from the routes that call here, so its place in the timetable may be wrong.");
     if (!p.dl) flags.push("This stop is outside Delhi.");
     DASH.showCard(`<p class="kind">${ic("bus")} Bus stop</p><h2>${esc(p.n)}</h2>` + flags.map((f) => `<p class="flag">${esc(f)}</p>`).join("") +
-      dl([["Routes", num(p.nr)], ["Buses a day", num(p.td)], ["Buses an hour, 8 to 10 am", num(p.pk)],
+      dl([["Routes through stop", num(p.nr)], ["Buses a day", num(p.td)], ["Buses an hour, 8 to 10 am", num(p.pk)],
           ["First bus", time(p.f)], ["Last bus", time(p.l)], ["Fare stage", p.fs ? "Yes" : "Not marked"]]) +
       bars(typeof p.h === "string" ? JSON.parse(p.h) : p.h) +
       `<h3>Routes (orange on the map; click one to see it alone)</h3><div class="chips">` +
@@ -140,7 +141,7 @@
       declared("Bus timetable (DTC and cluster buses, v32), counted over one day in both directions."));
     document.querySelectorAll("#card-body [data-route]").forEach((b) => b.addEventListener("click", () => {
       const f = N.bus_routes.features.find((x) => x.properties.n === b.dataset.route);
-      if (f) busRouteCard(f.properties);
+      if (f) DASH.sub(() => busStopCard(p), () => busRouteCard(f.properties));
     }));
   }
   function busRouteCard(p) {
@@ -155,7 +156,7 @@
   function metroStationCard(p) {
     const lines = (p.ln || "").split(",").filter((s) => s.trim());
     selectMetro(lines.map(lineKey), false);
-    DASH.showCard(`<p class="kind">${ic(p.ic ? p.ic.replace("ic-", "") : "metro")} Metro station</p><h2>${esc(p.n)}</h2><div class="chips">${lines.map(lineChip).join("")}</div>` +
+    DASH.showCard(`<p class="kind">${ic(p.ic ? p.ic.replace("ic-", "") : "metro")} Metro station</p><h2>${esc(p.n)}</h2><div class="chips">${lines.map((l) => lineChip(l, true)).join("")}</div>` +
       (p.also ? `<p class="flag">Also served by the ${esc(p.also)}, which is not in the timetable yet.</p>` : "") +
       dl([["Trains a weekday (all lines, both ways)", num(p.t)], ["First train", time(p.f)], ["Last train", time(p.l)],
           ["Station type", esc(cap(p.ty) || "not given")], ["Interchange", p.ix === "Y" ? "Yes" : "No"],
@@ -164,6 +165,10 @@
           ["Parking: cars", p.pk == null ? "not given" : num(p.pk)]]) +
       (p.pf && p.pf !== "timetable" ? `<p class="note">Station point corrected from the DMRC gate sheet.</p>` : "") +
       declared("DMRC timetable (to Dec 31 2025), DMRC parking and lift files."));
+    document.querySelectorAll("#card-body [data-lk]").forEach((b) => b.addEventListener("click", () => {
+      const f = N.metro.lines.features.find((x) => x.properties.lk === b.dataset.lk);
+      if (f) DASH.sub(() => metroStationCard(p), () => metroLineCard(f.properties));
+    }));
   }
   function addedStationCard(p) {
     selectMetro([lineKey(p.line)], false);
@@ -208,11 +213,12 @@
     const ids = String(p.r || "").split("|").filter(Boolean);
     if (ids.length) selectIPT(ids);
     const rs = N.ipt.routes.features.filter((f) => ids.includes(f.properties.id)).map((f) => f.properties);
-    DASH.showCard(`<p class="kind">${ic("ipt")} IPT stop</p><h2>${esc(p.n)}</h2>` + dl([["Modes", esc(p.m)], ["Routes", num(p.nr)]]) +
+    DASH.showCard(`<p class="kind">${ic("ipt")} IPT stop</p><h2>${esc(p.n)}</h2>` + dl([["Modes", esc(p.m)], ["Routes through stop", num(p.nr)]]) +
       (rs.length ? `<h3>Routes (click one to see it alone)</h3><div class="chips">${rs.map((r) => `<button class="chip" data-ipt="${esc(r.id)}">${esc(r.m)} from ${esc(r.hub)}</button>`).join("")}</div>` : "") +
       surveyed());
     document.querySelectorAll("#card-body [data-ipt]").forEach((b) => b.addEventListener("click", () => {
-      const f = N.ipt.routes.features.find((x) => x.properties.id === b.dataset.ipt); if (f) iptRouteCard(f.properties);
+      const f = N.ipt.routes.features.find((x) => x.properties.id === b.dataset.ipt);
+      if (f) DASH.sub(() => iptStopCard(p), () => iptRouteCard(f.properties));
     }));
   }
   function gateCard(p) {

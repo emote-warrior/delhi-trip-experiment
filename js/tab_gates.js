@@ -25,7 +25,7 @@
   const mins = (m) => Math.max(1, Math.round(m / SPEED));
   const metres = (m) => (m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.round(m / 10) * 10} m`);
   const sysName = (s) => (s.sys === "Namo Bharat" ? "Namo Bharat station" : "Metro station");
-  const dl = (rows) => `<dl>${rows.filter(Boolean).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const dl = DASH.dl;
 
   function lineChips(ln) {
     return String(ln || "").split(",").map((x) => x.trim()).filter(Boolean).map((name) => {
@@ -142,11 +142,11 @@
           ["Bus stops within a 1 km walk", `${num(s.p.length)} (${num(in500)} within 500 m)`],
           ["Nearest bus stop", `${esc((stops.get(near[0]) || { properties: {} }).properties.n || near[0])}, ${metres(near[2])} (${mins(near[2])} min)`],
           ["Bus routes at these stops", num(allRoutes.size)]]) +
-      `<h3>Road types walked along (all ${s.p.length} walks)</h3>${stack(tot)}` +
+      `<h3>Road types walked along (all ${s.p.length} walks)${DASH.ib("Share of the walking metres, over every walk from the gates to the bus stops, by the type of road walked along (TomTom road class).")}</h3>${stack(tot)}` +
       `<p class="gt-keyline">${GROUP.map((g, i) => (tot[i] > 0 ? `<span><i style="background:${g.hex}"></i>${g.n} ${Math.round((tot[i] / tot.reduce((a, b) => a + b, 0)) * 100)}%</span>` : "")).join("")}</p>` +
       `<h3>Bus stops reached, nearest first</h3>` +
-      `<table class="cov-table gt-table"><thead><tr><th>Bus stop, gate and road types</th><th>Walk</th><th>Buses an hour, 8 to 10 am</th></tr></thead><tbody>${rows}</tbody></table>` +
-      `<p class="note">Shortest walk on the road network at 4.5 km/h. Buses an hour is the average of 8 to 9 am and 9 to 10 am in the bus timetable (v32), all routes at that stop. Stops on opposite sides of a road are listed separately. Click a stop to light up its walk.</p>`);
+      `<table class="cov-table gt-table"><thead><tr><th>Bus stop, gate and road types</th><th>Walk</th><th>Buses an hour, 8 to 10 am${DASH.ib("Average timetabled departures an hour at that stop between 8 and 10 am, all routes.")}</th></tr></thead><tbody>${rows}</tbody></table>` +
+      `<p class="note small">Shortest walk on the road network at 4.5 km/h. Buses an hour is the average of 8 to 9 am and 9 to 10 am in the bus timetable (v32), all routes at that stop. Stops on opposite sides of a road are listed separately. Click a stop to light up its walk.</p>`);
     document.querySelectorAll("#card-body tr[data-stop]").forEach((tr) => {
       tr.querySelector(".gt-stop").addEventListener("click", () => selectStop(tr.dataset.stop, false));
     });

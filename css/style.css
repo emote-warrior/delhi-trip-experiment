@@ -37,8 +37,19 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 
 /* Body */
 .layout { flex: 1; display: grid; grid-template-columns: var(--panel-w) 1fr; min-height: 0; transition: grid-template-columns .2s ease; }
-.layout.panel-off { grid-template-columns: 0 1fr; }
-.layout.panel-off .panel { padding: 0; border: 0; overflow: hidden; }
+.layout.panel-off { grid-template-columns: 44px 1fr; }
+.layout.panel-off .panel { padding: 0; overflow: hidden; cursor: pointer; }
+.layout.panel-off .panel > :not(.rail) { display: none; }
+/* thin bar of section shortcuts when the panel is folded */
+.rail { display: none; }
+.layout.panel-off .rail { display: flex; flex-direction: column; align-items: center; gap: var(--s1); padding-top: var(--s3); height: 100%; }
+.rail button { width: 34px; height: 34px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.rail button:hover, .rail button:focus-visible { background: var(--accent-soft); color: var(--accent); }
+.rail svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.panel-hint { font-size: 0.75rem; color: var(--ink-2); margin: 0 0 var(--s3); padding: var(--s1) var(--s2); background: #fff; border: 1px dashed var(--rule); border-radius: 4px; }
+.box.dragging { opacity: .4; }
+.box.drop-before { box-shadow: 0 -3px 0 var(--accent); }
+.box summary { user-select: none; }
 .panel { background: var(--panel); border-right: 1px solid var(--rule); overflow-y: auto; padding: var(--s4) var(--s5) var(--s6); }
 .map-wrap { position: relative; min-height: 0; }
 #map { position: absolute; inset: 0; }
@@ -71,6 +82,7 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 .box-body h3 { font-size: 0.9375rem; margin: var(--s3) 0 var(--s1); }
 .box-body a, .card a { color: var(--accent); font-weight: 700; }
 .note { font-size: 0.8125rem; color: var(--ink-2); }
+.card .note.small, .card .jr-fine { font-size: 0.6875rem; line-height: 1.35; color: #6b7177; }
 
 /* Legend: one main switch per mode, folded by default */
 .lg-group { margin-bottom: var(--s2); border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
@@ -124,12 +136,24 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 /* Card */
 .card { position: absolute; top: calc(16px + var(--tools-h)); right: var(--s4); width: 420px; max-height: calc(100% - 48px - var(--tools-h)); overflow-y: auto;
         background: #fff; border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: var(--s4) var(--s4) var(--s3); z-index: 3; }
-.card-min { position: absolute; top: var(--s2); right: 44px; width: 32px; height: 32px; border: 0; background: none; font-size: 1.25rem; cursor: pointer; color: var(--ink-2); }
+/* fold, close and back stay in reach: a sticky strip at the top of the card, boxed once the card scrolls */
+.card-tools { position: sticky; top: 4px; height: 0; z-index: 6; margin: -8px -8px 0 0; }
+.card-tools-box { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid transparent; border-radius: 6px; transition: background .15s, box-shadow .15s; }
+.card.scrolled .card-tools-box { background: #fff; border-color: var(--rule); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.card-min, .card-close { width: 32px; height: 32px; border: 0; background: none; font-size: 1.25rem; cursor: pointer; color: var(--ink-2); border-radius: 4px; }
+.card-min:hover, .card-close:hover, .card-back:hover { background: var(--accent-soft); color: var(--accent); }
+.card-back { height: 28px; border: 1px solid var(--rule); background: #fff; border-radius: 14px; padding: 0 var(--s2); font: inherit; font-size: 0.8125rem; font-weight: 700; color: var(--accent); cursor: pointer; margin-right: var(--s1); }
 .card.folded { max-height: 96px; overflow: hidden; }
 .card.folded #card-body > :not(.kind):not(h2) { display: none; }
-.card-close { position: absolute; top: var(--s2); right: var(--s2); width: 32px; height: 32px; border: 0; background: none; font-size: 1.25rem; cursor: pointer; color: var(--ink-2); }
 .card .kind { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 var(--s1); display: flex; align-items: center; gap: 6px; }
 .card h2 { font-size: 1.25rem; line-height: 1.2; margin: 0 76px var(--s3) 0; }
+.card.has-back h2, .card.has-back .kind { margin-right: 150px; }
+/* (i) buttons: what a figure means, shown under its row */
+.ib { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 4px; padding: 0; vertical-align: 1px;
+  border: 1px solid #9aa0a6; border-radius: 50%; background: #fff; color: var(--ink-2); font: italic 700 10px/1 Georgia, serif; cursor: pointer; }
+.ib:hover, .ib[aria-expanded="true"] { border-color: var(--accent); color: #fff; background: var(--accent); }
+.card dl .it { grid-column: 1 / -1; margin: -2px 0 var(--s1); padding: var(--s1) var(--s2); background: var(--panel); border-left: 3px solid var(--accent); font-size: 0.75rem; color: var(--ink-2); font-weight: 400; text-align: left; }
+.card p.it-block { margin: 0 0 var(--s2); padding: var(--s1) var(--s2); background: var(--panel); border-left: 3px solid var(--accent); font-size: 0.75rem; color: var(--ink-2); }
 .card dl { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s1) var(--s3); margin: 0 0 var(--s3); font-size: 0.9375rem; }
 .card dt { color: var(--ink-2); }
 .card dd { margin: 0; text-align: right; font-weight: 700; }
@@ -164,6 +188,7 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
   .card { left: var(--s2); right: var(--s2); width: auto; top: auto; bottom: var(--s2); max-height: 55%; }
   .map-tools { left: 50px; right: 10px; top: 52px; max-width: none; justify-content: flex-start; }
   .panel-toggle { display: none; }
+  .panel-hint { display: none; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; }
   .tab { white-space: nowrap; }
   .nav-wrap { align-items: stretch; width: 100%; }

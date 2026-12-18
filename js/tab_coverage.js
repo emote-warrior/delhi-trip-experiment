@@ -36,15 +36,15 @@
   }
   function bandTable(p) {
     const s = shares(p, set);
-    return `<table class="cov-table"><thead><tr><th>Walk to ${esc(SETS[set].short)}</th><th>Last-mile mode</th><th>Area</th></tr></thead><tbody>` +
+    return `<table class="cov-table"><thead><tr><th>Walk to ${esc(SETS[set].short)}${DASH.ib("Walking distance on the road network from each 35 m square of the area to the nearest stop or station of the kind chosen on the map.")}</th><th>Last-mile mode${DASH.ib("The way most people would likely cover that distance, by the rule set for this study: walk up to 500 m, e-rickshaw to 1 km, e-rickshaw, auto, Gramin Sewa or cab to 2 km, and auto, Gramin Sewa or cab beyond.")}</th><th>Area${DASH.ib("Share of the area in each walking band.")}</th></tr></thead><tbody>` +
       s.map((v, i) => `<tr><td><span class="cov-key" style="background:${BAND[i].hex}"></span>${BAND[i].lbl}</td><td>${BAND[i].mode}</td><td>${v.toFixed(0)}%</td></tr>`).join("") +
       `</tbody></table>`;
   }
   function compare(p) {
-    return `<h3>Compare: share of area by walking distance</h3>` +
+    return `<h3>Compare: share of area by walking distance${DASH.ib("The same area measured against each kind of stop: bus only, metro only, Namo Bharat only, and bus stops linked to rail. Each bar adds up to the whole area.")}</h3>` +
       Object.keys(SETS).map((k) => `<div class="cov-cmp${k === set ? " on" : ""}"><span>${esc(SETS[k].lbl)}</span>${stack(p, k)}<span class="cov-cmp-v">${pct(in500(p, k))} within 500 m</span></div>`).join("");
   }
-  const dl = (rows) => `<dl>${rows.filter(Boolean).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const dl = DASH.dl;
 
   function locCard(p) {
     selected = { kind: "loc", id: p.id };
@@ -58,10 +58,11 @@
           [`Middle walk to ${SETS[set].short}`, metres(p[`${set}_med_m`])],
           ["Bus stops inside", num(p.ns)], ["Metro gates and stations inside", num(p.nr)]]) +
       bandTable(p) + compare(p) + sublist +
-      `<p class="note">Walking distance on the road network (TomTom), from every 35 m square of the locality to the nearest ${esc(SETS[set].short)}. "Middle walk" is the median over the locality's area. Shares may not add to 100% because of rounding.</p>`);
+      `<p class="note small">Walking distance on the road network (TomTom), from every 35 m square of the locality to the nearest ${esc(SETS[set].short)}. "Middle walk" is the median over the locality's area. Shares may not add to 100% because of rounding.</p>`);
     document.querySelectorAll("#card-body [data-sub]").forEach((b) => b.addEventListener("click", () => {
       const f = C.sublocalities.features.find((x) => x.properties.id === b.dataset.sub);
-      if (f) { zoomTo(f, 15); subCard(f.properties); }
+      if (f) DASH.sub(() => { const pf = C.localities.features.find((x) => x.properties.id === p.id); if (pf) zoomTo(pf, 14); locCard(p); },
+        () => { zoomTo(f, 15); subCard(f.properties); });
     }));
   }
   function subCard(q) {
@@ -72,7 +73,7 @@
       (parent ? `<p>Part of <button class="chip" id="cov-parent">${esc(parent.properties.n)}</button></p>` : "") +
       dl([["Area", `${Number(q.a).toLocaleString("en-IN")} km²`], [`Middle walk to ${SETS[set].short}`, metres(q[`${set}_med_m`])]]) +
       bandTable(q) + compare(q) +
-      `<p class="note">Sub-localities are the GSDL localities cut by PIN code areas, so their names repeat the locality or the post office.</p>`);
+      `<p class="note small">Sub-localities are the GSDL localities cut by PIN code areas, so their names repeat the locality or the post office.</p>`);
     const b = document.getElementById("cov-parent");
     if (b) b.addEventListener("click", () => { zoomTo(parent, 14); locCard(parent.properties); });
   }
