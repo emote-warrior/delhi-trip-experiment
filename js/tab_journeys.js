@@ -26,7 +26,9 @@
   const locById = new Map(X.loc.map((l, i) => [l[0], { i, id: l[0], n: l[1], xy: [l[2], l[3]], src: l[4] }]));
   const routeF = N ? new Map(N.bus_routes.features.map((f) => [String(f.properties.id), f])) : new Map();
 
-  const S = { o: null, d: null, di: 12, women: false, ac: true, own: true, open: -1, inc: 30000 };
+  const S = { o: null, d: null, di: 12, women: false, ac: true, own: true, open: null, inc: 30000 };
+  // a newly chosen pair or time keeps the same block open (Cheapest, Shortest time ...), but not a numbered "other option"
+  const keepOpen = () => (typeof S.open === "string" && S.open[0] !== "o" ? S.open : null);
   // Value of time: monthly income spread over 22 working days of 8 hours (176 hours), per minute.
   const WORK_MIN = 22 * 8 * 60;
   const vot = () => (S.inc > 0 ? S.inc / WORK_MIN : 0);
@@ -130,13 +132,13 @@
       () => DASH.showCard(`<p class="flag">The journey file for this neighbourhood could not be loaded.</p>`));
   }
   function setOrigin(o) {
-    S.o = o; S.d = null; S.open = -1; clearPath();
+    S.o = o; S.d = null; S.open = keepOpen(); clearPath();
     load(o, () => { paint(); originCard(); });
   }
   function setDest(d) {
     if (S.o == null) return setOrigin(d);
     if (d === S.o) return originCard();
-    S.d = d; S.open = -1; paint();
+    S.d = d; S.open = keepOpen(); paint();
     loadAcc(d, pairCard);
   }
 
@@ -181,51 +183,67 @@
     return d;
   }
   const sxy = (i) => (X.stops[i] ? [X.stops[i][1], X.stops[i][2]] : null);
-  // Leg by leg: distance, time, fare and the cost of the time spent (walking, waiting and riding).
-  function breakup(p) {
-    const v = vot(), rows = [];
-    const add = (what, dist, mins, fare, kind) => rows.push({ what, dist, mins, fare, kind });
+  // Leg by leg: time, fare and the cost of the time spent (walking, waiting and riding).
+  function partsOf(p) {
+    const rows = [];
+    const add = (what, mins, fare, kind) => rows.push({ what, mins: Math.max(0, mins || 0), fare: fare || 0, kind });
     if (p.g !== "pt") {
-      const road = window.JRN[S.o].r[locById.get(S.d).i], er = window.JRN[S.o].e[locById.get(S.d).i];
-      const dist = p.mode === "erick" ? er : road;
+      const road = window.JRN[S.o].r[locById.get(S.d).i];
       if (p.mode === "car" || p.mode === "tw") {
         const fuel = Math.round(road / 1000 / C[p.mode === "car" ? "car_kmpl" : "tw_kmpl"] * C.petrol), park = C[p.mode === "car" ? "car_park" : "tw_park"];
-        add("Parking and walking to the vehicle", null, C.park_min, park, "walk");
-        add(`${MODE[p.mode].lbl.split(" (")[0]} (fuel)`, dist, p.tot - C.park_min, fuel, "ride");
-      } else if (p.mode === "walk") add("Walk", dist, p.tot, 0, "walk");
-      else { add("Waiting for the ride", null, C.ride_wait_min, 0, "wait"); add(MODE[p.mode].lbl, dist, p.tot - C.ride_wait_min, p.cost, "ride"); }
+        add("Parking and walking to the vehicle", C.park_min, park, "park");
+        add(`${MODE[p.mode].lbl.split(" (")[0]} (fuel)`, p.tot - C.park_min, fuel, p.mode);
+      } else if (p.mode === "walk") add("Walk", p.tot, 0, "walk");
+      else { add("Waiting for the ride", C.ride_wait_min, 0, "wait"); add(MODE[p.mode].lbl, p.tot - C.ride_wait_min, p.cost, p.mode); }
     } else {
-      const aDist = p.a.mode === "erick" ? p.aer : p.am, eDist = p.e.mode === "erick" ? p.eer : p.em;
       const accT = p.am <= C.max_walk_m ? walkMin(p.am) : rideMin(p.am), egrT = p.em <= C.max_walk_m ? walkMin(p.em) : rideMin(p.em);
-      add(`${p.a.mode === "walk" ? "Walk" : MODE[p.a.mode].lbl} to the first stop`, aDist, accT, p.a.fare, p.a.mode === "walk" ? "walk" : "ride");
-      add("Waiting at stops and stations", null, p.wait, 0, "wait");
-      // in-vehicle time shared out by leg length
+      add(`${p.a.mode === "walk" ? "Walk" : MODE[p.a.mode].lbl} to the first stop`, accT, p.a.fare, p.a.mode);
+      add("Waiting at stops and stations", p.wait, 0, "wait");
       const lens = p.legs.map((l) => (l[0][0] === "m" ? l[3] * 1000 : (() => { const a = sxy(l[1]), b = sxy(l[2]); return a && b ? lenM(lineFor(l[0], a, b)) : 0; })()));
-      const tl = lens.reduce((a, b) => a + b, 0) || 1;
+      const tl = lens.reduce((x, y) => x + y, 0) || 1;
       let mk = 0;
       p.legs.forEach((l, i) => {
         const isM = l[0][0] === "m"; let fare = 0;
         if (isM) { mk += l[3]; const nx = p.legs[i + 1]; if (!nx || nx[0][0] !== "m") { fare = metroFare(mk); mk = 0; } }
         else fare = busFare(l[3]);
-        add(`${routeName(l[0])}, ${stopName(l[1])} to ${stopName(l[2])}`, lens[i], (p.ivt || 0) * lens[i] / tl, fare, isM ? "metro" : "bus");
-        if (i < p.legs.length - 1 && p.xf[i] > 0) add(p.legs[i + 1][1] === l[2] ? "Change (within the station)" : "Walk to change", p.legs[i + 1][1] === l[2] ? null : p.xf[i] * C.walk_kmh * 1000 / 60, p.xf[i], 0, "walk");
+        add(`${routeName(l[0])}: ${stopName(l[1])} to ${stopName(l[2])}`, (p.ivt || 0) * lens[i] / tl, fare, isM ? "metro" : "bus");
+        if (i < p.legs.length - 1 && p.xf[i] > 0) add(p.legs[i + 1][1] === l[2] ? "Change within the station" : "Walk to change", p.xf[i], 0, "walk");
       });
-      add(`${p.e.mode === "walk" ? "Walk" : MODE[p.e.mode].lbl} from the last stop`, eDist, egrT, p.e.fare, p.e.mode === "walk" ? "walk" : "ride");
+      add(`${p.e.mode === "walk" ? "Walk" : MODE[p.e.mode].lbl} from the last stop`, egrT, p.e.fare, p.e.mode);
     }
-    const kmTxt = (m) => (m == null || m < 0 ? "" : km(m));
-    const tot = rows.reduce((a, r) => ({ d: a.d + (r.dist > 0 ? r.dist : 0), t: a.t + r.mins, f: a.f + r.fare }), { d: 0, t: 0, f: 0 });
-    const tc = (mins) => `₹${Math.round(mins * v)}`;
-    return `<table class="cov-table jr-break"><thead><tr><th>Part</th><th>Distance</th><th>Time</th><th>Fare</th>${v > 0 ? "<th>Time cost</th>" : ""}</tr></thead><tbody>` +
-      rows.map((r) => `<tr><td>${esc(r.what)}</td><td class="gt-num">${kmTxt(r.dist)}</td><td class="gt-num">${dur(r.mins)}</td><td class="gt-num">${r.fare ? rs(r.fare) : "–"}</td>${v > 0 ? `<td class="gt-num">${tc(r.mins)}</td>` : ""}</tr>`).join("") +
-      `<tr class="jr-tot"><td>Total</td><td class="gt-num">${km(tot.d)}</td><td class="gt-num">${dur(p.tot)}</td><td class="gt-num">${rs(p.cost)}</td>${v > 0 ? `<td class="gt-num">${tc(p.tot)}</td>` : ""}</tr></tbody></table>` +
-      (v > 0 ? `<p class="note">Fare plus time cost: <b>₹${Math.round(gen(p))}</b>. Time cost = minutes × ₹${v.toFixed(2)} a minute.</p>` : "") +
+    return rows;
+  }
+  const KIND = { walk: ["Walking", "#9aa0a6"], wait: ["Waiting", "#e2c27a"], park: ["Parking", "#a3896b"] };
+  const kindOf = (k) => KIND[k] || [MODE[k] ? MODE[k].lbl.split(" (")[0] : k, MODE[k] ? MODE[k].hex : "#6b7077"];
+  // one stacked bar: segments [label, value, colour]; totals by colour group below it
+  function bar(title, segs, fmt, total) {
+    const sum = segs.reduce((x, s) => x + s[1], 0) || 1, groups = new Map();
+    segs.forEach(([, v, c, g]) => { const k = g + "|" + c; groups.set(k, (groups.get(k) || 0) + v); });
+    return `<div class="jr-chart"><div class="jr-chart-h"><span>${title}</span><b>${total}</b></div>` +
+      `<div class="jr-bar" role="img" aria-label="${esc(title)}: ${[...groups].map(([k, v]) => `${k.split("|")[0]} ${fmt(v)}`).join(", ")}">` +
+      segs.filter((s) => s[1] > 0).map(([lbl, v, c, , pat]) => `<i style="flex:${v / sum};background:${pat ? `repeating-linear-gradient(45deg,${c} 0 4px,#fff 4px 6px)` : c}" title="${esc(lbl)}: ${fmt(v)}"></i>`).join("") + `</div>` +
+      `<div class="jr-key">${[...groups].filter(([, v]) => v > 0).map(([k, v]) => `<span><i style="background:${k.split("|")[1]}"></i>${esc(k.split("|")[0])} ${fmt(v)}</span>`).join("")}</div></div>`;
+  }
+  function charts(p) {
+    const v = vot(), rows = partsOf(p);
+    const tSegs = rows.map((r) => { const [g, c] = kindOf(r.kind); return [r.what, r.mins, c, g]; });
+    const cSegs = rows.filter((r) => r.fare > 0).map((r) => { const [g, c] = kindOf(r.kind); return [r.what, r.fare, c, g]; });
+    if (v > 0) cSegs.push(["Time cost (minutes × ₹" + v.toFixed(2) + ")", p.tot * v, "#7d8a94", "Time cost", true]);
+    const costTot = v > 0 ? `₹${Math.round(gen(p))}` : rs(p.cost);
+    return bar("Time", tSegs, (m) => dur(m), dur(p.tot)) +
+      (cSegs.length ? bar(v > 0 ? "Cost, fare plus time cost" : "Cost", cSegs, (x) => `₹${Math.round(x)}`, costTot) : `<p class="note">No fare.</p>`) +
       (p.range ? `<p class="note">Cab fares vary from ${rs(p.range[0])} to ${rs(p.range[1])} with demand.</p>` : "");
   }
-  function optRow(p, i, tag) {
+  // one option block: the summary line always; route and charts once opened (click anywhere on it)
+  function block(p, key, tag, note) {
+    const open = S.open === key;
     const cost = p.range ? `${rs(p.cost)}<span class="note"> (${rs(p.range[0])} to ${rs(p.range[1])})</span>` : rs(p.cost);
     const sub = p.g === "pt" ? `${X.classes[p.cls]}${p.a.mode !== "walk" || p.e.mode !== "walk" ? ` · ${[p.a, p.e].filter((x) => x.mode !== "walk").map((x) => MODE[x.mode].lbl.toLowerCase()).join(" and ")} for the first or last mile` : ""}` : GROUP[p.g];
-    return `<tr data-i="${i}" class="${S.open === i ? "on" : ""}"><td><i class="jr-sw" style="background:${MODE[p.mode].hex}"></i>${tag ? `<span class="jr-tag">${tag}</span> ` : ""}<button class="jr-opt">${esc(p.title)}</button>` +
-      `<span class="gt-sub">${esc(sub)}</span>${S.open === i ? (p.g === "pt" ? legsHtml(p) : "") + breakup(p) : ""}</td><td class="gt-num">${dur(p.tot)}</td><td class="gt-num">${cost}</td></tr>`;
+    return `<div class="jr-block${open ? " on" : ""}" data-k="${key}" role="button" tabindex="0" aria-expanded="${open}">` +
+      `<div class="jr-head"><div>${tag ? `<span class="jr-tag">${tag}</span>` : ""}<span class="jr-title"><i class="jr-sw" style="background:${MODE[p.mode].hex}"></i>${esc(p.title)}</span>` +
+      `<span class="gt-sub">${esc(sub)}</span>${note ? `<span class="jr-same">${esc(note)}</span>` : ""}</div>` +
+      `<div class="jr-num"><b>${dur(p.tot)}</b><span>${cost}</span></div><span class="jr-chev">${open ? "▾" : "▸"}</span></div>` +
+      (open ? `<div class="jr-body">${p.g === "pt" ? legsHtml(p) : ""}${charts(p)}</div>` : "") + `</div>`;
   }
   function spark() {
     const R = window.JRN[S.o], arr = R.j[S.d] || [];
@@ -257,35 +275,36 @@
       const iF = ops.indexOf(fastest);
       const v = vot();
       const iG = v > 0 ? ops.reduce((bi, p, i) => (gen(p) < gen(ops[bi]) - 1e-9 || (Math.abs(gen(p) - gen(ops[bi])) < 1e-9 && p.tot < ops[bi].tot) ? i : bi), 0) : -1;
-      const top = [];
-      const add = (i, t) => { const r = top.find((x) => x[0] === i); if (r) r[1].push(t); else top.push([i, [t]]); };
-      add(0, v > 0 ? "Cheapest (fare only)" : "Cheapest");
-      if (iG >= 0) add(iG, "Cheapest with time cost");
-      add(iF, "Fastest");
-      if (S.open === -1) S.open = top[0][0];
-      html += `<table class="cov-table jr-table"><thead><tr><th>Option (click for the breakup)</th><th>Time</th><th>Cost</th></tr></thead><tbody>` +
-        top.map(([i, t]) => optRow(ops[i], i, t.join(", "))).join("") + `</tbody></table>`;
-      const shown = new Set(top.map((x) => x[0]));
+      const fareTag = v > 0 ? "Cheapest (fare only)" : "Cheapest";
+      const blocks = [["cheap", 0, fareTag, ""]];
+      if (iG >= 0) blocks.push(["gen", iG, "Cheapest with time cost", iG === 0 ? `Same option as ${fareTag.toLowerCase()}.` : ""]);
+      blocks.push(["fast", iF, "Shortest time", iF === 0 ? `Same option as ${fareTag.toLowerCase()}, listed apart because it is picked on time, not fare.` : (iF === iG ? "Same option as cheapest with time cost." : "")]);
+      S.keyIdx = Object.fromEntries(blocks.map(([k, i]) => [k, i]));
+      html += `<h3>Options (click one for the route and its breakup)</h3>` + blocks.map(([k, i, t, n]) => block(ops[i], k, t, n)).join("");
+      const shown = new Set(blocks.map((x) => x[1]));
       const rest = ops.map((p, i) => [p, i]).filter(([, i]) => !shown.has(i));
       if (rest.length) {
-        html += `<details class="jr-more" ${S.moreOpen ? "open" : ""}><summary>Other options (${rest.length})</summary>`;
+        html += `<details class="jr-more" data-k="more"><summary>Other options (${rest.length})</summary>`;
         ["pt", "ipt", "own"].forEach((g) => {
           const r = rest.filter(([p]) => p.g === g); if (!r.length) return;
-          html += `<h3>${GROUP[g]}</h3><table class="cov-table jr-table"><tbody>${r.map(([p, i]) => optRow(p, i)).join("")}</tbody></table>`;
+          html += `<h3>${GROUP[g]}</h3>${r.map(([p, i]) => block(p, "o" + i)).join("")}`;
         });
         html += `</details>`;
       }
       if (!ops.some((p) => p.g === "pt")) html += `<p class="flag">No public transport journey was found: no stop within reach, or no trip at this time.</p>`;
       html += spark();
-      primary = S.open >= 0 && ops[S.open].g === "pt" ? S.open : (topPT(ops)[0] ?? -1);
+      const oi = S.open == null ? -1 : S.open[0] === "o" ? +S.open.slice(1) : (S.keyIdx[S.open] ?? -1);
+      primary = oi >= 0 && ops[oi] && ops[oi].g === "pt" ? oi : (topPT(ops)[0] ?? -1);
     }
     html += `<p class="note">One person, one way. The map shows the five fastest public transport journeys: the chosen one in colour, the others in grey.</p>` +
       `<p><button class="chip" data-act="swap">Swap direction</button> <button class="chip" data-act="orig">Back to origin</button> <button class="chip" data-act="new">New origin</button></p>`;
     DASH.showCard(html);
     bindActs();
-    document.querySelectorAll("#card-body .jr-opt").forEach((b) => b.addEventListener("click", () => {
-      const i = +b.closest("tr").dataset.i; S.open = S.open === i ? -2 : i; S.moreOpen = !!b.closest(".jr-more"); pairCard();
-    }));
+    document.querySelectorAll("#card-body .jr-block").forEach((b) => {
+      const go = () => { S.open = S.open === b.dataset.k ? null : b.dataset.k; pairCard(); };
+      b.addEventListener("click", (e) => { if (!e.target.closest(".jr-body")) go(); });
+      b.addEventListener("keydown", (e) => { if (e.target === b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(); } });
+    });
     document.querySelectorAll("#card-body .jr-spark rect").forEach((r) => r.addEventListener("click", () => setDep(+r.dataset.di)));
     if (ops.length) {
       const five = topPT(ops);
@@ -296,7 +315,7 @@
   function setDep(i) {
     S.di = Math.max(0, Math.min(X.deps.length - 1, i));
     const sl = document.getElementById("jr-dep"); if (sl) { sl.value = S.di; document.getElementById("jr-dep-l").textContent = hm(depMin()); }
-    S.open = -1;
+    S.open = keepOpen();
     if (S.d != null) pairCard(); else if (S.o != null) originCard();
   }
 
@@ -423,8 +442,8 @@
       <li>Fares: DTC fare chart (2020); DMRC fares from Aug 25 2025; Delhi Gazette Jan 9 2023 (auto, taxi); Motor Vehicle Aggregator Guidelines 2025; petrol price Dec 11 2026; NDMC parking charges.</li>
       <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul>
       <p class="note">Prepared December 2026.</p>`,
-    onCardClose() { S.d = null; S.open = -1; clearPath(); paint(); },
-    onClear() { S.o = null; S.d = null; S.open = -1; clearPath(); paint(); },
+    onCardClose() { S.d = null; S.open = null; clearPath(); paint(); },
+    onClear() { S.o = null; S.d = null; S.open = null; clearPath(); paint(); },
 
     init(map) {
       map.addSource("jr_loc", { type: "geojson", data: LOCS });

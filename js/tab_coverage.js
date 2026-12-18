@@ -15,14 +15,13 @@
     { lbl: "Over 2 km", hex: "#a03a48", mode: "Auto, Gramin Sewa or cab (e-rickshaw up to 5 km)" },
   ];
   const SETS = {
-    any: { btn: "Bus + metro + Namo Bharat", lbl: "Any bus stop, metro or Namo Bharat station", short: "any stop or station" },
     bus: { btn: "Bus", lbl: "Bus stops", short: "a bus stop" },
     metro: { btn: "Metro", lbl: "Metro stations (gates where known)", short: "a metro gate or station" },
     nb: { btn: "Namo Bharat", lbl: "Namo Bharat stations", short: "a Namo Bharat station" },
     linkrail: { btn: "Bus links to metro + Namo Bharat", lbl: "Bus stops on routes that reach metro or Namo Bharat, and the stations", short: "a bus stop with a link to rail, or a station" },
     linknb: { btn: "Bus links to Namo Bharat", lbl: "Bus stops on routes that reach Namo Bharat, and its stations", short: "a bus stop with a link to Namo Bharat, or its station" },
   };
-  let set = "any";
+  let set = "bus";
   let selected = null; // { kind: "loc" | "sub", id }
 
   const pct = (v) => (v == null ? "–" : `${Math.round(v)}%`);
@@ -102,7 +101,21 @@
     if (nb) nb.innerHTML = delhiLine();
     const nm = document.getElementById("cov-now");
     if (nm) nm.textContent = SETS[k].lbl;
+    applyStops();
     reopen();
+  }
+  // Only the stops and stations that the map on screen counts are drawn.
+  const SHOW = { bus: ["cov-bus"], metro: ["cov-metro", "cov-added", "cov-gates"], nb: ["cov-nb"],
+    linkrail: ["cov-bus", "cov-metro", "cov-added", "cov-gates", "cov-nb"], linknb: ["cov-bus", "cov-nb"] };
+  function applyStops() {
+    const map = DASH.map; if (!map.getLayer("cov-bus")) return;
+    const on = (l) => { const cb = document.querySelector(`#box-legend input[data-l="${l}"]`); return !cb || cb.checked; };
+    const ids = C.link && C.link[set];
+    map.setFilter("cov-bus", ids ? ["in", ["get", "id"], ["literal", ids]] : null);
+    ["cov-bus", "cov-metro", "cov-added", "cov-gates", "cov-nb"].forEach((id) => {
+      const grp = id === "cov-bus" ? "stops" : "rail";
+      map.setLayoutProperty(id, "visibility", SHOW[set].includes(id) && on(grp) ? "visible" : "none");
+    });
   }
   const bandsOn = () => { const cb = document.querySelector('#box-legend input[data-l="bands"]'); return !cb || cb.checked; };
   function delhiLine() {
@@ -136,7 +149,7 @@
     searchHint: "Type a name, for example Sangam Vihar",
     legendHtml, toolsHtml,
     searchOrder: ["Localities", "Sub-localities"],
-    how: `<ul><li>Pick what to walk to with the buttons at the top right of the map.</li>
+    how: `<ul><li>Pick what to walk to with the buttons at the top right of the map. Only the stops that map counts are drawn.</li>
       <li>Colours show the walking distance; the Legend says which last-mile mode each distance suits.</li>
       <li>Click a locality for its shares and its least covered parts. Zoom in to click a sub-locality.</li>
       <li>Find a locality with the search box.</li></ul>`,
@@ -162,7 +175,7 @@
     init(map) {
       Object.keys(SETS).forEach((k) => {
         map.addSource(`cov_img_${k}`, { type: "image", url: C.img[k], coordinates: C.corners });
-        map.addLayer({ id: `cov-img-${k}`, type: "raster", source: `cov_img_${k}`, layout: { visibility: k === "any" ? "visible" : "none" },
+        map.addLayer({ id: `cov-img-${k}`, type: "raster", source: `cov_img_${k}`, layout: { visibility: k === set ? "visible" : "none" },
           paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0.72, 15, 0.5], "raster-resampling": "nearest", "raster-fade-duration": 0 } });
       });
       map.addSource("cov_loc", { type: "geojson", data: C.localities });
@@ -219,11 +232,13 @@
       const groups = { localities: ["cov-loc-line"], subs: ["cov-sub-line"], stops: ["cov-bus"], rail: ["cov-metro", "cov-added", "cov-nb", "cov-gates"] };
       document.querySelectorAll("#box-legend input[data-l]").forEach((cb) => cb.addEventListener("change", () => {
         if (cb.dataset.l === "bands") { setSet(set); return; }
+        if (cb.dataset.l === "stops" || cb.dataset.l === "rail") { applyStops(); return; }
         groups[cb.dataset.l].forEach((id) => map.setLayoutProperty(id, "visibility", cb.checked ? "visible" : "none"));
       }));
       document.querySelectorAll("#map-tools [data-set]").forEach((b) => b.addEventListener("click", () => setSet(b.dataset.set)));
       document.getElementById("cov-delhi").innerHTML = delhiLine();
       document.getElementById("cov-now").textContent = SETS[set].lbl;
+      applyStops();
     },
   };
   DASH.register(TAB);

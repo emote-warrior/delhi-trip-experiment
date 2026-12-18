@@ -55,7 +55,28 @@
     const x = cv.getContext("2d"); x.drawImage(await img(src), 0, 0, S * PR, S * PR); return cv;
   }
 
+  // Network map: the DMRC logo in the colour of the station's line, in a white circle with a dark outline.
+  // Interchanges (more than one line) get a dark logo.
+  const LINES = { RED: "#E2231A", YELLOW: "#E0A800", BLUE: "#0067B1", GREEN: "#00A650", VIOLET: "#7E3F98", PINK: "#EC7FB1",
+    MAGENTA: "#B0216F", GRAY: "#8E9094", AQUA: "#00B5AD", ORANGE: "#F58220", RAPID: "#1E88C7", X: "#2b2f33" };
+  async function lineLogo(src, hex) {
+    const [cv, x] = base("#1f2326", 2.6);
+    const n = parseInt(hex.slice(1), 16), R = n >> 16, G = (n >> 8) & 255, B = n & 255;
+    const t = document.createElement("canvas"); t.width = t.height = S * PR;
+    const tx = t.getContext("2d"); tx.drawImage(await img(src), 0, 0, S * PR, S * PR);
+    const d = tx.getImageData(0, 0, t.width, t.height), a = d.data;
+    for (let i = 0; i < a.length; i += 4) {
+      const red = a[i] - (a[i + 1] + a[i + 2]) / 2;          // how red the logo pixel is (0 = white)
+      if (a[i + 3] > 0 && red > 30) { const k = Math.min(1, red / 160); a[i] = R * k + 255 * (1 - k); a[i + 1] = G * k + 255 * (1 - k); a[i + 2] = B * k + 255 * (1 - k); }
+    }
+    tx.putImageData(d, 0, 0);
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    const m = S * PR * 0.12; x.drawImage(t, m, m, S * PR - 2 * m, S * PR - 2 * m);
+    return cv;
+  }
+
   window.ICONS = {
+    LINES,
     colours: C,
     async add(map) {
       const put = (id, cv) => { if (!map.hasImage(id)) map.addImage(id, cv.getContext("2d").getImageData(0, 0, cv.width, cv.height), { pixelRatio: PR }); };
@@ -64,6 +85,7 @@
       put("ic-nb", train(C.nb)); put("ic-nb-x", train(C.grey));
       put("ic-bus", bus(C.bus)); put("ic-ipt", erick(C.ipt)); put("ic-gate", gate(C.gate));
       ICONS.url = {};
+      for (const [k, hex] of Object.entries(LINES)) { const cv = await lineLogo(DMRC, hex); put("ic-ml-" + k, cv); ICONS.url["ml-" + k] = cv.toDataURL(); }
       [["metro", await logo(DMRC)], ["metro-x", await logo(DMRC_GREY)], ["nb", train(C.nb)], ["nb-x", train(C.grey)], ["bus", bus(C.bus)], ["ipt", erick(C.ipt)], ["gate", gate(C.gate)]]
         .forEach(([k, cv]) => { ICONS.url[k] = cv.toDataURL(); });
     },

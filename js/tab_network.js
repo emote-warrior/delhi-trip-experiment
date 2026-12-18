@@ -28,6 +28,10 @@
   N.metro.added_lines.features.forEach((f) => { f.properties.lk = f.properties.sys === "Metro" ? lineKey(f.properties.line) : "NB"; f.properties.cd = soft(f.properties.c); });
   N.metro.stations.features.forEach((f) => { f.properties.lks = "|" + String(f.properties.ln || "").split(",").map(lineKey).filter(Boolean).join("|") + "|"; });
   N.metro.added_stations.features.forEach((f) => { f.properties.lks = "|" + lineKey(f.properties.line) + "|"; });
+  // station icon: the logo in the line's colour; dark for interchanges
+  const icFor = (lks) => { const k = lks.split("|").filter(Boolean); return k.length === 1 && LINE_HEX[k[0]] ? "ic-ml-" + k[0] : "ic-ml-X"; };
+  N.metro.stations.features.forEach((f) => { f.properties.ic = icFor(f.properties.lks); });
+  N.metro.added_stations.features.forEach((f) => { f.properties.ic = f.properties.s === "open" ? icFor(f.properties.lks) : "ic-metro-x"; });
 
   const LAYERS = {
     bus_routes: ["bus-routes"], bus_stops: ["bus-stops", "bus-stops-ic"], metro: ["metro-lines", "metro-stations", "metro-labels"],
@@ -151,7 +155,7 @@
   function metroStationCard(p) {
     const lines = (p.ln || "").split(",").filter((s) => s.trim());
     selectMetro(lines.map(lineKey), false);
-    DASH.showCard(`<p class="kind">${ic("metro")} Metro station</p><h2>${esc(p.n)}</h2><div class="chips">${lines.map(lineChip).join("")}</div>` +
+    DASH.showCard(`<p class="kind">${ic(p.ic ? p.ic.replace("ic-", "") : "metro")} Metro station</p><h2>${esc(p.n)}</h2><div class="chips">${lines.map(lineChip).join("")}</div>` +
       (p.also ? `<p class="flag">Also served by the ${esc(p.also)}, which is not in the timetable yet.</p>` : "") +
       dl([["Trains a weekday (all lines, both ways)", num(p.t)], ["First train", time(p.f)], ["Last train", time(p.l)],
           ["Station type", esc(cap(p.ty) || "not given")], ["Interchange", p.ix === "Y" ? "Yes" : "No"],
@@ -179,13 +183,13 @@
   }
   function metroLineCard(p) {
     selectMetro([p.lk], true);
-    DASH.showCard(`<p class="kind">${ic("metro")} Metro line</p><h2>${esc(p.line)} Line</h2><p>${esc(p.ft)}</p>` +
+    DASH.showCard(`<p class="kind">${ic("ml-" + (LINE_HEX[p.lk] ? p.lk : "X"))} Metro line</p><h2>${esc(p.line)} Line</h2><p>${esc(p.ft)}</p>` +
       dl([["Trains a weekday (this direction)", num(p.t)], ["First departure", time(p.f)], ["Last departure", time(p.l)], ["Length", `${p.km} km`]]) +
       declared("DMRC timetable on Transport Stack."));
   }
   function addedLineCard(p) {
     if (p.sys === "Namo Bharat") selectNB(true); else selectMetro([p.lk], true);
-    DASH.showCard(`<p class="kind">${p.sys === "Namo Bharat" ? ic("nb") : ic("metro")} ${esc(p.sys)} stretch, not in the timetable yet</p><h2>${esc(p.line === "Namo Bharat" ? "Namo Bharat" : p.line + " Line")}</h2><p>${esc(p.ft)}</p>` +
+    DASH.showCard(`<p class="kind">${p.sys === "Namo Bharat" ? ic("nb") : ic("ml-" + (LINE_HEX[p.lk] ? p.lk : "X"))} ${esc(p.sys)} stretch, not in the timetable yet</p><h2>${esc(p.line === "Namo Bharat" ? "Namo Bharat" : p.line + " Line")}</h2><p>${esc(p.ft)}</p>` +
       dl([["Opened", esc(p.o)], ["Length", `${p.km} km`], ["Trains", "not in the timetable"]]) +
       declared("Opening announced by the government. Track from OpenStreetMap, drawn dashed."));
   }
@@ -233,7 +237,7 @@
       { l: "bus_stops", label: "Stops (dots; bus icons when zoomed in)", sw: sw("bus") }],
       note: `<span class="tag tag-dec">Declared</span> bus timetable v32. Selected route in orange.` },
     { key: "metro", label: "Metro", strip: Object.values(LINE_HEX).slice(0, 7), items: [
-      { l: "metro", label: "Lines and stations", sw: sw("metro") },
+      { l: "metro", label: "Lines and stations (logo in the line colour; dark at interchanges)", sw: sw("ml-BLUE") },
       { l: "added", label: "Open stretches not in the timetable (dashed)", sw: `<span class="sw sw-dash" style="border-color:#B0216F"></span>` },
       { l: "gates", label: "Gates", sw: sw("gate"), checked: false }],
       note: `<div class="lines-key" style="margin-left:0">${Object.entries({ Red: "#E2231A", Yellow: "#FFCB05", Blue: "#0067B1", Green: "#00A650", Violet: "#7E3F98", Pink: "#EC7FB1", Magenta: "#B0216F", Grey: "#8E9094", Aqua: "#00B5AD", "Airport Express": "#F58220", Rapid: "#1E88C7" })
@@ -316,8 +320,8 @@
       map.addLayer({ id: "bus-stops-ic", type: "symbol", source: "bus_stops", minzoom: 15, layout: icon("ic-bus", iconSize(0.4, 0.55)) });
       map.addLayer({ id: "ipt-stops", type: "symbol", source: "ipt_stops", minzoom: 14, layout: icon("ic-ipt", iconSize(0.38, 0.5)) });
       map.addLayer({ id: "gates", type: "symbol", source: "gates", minzoom: 14, layout: icon("ic-gate", iconSize(0.32, 0.45), { visibility: "none" }) });
-      map.addLayer({ id: "metro-stations", type: "symbol", source: "metro_stations", layout: icon("ic-metro", iconSize(0.3, 0.6)) });
-      map.addLayer({ id: "added-stations", type: "symbol", source: "added_stations", layout: icon(stationImg(1, "ic-metro", "ic-metro-x"), iconSize(0.3, 0.6)) });
+      map.addLayer({ id: "metro-stations", type: "symbol", source: "metro_stations", layout: icon(["get", "ic"], iconSize(0.24, 0.46)) });
+      map.addLayer({ id: "added-stations", type: "symbol", source: "added_stations", layout: icon(["get", "ic"], iconSize(0.24, 0.46)) });
       map.addLayer({ id: "nb-stations", type: "symbol", source: "nb_stations", layout: icon(stationImg(1, "ic-nb", "ic-nb-x"), iconSize(0.36, 0.66)) });
 
       // highlight layers, always drawn on top
@@ -336,8 +340,8 @@
       map.addLayer({ id: "bus-stop-sel", type: "circle", source: "bus_stops", filter: NONE,
         paint: { "circle-radius": 9, "circle-color": BUS_HL, "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
       map.addLayer({ id: "ipt-stops-hl", type: "symbol", source: "ipt_stops", filter: NONE, layout: icon("ic-ipt", iconSize(0.38, 0.55)) });
-      map.addLayer({ id: "metro-stations-hl", type: "symbol", source: "metro_stations", filter: NONE, layout: icon("ic-metro", iconSize(0.42, 0.7)) });
-      map.addLayer({ id: "added-stations-hl", type: "symbol", source: "added_stations", filter: NONE, layout: icon(stationImg(1, "ic-metro", "ic-metro-x"), iconSize(0.42, 0.7)) });
+      map.addLayer({ id: "metro-stations-hl", type: "symbol", source: "metro_stations", filter: NONE, layout: icon(["get", "ic"], iconSize(0.34, 0.56)) });
+      map.addLayer({ id: "added-stations-hl", type: "symbol", source: "added_stations", filter: NONE, layout: icon(["get", "ic"], iconSize(0.34, 0.56)) });
       map.addLayer({ id: "nb-stations-hl", type: "symbol", source: "nb_stations", filter: NONE, layout: icon(stationImg(1, "ic-nb", "ic-nb-x"), iconSize(0.45, 0.75)) });
 
       const labelLayout = { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.3], "text-anchor": "top", "text-optional": true };

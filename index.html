@@ -15,8 +15,8 @@
     <p class="question" id="tab-question">Where do buses, metro, Namo Bharat and IPT run, and how often?</p>
   </a>
   <div class="nav-wrap">
-    <a class="net-link" href="#network" id="net-link">‹ Network map</a>
     <nav class="tabs" role="tablist" aria-label="Analysis sections">
+      <button role="tab" class="tab tab-home" data-tab="network" aria-selected="true">Network map</button>
       <span class="tabs-label">Analysis</span>
       <button role="tab" class="tab" data-tab="coverage" aria-selected="false" disabled title="In preparation">Coverage and last mile</button>
       <button role="tab" class="tab" data-tab="gates" aria-selected="false" disabled title="In preparation">Metro gate access</button>
@@ -49,6 +49,7 @@
     <div class="map-tools" id="map-tools" hidden></div>
     <article class="card" id="card" hidden aria-live="polite">
       <button class="card-close" id="card-close" aria-label="Close card">×</button>
+      <button class="card-min" id="card-min" aria-label="Fold the card" aria-expanded="true" title="Fold or open the card">–</button>
       <div class="card-body" id="card-body"></div>
     </article>
     <div class="loading" id="loading">Loading the network…</div>

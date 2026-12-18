@@ -69,6 +69,7 @@
     m.getSource("gt_reached").setData(stopFeatures(s));
     m.getSource("gt_origins").setData(originFeatures(s));
     m.setFilter("gt-stations-hl", ["==", ["get", "id"], id]);
+    fadeLines(true);
     styleSelStop();
     if (zoom !== false) {
       const b = new maplibregl.LngLatBounds(s.xy, s.xy);
@@ -79,6 +80,14 @@
       m.fitBounds(b, { padding: DASH.pad(), maxZoom: 16.5, duration: 700 });
     }
     stationCard(s);
+  }
+  // After a click the rail lines fade to a washed-out tint so the walks stand out; stations stay as they are.
+  function fadeLines(on) {
+    const m = DASH.map;
+    ["gt-lines", "gt-added-lines", "gt-nb-line"].forEach((id) => {
+      if (!m.getLayer(id)) return;
+      m.setPaintProperty(id, "line-opacity", on ? 0.14 : 0.45);
+    });
   }
   function styleSelStop() {
     const m = DASH.map;
@@ -193,6 +202,7 @@
       if (!m.getSource("gt_paths")) return;
       m.getSource("gt_paths").setData(EMPTY); m.getSource("gt_reached").setData(EMPTY); m.getSource("gt_origins").setData(EMPTY);
       m.setFilter("gt-stations-hl", ["==", ["get", "id"], "__none__"]);
+      fadeLines(false);
     },
 
     init(map) {

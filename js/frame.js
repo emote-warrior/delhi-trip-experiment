@@ -108,7 +108,17 @@
     register(tab) { tabs[tab.id] = tab; },
     current: null,
 
-    showCard(html) { $("card-body").innerHTML = html; $("card").hidden = false; $("card").scrollTop = 0; },
+    // A new selection keeps the card where the reader left it: same scroll position, same sections open.
+    showCard(html) {
+      const card = $("card"), body = $("card-body"), was = !card.hidden;
+      const top = card.scrollTop, open = new Set();
+      if (was) body.querySelectorAll("details").forEach((d) => { const k = d.dataset.k || (d.querySelector("summary") || {}).textContent; if (d.open) open.add(k); });
+      body.innerHTML = html; card.hidden = false;
+      if (was) {
+        body.querySelectorAll("details").forEach((d) => { const k = d.dataset.k || (d.querySelector("summary") || {}).textContent; if (open.has(k)) d.open = true; });
+        card.scrollTop = top;
+      } else card.scrollTop = 0;
+    },
     // Clear every selection on the current view: card, highlights and (where a tab has one) its origin.
     clear() {
       $("card").hidden = true; const t = tabs[DASH.current];
@@ -119,7 +129,7 @@
     // padding that keeps a fitted shape clear of the card and the map tools
     pad() {
       if (window.innerWidth < 900) return 40;
-      return { top: 64, bottom: 48, left: 56, right: $("card").hidden ? 56 : 400 };
+      return { top: 64, bottom: 48, left: 56, right: $("card").hidden || $("card").classList.contains("folded") ? 56 : 460 };
     },
 
     // Hover label for a list of layer ids; label(f) returns the text.
@@ -228,6 +238,11 @@
     map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
     DASH.map = map;
     $("card-close").addEventListener("click", DASH.hideCard);
+    $("card-min").addEventListener("click", () => {
+      const c = $("card"), on = c.classList.toggle("folded");
+      $("card-min").textContent = on ? "+" : "–"; $("card-min").setAttribute("aria-expanded", String(!on));
+      $("card-min").setAttribute("aria-label", on ? "Open the card" : "Fold the card");
+    });
     $("map-clear").addEventListener("click", DASH.clear);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") DASH.hideCard(); });
 
