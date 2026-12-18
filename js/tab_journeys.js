@@ -42,7 +42,14 @@
   const dec = (base, str, i) => { if (!str || i >= str.length || str[i] === " ") return null; return base + ALPH.indexOf(str[i]); };
   const depMin = () => X.deps[S.di];
   const hour = () => Math.floor(depMin() / 60) % 24;
-  const speed = (kmh) => kmh * X.speed_rel[hour()];
+  // Road speed by hour: car speed = weekday median from the hourly Google Maps travel times on 24 Delhi
+  // routes (Shubham's congestion collection, see 13_road_speeds.py); other modes keep their ratio to the car.
+  const RS = window.ROADSPD;
+  const roadKmh = () => (RS ? RS.kmh[hour()] : C.car_kmh * X.speed_rel[hour()]);
+  const speed = (kmh) => kmh * X.speed_rel[hour()];              // autos and cabs: bus speed pattern
+  const pspeed = (kmh) => (kmh / C.car_kmh) * roadKmh();         // own two-wheeler and car
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const rsWhen = () => (RS ? `${MONTHS[+RS.month.slice(5) - 1]} ${RS.month.slice(0, 4)}` : "");
 
   // fares (tables from dashboard/tables/fares)
   const busFare = (stages) => (S.women ? 0 : (S.ac ? F.bus_ac : F.bus_nonac)[Math.min(stages, F.bus_ac.length) - 1]);
@@ -97,8 +104,8 @@
       const b = cabBase(road);
       out.push({ g: "ipt", mode: "cab", tot: C.ride_wait_min + road / 1000 / speed(C.cab_kmh) * 60, cost: b, range: [Math.round(b * 0.5), b * 2], title: `Cab ${km(road)}` });
       if (S.own) {
-        out.push({ g: "own", mode: "tw", tot: C.park_min + road / 1000 / speed(C.tw_kmh) * 60, cost: Math.round(road / 1000 / C.tw_kmpl * C.petrol + C.tw_park), title: `Two-wheeler ${km(road)}` });
-        out.push({ g: "own", mode: "car", tot: C.park_min + road / 1000 / speed(C.car_kmh) * 60, cost: Math.round(road / 1000 / C.car_kmpl * C.petrol + C.car_park), title: `Car ${km(road)}` });
+        out.push({ g: "own", mode: "tw", tot: C.park_min + road / 1000 / pspeed(C.tw_kmh) * 60, cost: Math.round(road / 1000 / C.tw_kmpl * C.petrol + C.tw_park), title: `Two-wheeler ${km(road)}` });
+        out.push({ g: "own", mode: "car", tot: C.park_min + road / 1000 / pspeed(C.car_kmh) * 60, cost: Math.round(road / 1000 / C.car_kmpl * C.petrol + C.car_park), title: `Car ${km(road)}` });
       }
     }
     return out.sort((a, b) => a.cost - b.cost || a.tot - b.tot);
@@ -246,7 +253,7 @@
   const vehName = (m) => (m === "car" ? "Car" : "Two-wheeler");
   const fl = (f) => (f === "CNG" ? f : f.toLowerCase());
   const fuelNote = () => `Mileage: ` + ["tw", "car"].map((m) => `${vehName(m).toLowerCase()} ${FUELS[m].map(([f, k, ku]) => `${fl(f)} ${k} ${ku}`).join(", ")}`).join("; ") +
-    `. Delhi prices: petrol ₹${C.petrol.toFixed(2)} and diesel ₹95.20 a litre (16 Dec 2026), CNG ₹86.98 a kg (IGL, since 29 Aug 2026), charging ₹4.50 a kWh (DERC rate for EV charging). Parking ₹${C.tw_park} for a two-wheeler and ₹${C.car_park} for a car, plus ${C.park_min} minutes to park and walk to the vehicle. Options are compared using petrol.`;
+    `. Delhi prices: petrol ₹${C.petrol.toFixed(2)} and diesel ₹95.20 a litre (16 Dec 2026), CNG ₹86.98 a kg (IGL, since 29 Aug 2026), charging ₹4.50 a kWh (DERC rate for EV charging). ${RS ? `Car speed at ${hm(Math.floor(depMin() / 60) * 60)}: ${roadKmh().toFixed(1)} km/h, the weekday median for that hour in ${rsWhen()} on ${RS.routes} Delhi routes (Google Maps travel times in traffic); a two-wheeler is taken as ${Math.round((C.tw_kmh / C.car_kmh - 1) * 100)}% faster. ` : ""}Parking ₹${C.tw_park} for a two-wheeler and ₹${C.car_park} for a car, plus ${C.park_min} minutes to park and walk to the vehicle. Options are compared using petrol.`;
   // every vehicle and fuel on one scale: parking, fuel or charging, and time cost
   function fuelRows(pv) {
     const road = window.JRN[S.o].r[locById.get(S.d).i] / 1000, v = vot();
@@ -490,14 +497,14 @@
     assumptions: `<ul><li>Walking 4.5 km/h. Rides to stops 15 km/h after a 3-minute wait.</li>
       <li>Each bus boarded is a new ticket; a metro trip across lines pays one fare.</li>
       <li>Weekday timetables, no smart card discount.</li>
-      <li>Private transport: ${fuelNote()} Two-wheeler ${C.tw_kmh} km/h, car ${C.car_kmh} km/h, slowed by the hour like the buses.</li></ul>`,
+      <li>Private transport: ${fuelNote()} Own vehicle speeds by hour: car from ${RS ? `${Math.min(...RS.kmh).toFixed(0)} km/h (6 to 7 pm) to ${Math.max(...RS.kmh).toFixed(0)} km/h (early morning), the weekday median of ${RS.routes} Delhi routes in ${rsWhen()} from hourly Google Maps travel times in traffic` : "the bus speed pattern"}; two-wheeler ${Math.round((C.tw_kmh / C.car_kmh - 1) * 100)}% faster. Autos (${C.auto_kmh} km/h) and cabs (${C.cab_kmh} km/h) follow the hourly bus speed pattern.</li></ul>`,
     limitations: `<ul><li>One point per locality: trips from its edges can differ.</li>
       <li>Metro lines opened after 2023 and Namo Bharat in Delhi are not in the trip search yet.</li>
       <li>Shared autos, Gramin Sewa and surveyed IPT routes are not in the trip search yet.</li>
       <li>Walks between stops when changing are drawn as straight lines.</li></ul>
       <p>See where people live far from stops in <a href="#coverage">Coverage and last mile</a>.</p>`,
     sources: `<ul><li>Bus and metro timetables: Transport Stack (GNCTD, IIIT Delhi).</li>
-      <li>Bus speeds: live bus positions, Open Transit Data portal, Jul 2025 to Apr 2026.</li>
+      <li>Bus speeds: live bus positions, Open Transit Data portal, Jul 2025 to Apr 2026. Car and two-wheeler speeds: hourly Google Maps travel times in traffic on 24 Delhi routes, collected for this study (weekdays, ${rsWhen() || "n/a"}).</li>
       <li>Localities: GSDL via DataMeet (CC0). Roads: TomTom MultiNet, under CSE's licence. E-rickshaw barred roads: Transport Department notification, Dec 11 2014, and Barapulla Road (2021).</li>
       <li>Fares: DTC fare chart (2020); DMRC fares from Aug 25 2025; Delhi Gazette Jan 9 2023 (auto, taxi); Motor Vehicle Aggregator Guidelines 2025; Delhi petrol and diesel prices Dec 16 2026, IGL CNG price Aug 29 2026, DERC EV charging rate; NDMC parking charges.</li>
       <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul>
