@@ -75,21 +75,42 @@
     if (!s) return;
     sel = id; selStop = null;
     const m = DASH.map;
-    m.getSource("gt_paths").setData(pathFeatures(s));
-    m.getSource("gt_reached").setData(stopFeatures(s));
     m.getSource("gt_origins").setData(originFeatures(s));
     m.setFilter("gt-stations-hl", ["==", ["get", "id"], id]);
     fadeLines(true);
-    styleSelStop();
-    if (zoom !== false) {
+    stationCard(s); // the card first, so the zoom below leaves room for it
+    // Two steps: first zoom in on the station and its gates (the walks start there, sometimes a few
+    // hundred metres from the station symbol), then draw the walks and zoom out to all the stops reached.
+    const token = ++seq;
+    const showWalks = () => {
+      if (token !== seq) return;
+      m.getSource("gt_paths").setData(pathFeatures(s));
+      m.getSource("gt_reached").setData(stopFeatures(s));
+      styleSelStop();
+      if (zoom === false) return;
       const b = new maplibregl.LngLatBounds(s.xy, s.xy);
       s.o.forEach(([, , x, y]) => b.extend([x, y]));
       s.p.forEach(([sid]) => { const f = stops.get(sid); if (f) b.extend(f.geometry.coordinates); });
       if (!s.p.length) { b.extend([s.xy[0] - 0.006, s.xy[1] - 0.005]); b.extend([s.xy[0] + 0.006, s.xy[1] + 0.005]); }
-      const narrow = window.innerWidth < 900;
-      m.fitBounds(b, { padding: DASH.pad(), maxZoom: 16.5, duration: 700 });
+      m.fitBounds(b, { padding: DASH.pad(), maxZoom: 16.5, duration: 900 });
+    };
+    if (zoom === false) showWalks();
+    else {
+      m.getSource("gt_paths").setData(EMPTY); m.getSource("gt_reached").setData(EMPTY);
+      const g = new maplibregl.LngLatBounds(s.xy, s.xy);
+      s.o.forEach(([, , x, y]) => g.extend([x, y]));
+      g.extend([s.xy[0] - 0.0015, s.xy[1] - 0.0012]); g.extend([s.xy[0] + 0.0015, s.xy[1] + 0.0012]);
+      m.fitBounds(g, { padding: DASH.pad(), maxZoom: 17, duration: 700 });
+      pulseGates(token);
+      setTimeout(showWalks, 1900);
     }
-    stationCard(s);
+  }
+  let seq = 0;
+  // the gate markers swell twice while the map waits on them, so the eye finds them before the walks appear
+  function pulseGates(token) {
+    const m = DASH.map, base = ["interpolate", ["linear"], ["zoom"], 12, 4, 17, 8], big = ["interpolate", ["linear"], ["zoom"], 12, 7, 17, 13];
+    [700, 1000, 1300, 1600].forEach((t, i) => setTimeout(() => { if (token === seq && m.getLayer("gt-origins")) m.setPaintProperty("gt-origins", "circle-radius", i % 2 ? base : big); }, t));
+    setTimeout(() => { if (m.getLayer("gt-origins")) m.setPaintProperty("gt-origins", "circle-radius", base); }, 1700);
   }
   // After a click the rail lines fade to a washed-out tint so the walks stand out; stations stay as they are.
   function fadeLines(on) {
@@ -191,7 +212,7 @@
     legendHtml,
     searchOrder: ["Metro stations", "Namo Bharat stations"],
     how: `<ul><li>Click a metro or Namo Bharat station, or search for one.</li>
-      <li>The map shows the shortest walk from its gates to every bus stop within 1 km. Colours show the type of road.</li>
+      <li>The map first zooms in on the station's gates (white markers G1, G2 and so on, joined to the station by dashed lines). It then draws the shortest walk from those gates to every bus stop within 1 km. Colours show the type of road.</li>
       <li>The card lists the stops, nearest first. Click a stop to light up its walk.</li></ul>`,
     method: `<ul><li>Walks follow the road network from the station's gates (or the station point where no gate is known) to each bus stop within 1 km.</li>
       <li>Each stop keeps the gate with the shortest walk. Walk time is at 4.5 km/h.</li>
@@ -211,7 +232,7 @@
       sel = null; selStop = null;
       const m = DASH.map;
       if (!m.getSource("gt_paths")) return;
-      m.getSource("gt_paths").setData(EMPTY); m.getSource("gt_reached").setData(EMPTY); m.getSource("gt_origins").setData(EMPTY);
+      seq++; m.getSource("gt_paths").setData(EMPTY); m.getSource("gt_reached").setData(EMPTY); m.getSource("gt_origins").setData(EMPTY);
       m.setFilter("gt-stations-hl", ["==", ["get", "id"], "__none__"]);
       fadeLines(false);
     },
