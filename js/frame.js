@@ -206,6 +206,7 @@
     "Bus stops inside": "Bus stops in the timetable that lie inside the locality.",
     "Metro gates and stations inside": "Metro gates, or station points where no gate is known, inside the locality.",
     "Walks start from": "Where the walks are measured from: the station's usable gates, or its point on the map when no gate is known.",
+    "Gates, and distance from the station symbol": "Each gate the walks start from, with the place it opens onto (DMRC gate sheet) and its straight-line distance from the station symbol. Large interchange stations have gates a few hundred metres from the symbol, so walks can start well away from it.",
     "Bus stops within a 1 km walk": "Bus stops you can reach on foot within 1 km of a gate, along roads, not as the crow flies.",
     "Nearest bus stop": "The bus stop with the shortest walk from any gate, at 4.5 km/h.",
     "Bus routes at these stops": "Different bus routes that stop at any of the bus stops within the 1 km walk.",

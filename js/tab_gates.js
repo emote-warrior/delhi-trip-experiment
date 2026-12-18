@@ -56,7 +56,17 @@
     }).filter(Boolean) };
   }
   function originFeatures(s) {
-    return { type: "FeatureCollection", features: s.o.map(([o, loc, x, y]) => ({ type: "Feature", properties: { o, loc, st: s.n }, geometry: { type: "Point", coordinates: [x, y] } })) };
+    // each gate as a marker with a short label (G1, G2 ...), and a dashed link from the station symbol to it
+    const pts = s.o.map(([o, loc, x, y]) => ({ type: "Feature", properties: { o, loc, st: s.n, g: gateShort(o) }, geometry: { type: "Point", coordinates: [x, y] } }));
+    const links = s.o.filter(([o]) => o !== "Station point").map(([, , x, y]) => ({ type: "Feature", properties: { link: 1 }, geometry: { type: "LineString", coordinates: [s.xy, [x, y]] } }));
+    return { type: "FeatureCollection", features: [...links, ...pts] };
+  }
+  const gateShort = (o) => (/gate/i.test(o) ? "G" + (o.match(/\d+/) || [""])[0] : "");
+  const gateDist = (s, x, y) => Math.round(Math.hypot((x - s.xy[0]) * 111320 * Math.cos((s.xy[1] * Math.PI) / 180), (y - s.xy[1]) * 110540));
+  function gateList(s) {
+    const g = s.o.filter(([o]) => o !== "Station point").sort((a, b) => (+(a[0].match(/\d+/) || [0])[0]) - (+(b[0].match(/\d+/) || [0])[0]));
+    if (!g.length) return "";
+    return g.map(([o, loc, x, y]) => `${esc(gateShort(o))}${loc ? ` ${esc(loc.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()))}` : ""}, ${num(gateDist(s, x, y))}&nbsp;m`).join("<br>");
   }
   const EMPTY = { type: "FeatureCollection", features: [] };
 
@@ -139,6 +149,7 @@
     }).join("");
     DASH.showCard(head +
       dl([["Walks start from", from],
+          ...(s.ng ? [["Gates, and distance from the station symbol", gateList(s)]] : []),
           ["Bus stops within a 1 km walk", `${num(s.p.length)} (${num(in500)} within 500 m)`],
           ["Nearest bus stop", `${esc((stops.get(near[0]) || { properties: {} }).properties.n || near[0])}, ${metres(near[2])} (${mins(near[2])} min)`],
           ["Bus routes at these stops", num(allRoutes.size)]]) +
@@ -146,7 +157,7 @@
       `<p class="gt-keyline">${GROUP.map((g, i) => (tot[i] > 0 ? `<span><i style="background:${g.hex}"></i>${g.n} ${Math.round((tot[i] / tot.reduce((a, b) => a + b, 0)) * 100)}%</span>` : "")).join("")}</p>` +
       `<h3>Bus stops reached, nearest first</h3>` +
       `<table class="cov-table gt-table"><thead><tr><th>Bus stop, gate and road types</th><th>Walk</th><th>Buses an hour, 8 to 10 am${DASH.ib("Average timetabled departures an hour at that stop between 8 and 10 am, all routes.")}</th></tr></thead><tbody>${rows}</tbody></table>` +
-      `<p class="note small">Shortest walk on the road network at 4.5 km/h. Buses an hour is the average of 8 to 9 am and 9 to 10 am in the bus timetable (v32), all routes at that stop. Stops on opposite sides of a road are listed separately. Click a stop to light up its walk.</p>`);
+      `<p class="note small">Shortest walk on the road network at 4.5 km/h. Buses an hour is the average of 8 to 9 am and 9 to 10 am in the bus timetable (v32), all routes at that stop. Stops on opposite sides of a road are listed separately. Click a stop to light up its walk. Walks start at the gates (white markers G1, G2 and so on, joined to the station symbol by a dashed line); at big stations these can be a few hundred metres from the symbol.</p>`);
     document.querySelectorAll("#card-body tr[data-stop]").forEach((tr) => {
       tr.querySelector(".gt-stop").addEventListener("click", () => selectStop(tr.dataset.stop, false));
     });
@@ -245,8 +256,13 @@
                   "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.3, 16, 0.6], "icon-allow-overlap": true, "icon-ignore-placement": true } });
       map.addLayer({ id: "gt-stations-hl", type: "circle", source: "gt_stations", filter: ["==", ["get", "id"], "__none__"],
         paint: { "circle-radius": z(6, 12), "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#0b5563", "circle-stroke-width": 3 } });
-      map.addLayer({ id: "gt-origins", type: "circle", source: "gt_origins",
-        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 3.5, 17, 6], "circle-color": "#1b1d1f", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
+      map.addLayer({ id: "gt-gate-links", type: "line", source: "gt_origins", filter: ["==", ["get", "link"], 1],
+        paint: { "line-color": "#1b1d1f", "line-width": 1.5, "line-dasharray": [2, 2], "line-opacity": 0.7 } });
+      map.addLayer({ id: "gt-origins", type: "circle", source: "gt_origins", filter: ["!=", ["get", "link"], 1],
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 4, 17, 8], "circle-color": "#fff", "circle-stroke-color": "#1b1d1f", "circle-stroke-width": 2.5 } });
+      map.addLayer({ id: "gt-gate-labels", type: "symbol", source: "gt_origins", minzoom: 13.5, filter: ["!=", ["get", "g"], ""],
+        layout: { "text-field": ["get", "g"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, -1.1], "text-anchor": "bottom", "text-allow-overlap": true },
+        paint: { "text-color": "#1b1d1f", "text-halo-color": "#fff", "text-halo-width": 2 } });
       map.addLayer({ id: "gt-labels", type: "symbol", source: "gt_stations", minzoom: 12.5,
         layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.2], "text-anchor": "top", "text-optional": true },
         paint: { "text-color": "#1b1d1f", "text-halo-color": "#fff", "text-halo-width": 1.5 } });
