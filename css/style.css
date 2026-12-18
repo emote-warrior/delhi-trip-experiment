@@ -179,13 +179,21 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 .map-clear:hover { background: #f1f3f4; }
 .map-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
+/* North button (MapLibre compass): always on touch screens, with a mouse only once the map is turned */
+@media (hover: hover) and (pointer: fine) { body:not(.map-turned) .maplibregl-ctrl-compass { display: none; } }
+
 @media (max-width: 900px) {
-  .layout, .layout.panel-off { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
+  html, body { height: auto; }
+  body { overflow: visible; }
+  .layout, .layout.panel-off { flex: none; grid-template-columns: 1fr; grid-template-rows: auto auto; }
   .panel { order: 2; border-right: 0; border-top: 1px solid var(--rule); }
   .layout.panel-off .panel { display: none; }
-  .map-wrap { order: 1; min-height: 0; }
-  #map { position: absolute; inset: 0; }
-  .card { left: var(--s2); right: var(--s2); width: auto; top: auto; bottom: var(--s2); max-height: 55%; }
+  /* phones and small tablets: the card sits under the map, not over it, so the routes stay in view */
+  .map-wrap { order: 1; min-height: 0; display: flex; flex-direction: column; }
+  #map { position: relative; inset: auto; height: 60vh; flex: none; }
+  .card { position: static; width: auto; max-height: none; overflow: visible; margin: var(--s2); }
+  .card.folded { max-height: 96px; overflow: hidden; }
+  .card-tools-box { background: #fff; border-color: var(--rule); box-shadow: 0 2px 6px rgba(0,0,0,.18); }
   .map-tools { left: 50px; right: 10px; top: 52px; max-width: none; justify-content: flex-start; }
   .panel-toggle { display: none; }
   .panel-hint { display: none; }

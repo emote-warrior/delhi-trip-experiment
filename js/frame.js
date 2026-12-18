@@ -155,6 +155,8 @@
     const it = search.shown[i]; if (!it) return;
     $("search-list").hidden = true; $("search-box").value = ""; $("search-box").placeholder = it.label;
     it.go();
+    // on a phone the search sits below the map: bring the map back into view
+    if (window.innerWidth < 900) { $("search-box").blur(); setTimeout(() => window.scrollTo({ top: Math.max(0, $("map").getBoundingClientRect().top + window.scrollY - 4), behavior: "smooth" }), 80); }
   }
 
   /* ---------------- what each figure on a card means ----------------
@@ -284,7 +286,13 @@
     hideCard() { $("card").hidden = true; nav.stack = []; setBack(); const t = tabs[DASH.current]; if (t && t.onCardClose) t.onCardClose(); },
     // padding that keeps a fitted shape clear of the card and the map tools
     pad() {
-      if (window.innerWidth < 900) return 40;
+      if (window.innerWidth < 900) {
+        // phone and small tablet: keep the drawing clear of the tools at the top and the card at the bottom
+        const wrap = $("map").getBoundingClientRect(), tools = $("map-tools").getBoundingClientRect(), card = $("card").getBoundingClientRect();
+        const top = Math.max(40, tools.height ? tools.bottom - wrap.top + 12 : 40);
+        const bottom = $("card").hidden ? 30 : Math.max(30, wrap.bottom - card.top + 12);
+        return wrap.height - top - bottom < 120 ? 30 : { top, bottom, left: 24, right: 24 };
+      }
       return { top: 64, bottom: 48, left: 56, right: $("card").hidden || $("card").classList.contains("folded") ? 56 : 460 };
     },
 
@@ -389,7 +397,11 @@
       attributionControl: { compact: true, customAttribution: "Transport Stack (GNCTD, IIIT Delhi) · Rail stretches: © OpenStreetMap contributors" },
       preserveDrawingBuffer: true,
     });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: false }), "top-left");
+    // North button: the compass needle turns with the map; a tap turns the map back to north up.
+    // Touch screens always show it (two fingers rotate the map); with a mouse it shows once the map is turned.
+    const north = () => document.body.classList.toggle("map-turned", Math.abs(map.getBearing()) > 0.5);
+    map.on("rotate", north); north();
     map.addControl(new ResetControl(), "top-left");
     map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
     DASH.map = map;
