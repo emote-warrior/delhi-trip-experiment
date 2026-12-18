@@ -250,3 +250,9 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 .jr-key { display: flex; flex-wrap: wrap; gap: 2px var(--s3); font-size: 0.75rem; color: var(--ink-2); margin-top: 4px; }
 .jr-key i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: baseline; }
 .card.folded { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+/* private transport: cost by vehicle and fuel on one scale */
+.jr-frow { display: grid; grid-template-columns: 118px 1fr 44px; align-items: center; gap: var(--s2); font-size: 0.75rem; color: var(--ink-2); margin-top: 4px; }
+.jr-frow b { text-align: right; color: var(--ink); }
+.jr-fbar { display: flex; height: 14px; gap: 1px; }
+.jr-fbar i { display: block; min-width: 1px; }
+.jr-key span i + i { margin-left: -2px; }

@@ -235,10 +235,52 @@
       (p.range ? `<p class="note">Cab fares vary from ${rs(p.range[0])} to ${rs(p.range[1])} with demand.</p>` : "");
   }
   // one option block: the summary line always; route and charts once opened (click anywhere on it)
+  const PRIV = new Set(["tw", "car"]);
+  // Private vehicles by fuel. Petrol mileage and price come from the journey data; the rest are set here.
+  // Prices in Delhi: petrol and diesel 16 Dec 2026, CNG (IGL) from 29 Aug 2026, EV charging at the DERC rate.
+  const FUELS = {
+    tw: [["Petrol", C.tw_kmpl, "km a litre", C.petrol, "a litre"], ["Electric", 30, "km a kWh", 4.5, "a kWh"]],
+    car: [["Petrol", C.car_kmpl, "km a litre", C.petrol, "a litre"], ["Diesel", 19, "km a litre", 95.2, "a litre"],
+      ["CNG", 22, "km a kg", 86.98, "a kg"], ["Electric", 7, "km a kWh", 4.5, "a kWh"]],
+  };
+  const vehName = (m) => (m === "car" ? "Car" : "Two-wheeler");
+  const fl = (f) => (f === "CNG" ? f : f.toLowerCase());
+  const fuelNote = () => `Mileage: ` + ["tw", "car"].map((m) => `${vehName(m).toLowerCase()} ${FUELS[m].map(([f, k, ku]) => `${fl(f)} ${k} ${ku}`).join(", ")}`).join("; ") +
+    `. Delhi prices: petrol ₹${C.petrol.toFixed(2)} and diesel ₹95.20 a litre (16 Dec 2026), CNG ₹86.98 a kg (IGL, since 29 Aug 2026), charging ₹4.50 a kWh (DERC rate for EV charging). Parking ₹${C.tw_park} for a two-wheeler and ₹${C.car_park} for a car, plus ${C.park_min} minutes to park and walk to the vehicle. Options are compared using petrol.`;
+  // every vehicle and fuel on one scale: parking, fuel or charging, and time cost
+  function fuelRows(pv) {
+    const road = window.JRN[S.o].r[locById.get(S.d).i] / 1000, v = vot();
+    const rows = [];
+    pv.forEach((q) => FUELS[q.mode].forEach(([f, k, , pr]) => {
+      const park = C[q.mode === "car" ? "car_park" : "tw_park"], fuel = (road / k) * pr, tc = q.tot * v;
+      rows.push({ lbl: `${vehName(q.mode)}, ${fl(f)}`, park, fuel, tc, tot: park + fuel + tc, hex: MODE[q.mode].hex });
+    }));
+    return rows;
+  }
+  function fuelChart(pv) {
+    const rows = fuelRows(pv), mx = Math.max(...rows.map((r) => r.tot)) || 1, v = vot();
+    const seg = (val, bg, t) => (val > 0 ? `<i style="width:${(100 * val / mx).toFixed(2)}%;background:${bg}" title="${esc(t)}: ₹${Math.round(val)}"></i>` : "");
+    return `<div class="jr-chart"><div class="jr-chart-h"><span>Cost by vehicle and fuel${v > 0 ? ", fare plus time cost" : ""}</span></div>` +
+      rows.map((r) => `<div class="jr-frow"><span>${esc(r.lbl)}</span><div class="jr-fbar" role="img" aria-label="${esc(r.lbl)}: ₹${Math.round(r.tot)}">` +
+        seg(r.park, "#a3896b", "Parking") + seg(r.fuel, r.hex, "Fuel or charging") + (v > 0 ? seg(r.tc, "repeating-linear-gradient(45deg,#7d8a94 0 4px,#fff 4px 6px)", "Time cost") : "") +
+        `</div><b>₹${Math.round(r.tot)}</b></div>`).join("") +
+      `<div class="jr-key"><span><i style="background:#a3896b"></i>Parking</span><span><i style="background:${MODE.tw.hex}"></i><i style="background:${MODE.car.hex}"></i>Fuel or charging</span>${v > 0 ? `<span><i style="background:#7d8a94"></i>Time cost</span>` : ""}</div></div>`;
+  }
   function block(p, key, tag, note, idx) {
     // a merged top block also stays open when the kept key was one of the picks it now stands for
-    const open = S.open === key || (idx != null && S.open != null && S.open[0] !== "o" && S.keyIdx[S.open] === idx);
+    const open = S.open === key || (idx != null && S.open != null && S.open[0] !== "o" && (S.keyIdx[S.open] === idx || (PRIV.has(p.mode) && PRIV.has(S.ops[S.keyIdx[S.open]]?.mode))));
     const cost = p.range ? `${rs(p.cost)}<span class="note"> (${rs(p.range[0])} to ${rs(p.range[1])})</span>` : rs(p.cost);
+    // a winning two-wheeler or car is shown as private transport, with both vehicles side by side
+    const pv = idx != null && PRIV.has(p.mode) ? S.ops.filter((q) => PRIV.has(q.mode)).sort((a, b) => (a.mode === "tw" ? -1 : 1)) : null;
+    if (pv) {
+      const fr = fuelRows(pv).map((r) => r.park + r.fuel), lo = Math.round(Math.min(...fr)), hi = Math.round(Math.max(...fr));
+      const line = pv.map((q) => `${vehName(q.mode)} ${dur(q.tot)}`).join(" · ") + ` · ₹${lo} to ₹${hi} by vehicle and fuel`;
+      return `<div class="jr-block${open ? " on" : ""}" data-k="${key}" role="button" tabindex="0" aria-expanded="${open}">` +
+        `<div class="jr-head"><div>${tag ? `<span class="jr-tag">${tag}</span>` : ""}<span class="jr-title"><i class="jr-sw" style="background:${MODE[p.mode].hex}"></i>Private transport ${esc(p.title.match(/[\d.]+ k?m$/)?.[0] || "")}</span>` +
+        `<span class="gt-sub">${esc(line)}</span>${note ? `<span class="jr-same">${esc(note)}</span>` : ""}</div>` +
+        `<div class="jr-num"><b>${dur(p.tot)}</b><span>${rs(p.cost)}</span></div><span class="jr-chev">${open ? "▾" : "▸"}</span></div>` +
+        (open ? `<div class="jr-body">${pv.map((q) => bar(`Time, ${vehName(q.mode).toLowerCase()}`, partsOf(q).map((r) => { const [g, c] = kindOf(r.kind); return [r.what, r.mins, c, g]; }), (m) => dur(m), dur(q.tot))).join("")}${fuelChart(pv)}<p class="note">${fuelNote()}</p></div>` : "") + `</div>`;
+    }
     const sub = p.g === "pt" ? `${X.classes[p.cls]}${p.a.mode !== "walk" || p.e.mode !== "walk" ? ` · ${[p.a, p.e].filter((x) => x.mode !== "walk").map((x) => MODE[x.mode].lbl.toLowerCase()).join(" and ")} for the first or last mile` : ""}` : GROUP[p.g];
     return `<div class="jr-block${open ? " on" : ""}" data-k="${key}" role="button" tabindex="0" aria-expanded="${open}">` +
       `<div class="jr-head"><div>${tag ? `<span class="jr-tag">${tag}</span>` : ""}<span class="jr-title"><i class="jr-sw" style="background:${MODE[p.mode].hex}"></i>${esc(p.title)}</span>` +
@@ -284,19 +326,21 @@
       picks.push(["fast", iF, "Shortest time"]);
       const blocks = [];
       picks.forEach(([k, i, t]) => {
-        const b = blocks.find((x) => x[1] === i);
+        const same = (j) => j === i || (PRIV.has(ops[j].mode) && PRIV.has(ops[i].mode));
+        const b = blocks.find((x) => same(x[1]));
         if (b) b[2].push(t); else blocks.push([k, i, [t]]);
       });
       const and = (a) => (a.length < 2 ? a[0] : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
       S.keyIdx = Object.fromEntries(picks.map(([k, i]) => [k, i]));
       html += `<h3>Options (click one for the route and its breakup)</h3>` + blocks.map(([k, i, tags]) => {
-        const ks = picks.filter((x) => x[1] === i).map((x) => x[0]).join(" ");
+        const ks = picks.filter((x) => x[1] === i || (PRIV.has(ops[x[1]].mode) && PRIV.has(ops[i].mode))).map((x) => x[0]).join(" ");
         const tag = { "cheap gen fast": "Cheapest and shortest", "cheap gen": "Cheapest, with or without time cost", "cheap fast": v > 0 ? "Cheapest (fare only) and shortest" : "Cheapest and shortest", "gen fast": "Cheapest with time cost and shortest" }[ks] || tags[0];
-        const what = ops[i].title.replace(/ [\d.]+ k?m$/, "").toLowerCase();
+        const what = PRIV.has(ops[i].mode) ? "private transport (two-wheeler or car)" : ops[i].title.replace(/ [\d.]+ k?m$/, "").toLowerCase();
         const note = tags.length > 1 ? `${and(tags.map((t, n) => (n ? t.toLowerCase() : t)))} are ${tags.length === 2 ? "both" : "all"} the same option here: ${what}.` : "";
         return block(ops[i], k, tag, note, i);
       }).join("");
       const shown = new Set(blocks.map((x) => x[1]));
+      if (blocks.some((x) => PRIV.has(ops[x[1]].mode))) ops.forEach((q, j) => { if (PRIV.has(q.mode)) shown.add(j); });
       const rest = ops.map((p, i) => [p, i]).filter(([, i]) => !shown.has(i));
       if (rest.length) {
         html += `<details class="jr-more" data-k="more"><summary>Other options (${rest.length})</summary>`;
@@ -445,7 +489,8 @@
       <li>Time cost = minutes × your income per working minute (income ÷ 176 hours).</li></ul>`,
     assumptions: `<ul><li>Walking 4.5 km/h. Rides to stops 15 km/h after a 3-minute wait.</li>
       <li>Each bus boarded is a new ticket; a metro trip across lines pays one fare.</li>
-      <li>Weekday timetables, no smart card discount.</li></ul>`,
+      <li>Weekday timetables, no smart card discount.</li>
+      <li>Private transport: ${fuelNote()} Two-wheeler ${C.tw_kmh} km/h, car ${C.car_kmh} km/h, slowed by the hour like the buses.</li></ul>`,
     limitations: `<ul><li>One point per locality: trips from its edges can differ.</li>
       <li>Metro lines opened after 2023 and Namo Bharat in Delhi are not in the trip search yet.</li>
       <li>Shared autos, Gramin Sewa and surveyed IPT routes are not in the trip search yet.</li>
@@ -454,7 +499,7 @@
     sources: `<ul><li>Bus and metro timetables: Transport Stack (GNCTD, IIIT Delhi).</li>
       <li>Bus speeds: live bus positions, Open Transit Data portal, Jul 2025 to Apr 2026.</li>
       <li>Localities: GSDL via DataMeet (CC0). Roads: TomTom MultiNet, under CSE's licence. E-rickshaw barred roads: Transport Department notification, Dec 11 2014, and Barapulla Road (2021).</li>
-      <li>Fares: DTC fare chart (2020); DMRC fares from Aug 25 2025; Delhi Gazette Jan 9 2023 (auto, taxi); Motor Vehicle Aggregator Guidelines 2025; petrol price Dec 11 2026; NDMC parking charges.</li>
+      <li>Fares: DTC fare chart (2020); DMRC fares from Aug 25 2025; Delhi Gazette Jan 9 2023 (auto, taxi); Motor Vehicle Aggregator Guidelines 2025; Delhi petrol and diesel prices Dec 16 2026, IGL CNG price Aug 29 2026, DERC EV charging rate; NDMC parking charges.</li>
       <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul>
       <p class="note">Prepared December 2026.</p>`,
     onCardClose() { S.d = null; S.open = null; clearPath(); paint(); },
