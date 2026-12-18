@@ -1,4 +1,4 @@
-/* Tab 2: Coverage and last mile. Data from data/coverage.js (built by scripts/dashboard/09_coverage_bands.py). */
+/* Section: Coverage and last mile. Data from data/coverage.js (built by scripts/dashboard/09_coverage_bands.py). */
 (function () {
   "use strict";
   const { esc, num } = DASH;
@@ -15,9 +15,12 @@
     { lbl: "Over 2 km", hex: "#a03a48", mode: "Auto, Gramin Sewa or cab (e-rickshaw up to 5 km)" },
   ];
   const SETS = {
-    any: { lbl: "Any bus stop, metro or Namo Bharat", short: "any stop or station" },
-    bus: { lbl: "Bus stops only", short: "a bus stop" },
-    rail: { lbl: "Metro and Namo Bharat only", short: "a metro gate or Namo Bharat station" },
+    any: { btn: "Bus + metro + Namo Bharat", lbl: "Any bus stop, metro or Namo Bharat station", short: "any stop or station" },
+    bus: { btn: "Bus", lbl: "Bus stops", short: "a bus stop" },
+    metro: { btn: "Metro", lbl: "Metro stations (gates where known)", short: "a metro gate or station" },
+    nb: { btn: "Namo Bharat", lbl: "Namo Bharat stations", short: "a Namo Bharat station" },
+    linkrail: { btn: "Bus links to metro + Namo Bharat", lbl: "Bus stops on routes that reach metro or Namo Bharat, and the stations", short: "a bus stop with a link to rail, or a station" },
+    linknb: { btn: "Bus links to Namo Bharat", lbl: "Bus stops on routes that reach Namo Bharat, and its stations", short: "a bus stop with a link to Namo Bharat, or its station" },
   };
   let set = "any";
   let selected = null; // { kind: "loc" | "sub", id }
@@ -89,13 +92,16 @@
     const b = new maplibregl.LngLatBounds();
     const walk = (c) => (typeof c[0] === "number" ? b.extend(c) : c.forEach(walk));
     walk(f.geometry.coordinates);
-    DASH.map.fitBounds(b, { padding: { top: 48, bottom: 72, left: 48, right: 400 }, maxZoom: maxZoom || 14, duration: 600 });
+    DASH.map.fitBounds(b, { padding: DASH.pad(), maxZoom: maxZoom || 14, duration: 600 });
   }
   function setSet(k) {
     set = k;
-    ["any", "bus", "rail"].forEach((s) => DASH.map.setLayoutProperty(`cov-img-${s}`, "visibility", s === k && bandsOn() ? "visible" : "none"));
+    Object.keys(SETS).forEach((s) => DASH.map.setLayoutProperty(`cov-img-${s}`, "visibility", s === k && bandsOn() ? "visible" : "none"));
+    document.querySelectorAll("#map-tools [data-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === k)));
     const nb = document.getElementById("cov-delhi");
     if (nb) nb.innerHTML = delhiLine();
+    const nm = document.getElementById("cov-now");
+    if (nm) nm.textContent = SETS[k].lbl;
     reopen();
   }
   const bandsOn = () => { const cb = document.querySelector('#box-legend input[data-l="bands"]'); return !cb || cb.checked; };
@@ -106,57 +112,55 @@
   }
 
   /* ---------------- panel text ---------------- */
-  const legendHtml = `
-    <div class="lg-group"><h3>Walking distance to</h3>
-      ${Object.entries(SETS).map(([k, v]) => `<label class="lg-radio"><input type="radio" name="cov-set" value="${k}"${k === "any" ? " checked" : ""}> ${esc(v.lbl)}</label>`).join("")}
-      <p class="note" id="cov-delhi"></p></div>
-    <div class="lg-group"><h3>Band and the last-mile mode it implies</h3>
-      <label class="lg-row"><input type="checkbox" data-l="bands" checked><span></span><span>Show the bands</span></label>
-      ${BAND.map((b) => `<div class="cov-lg"><span class="sw" style="background:${b.hex}"></span><span><b>${b.lbl}</b><br>${b.mode}</span></div>`).join("")}</div>
-    <div class="lg-group"><h3>Other layers</h3>
-      <label class="lg-row"><input type="checkbox" data-l="localities" checked><span class="sw sw-line" style="border-color:#1b1d1f;border-top-width:1.5px"></span><span>Locality outlines (396)</span></label>
-      <label class="lg-row"><input type="checkbox" data-l="subs" checked><span class="sw sw-dash" style="border-color:#4a4f55;border-top-width:1px"></span><span>Sub-locality outlines (2,285; zoom in)</span></label>
-      <label class="lg-row"><input type="checkbox" data-l="stops" checked><span class="sw sw-dot" style="background:#37414b"></span><span>Bus stops (zoom in)</span></label>
-      <label class="lg-row"><input type="checkbox" data-l="rail" checked><span class="sw sw-dot" style="background:#fff;border:2px solid #1b1d1f"></span><span>Metro gates and stations, Namo Bharat (zoom in)</span></label>
-    </div>`;
+  const legendHtml = () => `
+    <div class="lg-group" data-g="bands"><div class="lg-head"><label class="lg-main"><input type="checkbox" class="lg-master"><span class="lg-name">Walking distance</span></label>
+      <span class="lg-strip">${BAND.map((b) => `<i style="background:${b.hex}"></i>`).join("")}</span><button type="button" class="lg-exp" aria-expanded="false">▸</button></div>
+      <div class="lg-items" hidden><label class="lg-row"><input type="checkbox" data-l="bands" checked><span></span><span>Show the colours</span></label>
+      <p class="lg-sub">Walk to: <span id="cov-now"></span></p>
+      ${BAND.map((b) => `<div class="cov-lg"><span class="sw" style="background:${b.hex}"></span><span><b>${b.lbl}</b><br>${b.mode}</span></div>`).join("")}
+      <p class="note" id="cov-delhi"></p></div></div>
+    ${DASH.legend([
+      { key: "areas", label: "Localities", strip: ["#1b1d1f", "#4a4f55"], items: [
+        { l: "localities", label: "Locality outlines (396)", sw: `<span class="sw sw-line" style="border-color:#1b1d1f;border-top-width:1.5px"></span>` },
+        { l: "subs", label: "Sub-locality outlines (2,285; zoom in)", sw: `<span class="sw sw-dash" style="border-color:#4a4f55;border-top-width:1px"></span>` }] },
+      { key: "pt", label: "Stops and stations", strip: ["#37414b", "#B0216F", "#D7262F"], items: [
+        { l: "stops", label: "Bus stops (zoom in)", sw: `<span class="sw sw-dot" style="background:#37414b"></span>` },
+        { l: "rail", label: "Metro and Namo Bharat stations, metro gates", sw: `<span class="sw sw-ic">${window.ICONS ? ICONS.tag("metro", 18) : ""}</span>` }] },
+    ])}`;
+  const toolsHtml = () => `<div class="seg" role="group" aria-label="Walk to">${Object.entries(SETS).map(([k, v]) => `<button type="button" data-set="${k}" aria-pressed="${k === set}">${esc(v.btn)}</button>`).join("")}</div>`;
 
   const TAB = {
     id: "coverage",
     question: "How far does each locality have to walk to a bus stop, metro or Namo Bharat, and what does that imply for the last mile?",
     searchLabel: "Find a locality",
     searchHint: "Type a name, for example Sangam Vihar",
-    legendHtml,
-    how: `<ul><li>Pick what to measure the walk to under <b>Legend</b>: any stop or station, bus stops only, or metro and Namo Bharat only.</li>
-      <li>Click a locality for its card: the share of its area in each band, the last-mile mode each band implies, and its sub-localities from least to best covered.</li>
-      <li>Zoom in to click a sub-locality. Hover for names.</li>
-      <li>Search for a locality or sub-locality with the box above.</li>
-      <li>Press <b>Clear selection</b> at the top left of the map to start again.</li></ul>`,
-    method: `<p>Each band is a <b>walking distance on the road network</b>, not a circle drawn around a stop.</p>
-      <ol><li>Walking network: TomTom roads with motorways and expressways removed (25,740 km, 99.6% of it in one connected network).</li>
-      <li>Access points: ${num(C.counts.bus)} bus stops in the bus timetable (v32); ${C.counts.gates} metro gates within 600 m of their station; the station point for ${C.counts.no_gate} stations with no usable gate; ${C.counts.added} open metro stations missing from the timetable (from OpenStreetMap); ${C.counts.nb} Namo Bharat stations.</li>
-      <li>The shortest walk from every road junction to the nearest access point is found on the network, up to 2 km.</li>
-      <li>Delhi is cut into squares of about ${C.cell_m} m. Each square takes the straight line to its nearest walkable road, then the walk along the network.</li>
-      <li>Bands: 0 to 250 m, 250 to 500 m, 500 m to 1 km, 1 to 2 km, over 2 km. A locality's share is the share of its squares in each band.</li></ol>`,
-    assumptions: `<ul><li>Walking is allowed on every road except motorways and expressways, because TomTom has no footpaths, foot overbridges or subways. Real walks may be longer where crossings are missing.</li>
-      <li>Last-mile modes by band: walk up to 500 m; e-rickshaw from 500 m to 1 km; e-rickshaw, auto, Gramin Sewa or cab from 1 to 2 km; auto, Gramin Sewa or cab beyond 2 km (e-rickshaws up to 5 km, off the 236 barred roads).</li>
-      <li>Every stop counts the same, whatever its number of buses or trains. A stop with one bus an hour and a stop with sixty are both "coverage".</li>
-      <li>Bus stops just outside Delhi count, because people near the border use them.</li></ul>`,
-    limitations: `<ul><li>Coverage is distance only. It says nothing about how often buses come, where they go, or whether the walk is safe, shaded and lit.</li>
-      <li>Squares far from any road (forest, farmland, the airport, the Ridge, the Yamuna floodplain) take a straight line to the nearest road, so their distance is a rough one. 95% of squares are within 320 m of a walkable road.</li>
-      <li>Metro gates: the DMRC gate sheet is badly broken; 81 stations have no usable gate, so their station point is used.</li>
-      <li>Locality boundaries (GSDL) are administrative outlines and include parks, farmland and the floodplain, which lowers the share for large outer localities.</li></ul>`,
-    sources: `<ul><li>Bus stops, metro stations and Namo Bharat: Transport Stack static GTFS (GNCTD, IIIT Delhi), Dec 2026.</li>
-      <li>Metro gates: DMRC station and gate locations sheet on Transport Stack, cleaned.</li>
-      <li>Open stations missing from the timetables: © OpenStreetMap contributors via Overture Maps; opening dates from news reports.</li>
-      <li>Localities and sub-localities: GSDL localities and PIN code areas via DataMeet and ramSeraph/indian_admin_boundaries (CC0).</li>
-      <li>Roads: TomTom MultiNet, used under CSE's licence.</li>
-      <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors. Map library: MapLibre GL JS.</li></ul>
-      <p class="note">Prepared December 2026. Layers can be downloaded as shapefile, GeoPackage and GeoJSON (link to be added on publication).</p>`,
-    caption: `<b>Map 2.</b> Walking distance on roads from every part of Delhi to the nearest bus stop, metro gate or Namo Bharat station, Dec 2026, with the last-mile mode each band implies.<br><b>Source:</b> Transport Stack (GNCTD, IIIT Delhi); TomTom; GSDL via DataMeet; OpenStreetMap contributors.`,
+    legendHtml, toolsHtml,
+    searchOrder: ["Localities", "Sub-localities"],
+    how: `<ul><li>Pick what to walk to with the buttons at the top right of the map.</li>
+      <li>Colours show the walking distance; the Legend says which last-mile mode each distance suits.</li>
+      <li>Click a locality for its shares and its least covered parts. Zoom in to click a sub-locality.</li>
+      <li>Find a locality with the search box.</li></ul>`,
+    method: `<ul><li>Distances are real walks along roads, not circles around stops.</li>
+      <li>Delhi is cut into small squares of about ${C.cell_m} m. Each square gets the walk to the nearest stop or station.</li>
+      <li>Metro walks end at the station gates where they are known.</li>
+      <li>"Bus links" count only the bus stops on routes that also stop within 400 m of a metro or Namo Bharat station.</li>
+      <li>A locality's share is the share of its area in each distance band.</li></ul>`,
+    assumptions: `<ul><li>People can walk on every road except motorways and expressways.</li>
+      <li>Walk up to 500 m; e-rickshaw for 500 m to 1 km; e-rickshaw, auto, Gramin Sewa or cab for 1 to 2 km; auto, Gramin Sewa or cab beyond.</li>
+      <li>Every stop counts the same, however many buses or trains it has. Stops just outside Delhi count too.</li></ul>`,
+    limitations: `<ul><li>Distance only: it does not show how often buses come, or whether the walk is safe, shaded and lit.</li>
+      <li>Parks, farmland and the floodplain count as area, which lowers the share for large outer localities.</li></ul>
+      <p>See how long the full trip takes in <a href="#journeys">Neighbourhood to neighbourhood</a>.</p>`,
+    sources: `<ul><li>Bus stops, metro and Namo Bharat stations: Transport Stack timetables (GNCTD, IIIT Delhi), Dec 2026. Metro gates: DMRC gate sheet, cleaned.</li>
+      <li>New stations: © OpenStreetMap contributors via Overture Maps.</li>
+      <li>Localities: GSDL localities and PIN code areas via DataMeet (CC0).</li>
+      <li>Roads: TomTom MultiNet, under CSE's licence.</li>
+      <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul>
+      <p class="note">Prepared December 2026.</p>`,
     onCardClose() { selected = null; if (DASH.map.getLayer("cov-loc-hl")) highlight(); },
 
     init(map) {
-      ["any", "bus", "rail"].forEach((k) => {
+      Object.keys(SETS).forEach((k) => {
         map.addSource(`cov_img_${k}`, { type: "image", url: C.img[k], coordinates: C.corners });
         map.addLayer({ id: `cov-img-${k}`, type: "raster", source: `cov_img_${k}`, layout: { visibility: k === "any" ? "visible" : "none" },
           paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0.72, 15, 0.5], "raster-resampling": "nearest", "raster-fade-duration": 0 } });
@@ -179,11 +183,11 @@
       map.addLayer({ id: "cov-loc-hl", type: "line", source: "cov_loc", filter: ["==", ["get", "id"], "__none__"], paint: { "line-color": "#0b5563", "line-width": 3.5 } });
       map.addLayer({ id: "cov-bus", type: "circle", source: "cov_bus", minzoom: 12.5,
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12.5, 1.6, 16, 4], "circle-color": "#37414b", "circle-stroke-color": "#fff", "circle-stroke-width": 0.8 } });
-      const railPaint = { "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 2.5, 16, 6], "circle-color": "#fff", "circle-stroke-color": "#1b1d1f", "circle-stroke-width": 1.8 };
-      map.addLayer({ id: "cov-gates", type: "circle", source: "cov_gates", minzoom: 14, paint: { "circle-radius": 3, "circle-color": "#1b1d1f", "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
-      map.addLayer({ id: "cov-metro", type: "circle", source: "cov_metro", minzoom: 10, paint: railPaint });
-      map.addLayer({ id: "cov-added", type: "circle", source: "cov_added", minzoom: 10, paint: railPaint });
-      map.addLayer({ id: "cov-nb", type: "circle", source: "cov_nb", minzoom: 10, paint: { ...railPaint, "circle-stroke-color": "#D7262F" } });
+      const ic = (img, a, b) => ({ "icon-image": img, "icon-size": ["interpolate", ["linear"], ["zoom"], 10, a, 16, b], "icon-allow-overlap": true, "icon-ignore-placement": true });
+      map.addLayer({ id: "cov-gates", type: "symbol", source: "cov_gates", minzoom: 14, layout: ic("ic-gate", 0.32, 0.45) });
+      map.addLayer({ id: "cov-metro", type: "symbol", source: "cov_metro", minzoom: 10, layout: ic("ic-metro", 0.28, 0.55) });
+      map.addLayer({ id: "cov-added", type: "symbol", source: "cov_added", minzoom: 10, layout: ic("ic-metro", 0.28, 0.55) });
+      map.addLayer({ id: "cov-nb", type: "symbol", source: "cov_nb", minzoom: 10, layout: ic("ic-nb", 0.32, 0.6) });
 
       DASH.hover(["cov-metro", "cov-added", "cov-nb", "cov-gates", "cov-bus", "cov-sub-fill", "cov-loc-fill"], (f, id) => {
         const p = f.properties;
@@ -203,10 +207,10 @@
       });
 
       const items = [];
-      C.localities.features.forEach((f) => items.push({ label: `${f.properties.n} (locality)`, go: () => { zoomTo(f, 14); locCard(f.properties); } }));
+      C.localities.features.forEach((f) => items.push({ group: "Localities", label: f.properties.n, go: () => { zoomTo(f, 14); locCard(f.properties); } }));
       C.sublocalities.features.forEach((f) => {
         const par = C.localities.features.find((x) => x.properties.id === f.properties.p);
-        items.push({ label: `${f.properties.n}, ${par ? par.properties.n : ""} (sub-locality)`, go: () => { zoomTo(f, 15); subCard(f.properties); } });
+        items.push({ group: "Sub-localities", label: f.properties.n, sub: par ? `in ${par.properties.n}` : "", go: () => { zoomTo(f, 15); subCard(f.properties); } });
       });
       DASH.setSearch(items);
     },
@@ -217,11 +221,9 @@
         if (cb.dataset.l === "bands") { setSet(set); return; }
         groups[cb.dataset.l].forEach((id) => map.setLayoutProperty(id, "visibility", cb.checked ? "visible" : "none"));
       }));
-      document.querySelectorAll('#box-legend input[name="cov-set"]').forEach((r) => {
-        r.checked = r.value === set;
-        r.addEventListener("change", () => r.checked && setSet(r.value));
-      });
+      document.querySelectorAll("#map-tools [data-set]").forEach((b) => b.addEventListener("click", () => setSet(b.dataset.set)));
       document.getElementById("cov-delhi").innerHTML = delhiLine();
+      document.getElementById("cov-now").textContent = SETS[set].lbl;
     },
   };
   DASH.register(TAB);

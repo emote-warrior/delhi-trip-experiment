@@ -1,4 +1,4 @@
-/* Tab 4: Neighbourhood to neighbourhood. Data: data/journeys_index.js (window.JIDX) and one file per
+/* Section: Neighbourhood to neighbourhood. Data: data/journeys_index.js (window.JIDX) and one file per
    origin, data/journeys/o_<id>.js (window.JRN[id]), loaded on click; both built by
    scripts/dashboard/11_journeys (11a to 11d). Locality outlines from data/coverage.js (tab 2). */
 (function () {
@@ -83,7 +83,7 @@
       const fare = ptFare(legs), hasM = legs.some((l) => l[0][0] === "m");
       mileChoices(am, aer).forEach((a) => mileChoices(em, eer).forEach((e) => {
         const cost = fare + a.fare + e.fare;
-        out.push({ g: "pt", cls, k, mode: hasM ? "metro" : "bus", tot, ivt, wait, legs, xf, a, e, am, em, fare, cost,
+        out.push({ g: "pt", cls, k, mode: hasM ? "metro" : "bus", tot, ivt, wait, legs, xf, a, e, am, em, aer, eer, fare, cost,
           range: a.range || e.range ? [fare + (a.range ? a.range[0] : a.fare) + (e.range ? e.range[0] : e.fare), fare + (a.range ? a.range[1] : a.fare) + (e.range ? e.range[1] : e.fare)] : null,
           title: legs.map((l) => routeName(l[0])).join(" → ") });
       }));
@@ -107,66 +107,55 @@
   }
   const stopName = (i) => (X.stops[i] ? X.stops[i][0] : `stop ${i}`);
 
-  /* ---------------- cheapest mode for every destination ---------------- */
-  function cheapestAll() {
-    const o = S.o, R = window.JRN[o], res = {};
-    if (!R) return res;
-    X.loc.forEach(([d]) => { if (d === o) return; const ops = options(o, d); res[d] = ops.length ? ops[0].mode : "none"; });
-    return res;
-  }
+  /* ---------------- map of neighbourhoods (no colouring by mode: explore freely) ---------------- */
   function paint() {
     const m = DASH.map; if (!m.getSource("jr_loc")) return;
-    const best = S.o != null ? cheapestAll() : {};
-    LOCS.features.forEach((f) => { f.properties.m = S.o == null ? "" : (+f.properties.id === S.o ? "origin" : best[+f.properties.id] || "none"); });
+    LOCS.features.forEach((f) => { const id = +f.properties.id; f.properties.m = id === S.o ? "o" : id === S.d ? "d" : ""; });
     m.getSource("jr_loc").setData(LOCS);
-    const counts = {}; Object.values(best).forEach((k) => { counts[k] = (counts[k] || 0) + 1; });
-    S.counts = counts;
-    const el = document.getElementById("jr-counts");
-    if (el) el.innerHTML = S.o == null ? "Click a neighbourhood to colour the map from it." :
-      `From <b>${esc(locById.get(S.o).n)}</b> at ${hm(depMin())}: ` + Object.keys(MODE).filter((k) => counts[k]).map((k) => `${MODE[k].lbl.split(" (")[0].toLowerCase()} ${Math.round(counts[k] / (X.loc.length - 1) * 100)}%`).join(", ") + " of neighbourhoods.";
   }
 
-  /* ---------------- loading an origin file ---------------- */
-  function load(o, done) {
-    if (window.JRN[o]) return done();
+  /* ---------------- loading files: journeys of an origin, road paths of a neighbourhood ---------------- */
+  function loadScript(src, have, done, fail) {
+    if (have()) return done();
     const s = document.createElement("script");
-    s.src = `data/journeys/o_${o}.js`; s.onload = done;
-    s.onerror = () => DASH.showCard(`<p class="flag">The journey file for this neighbourhood could not be loaded.</p>`);
+    s.src = src; s.onload = done; s.onerror = fail || done;
     document.head.appendChild(s);
+  }
+  window.ACC = window.ACC || {};
+  const loadAcc = (id, done) => loadScript(`data/access/a_${id}.js`, () => !!window.ACC[id], done, () => { window.ACC[id] = {}; done(); });
+  function load(o, done) {
+    if (window.JRN[o]) return loadAcc(o, done);
     DASH.showCard(`<p class="kind">Neighbourhood to neighbourhood</p><h2>${esc(locById.get(o).n)}</h2><p class="note">Loading journeys…</p>`);
+    loadScript(`data/journeys/o_${o}.js`, () => !!window.JRN[o], () => loadAcc(o, done),
+      () => DASH.showCard(`<p class="flag">The journey file for this neighbourhood could not be loaded.</p>`));
   }
   function setOrigin(o) {
     S.o = o; S.d = null; S.open = -1; clearPath();
-    load(o, () => { paint(); highlight(); originCard(); });
+    load(o, () => { paint(); originCard(); });
   }
   function setDest(d) {
     if (S.o == null) return setOrigin(d);
     if (d === S.o) return originCard();
-    S.d = d; S.open = -1; highlight(); pairCard();
+    S.d = d; S.open = -1; paint();
+    loadAcc(d, pairCard);
   }
 
   /* ---------------- cards ---------------- */
-  function controls() {
-    return `<div class="jr-ctl"><button class="chip" data-step="-1" aria-label="Earlier departure">◀</button>` +
-      `<span>Leaving at <b>${hm(depMin())}</b></span><button class="chip" data-step="1" aria-label="Later departure">▶</button></div>`;
-  }
-  function bindControls() {
-    document.querySelectorAll("#card-body [data-step]").forEach((b) => b.addEventListener("click", () => setDep(S.di + +b.dataset.step)));
+  const leaving = () => `<p class="note">Leaving at <b>${hm(depMin())}</b>. Change the time and the settings at the top right of the map.</p>`;
+  function bindActs() {
     document.querySelectorAll("#card-body [data-act]").forEach((b) => b.addEventListener("click", () => {
       const a = b.dataset.act;
-      if (a === "swap" && S.d != null) { const d = S.o; setOrigin(S.d); S.pendingDest = d; }
-      if (a === "new") { S.o = null; S.d = null; clearPath(); paint(); highlight(); DASH.hideCard(); }
-      if (a === "orig") { S.d = null; clearPath(); highlight(); originCard(); }
+      if (a === "swap" && S.d != null) { const d = S.o; S.pendingDest = d; setOrigin(S.d); }
+      if (a === "new") { S.o = null; S.d = null; clearPath(); paint(); DASH.hideCard(); }
+      if (a === "orig") { S.d = null; clearPath(); paint(); originCard(); }
     }));
   }
   function originCard() {
-    const l = locById.get(S.o), c = S.counts || {};
-    const rows = Object.keys(MODE).filter((k) => c[k]).map((k) => `<tr><td><i class="jr-sw" style="background:${MODE[k].hex}"></i>${esc(MODE[k].lbl)}</td><td>${num(c[k])}</td></tr>`).join("");
-    DASH.showCard(`<p class="kind">Origin neighbourhood</p><h2>${esc(l.n)}</h2>${controls()}` +
-      `<p class="note">Now click a destination on the map, or search for one. The map shows the cheapest likely way to reach every other neighbourhood from here.</p>` +
-      `<h3>Cheapest likely mode, number of neighbourhoods</h3><table class="cov-table"><tbody>${rows}</tbody></table>` +
-      `<p class="note">Journey point: ${esc(l.src)}.</p><p><button class="chip" data-act="new">Choose another origin</button></p>`);
-    bindControls();
+    const l = locById.get(S.o);
+    DASH.showCard(`<p class="kind">Origin</p><h2>${esc(l.n)}</h2>${leaving()}` +
+      `<p>Now click a destination on the map, or search for one.</p>` +
+      `<p><button class="chip" data-act="new">Choose another origin</button></p>`);
+    bindActs();
     if (S.pendingDest != null) { const d = S.pendingDest; S.pendingDest = null; setDest(d); }
   }
   function legsHtml(p) {
@@ -174,60 +163,108 @@
     parts.push(`<li><span class="jr-dot" style="background:${MODE[p.a.mode].hex}"></span>${esc(p.a.lbl)} to ${esc(stopName(p.legs[0][1]))}</li>`);
     p.legs.forEach((l, i) => {
       const isM = l[0][0] === "m", r = X.routes[l[0]] || [l[0], ""];
-      parts.push(`<li><span class="jr-dot" style="background:${isM ? MODE.metro.hex : MODE.bus.hex}"></span><b>${esc(routeName(l[0]))}</b> ${isM ? "" : `<span class="note">(${esc(r[1])})</span>`} from ${esc(stopName(l[1]))} to ${esc(stopName(l[2]))}` +
-        `<span class="note"> · ${isM ? `${l[3].toFixed(1)} km by track` : `${l[3]} fare stage${l[3] > 1 ? "s" : ""}`}</span></li>`);
+      parts.push(`<li><span class="jr-dot" style="background:${isM ? MODE.metro.hex : MODE.bus.hex}"></span><b>${esc(routeName(l[0]))}</b> ${isM ? "" : `<span class="note">(${esc(r[1])})</span>`} from ${esc(stopName(l[1]))} to ${esc(stopName(l[2]))}</li>`);
       if (i < p.legs.length - 1) parts.push(`<li class="note"><span class="jr-dot" style="background:#9aa0a6"></span>${p.legs[i + 1][1] === l[2] ? "Change here" : `Walk to ${esc(stopName(p.legs[i + 1][1]))}`} (${p.xf[i]} min)</li>`);
     });
     parts.push(`<li><span class="jr-dot" style="background:${MODE[p.e.mode].hex}"></span>${esc(p.e.lbl)} to the destination</li>`);
     return `<ol class="jr-legs">${parts.join("")}</ol>`;
   }
+
+  // length of a line in metres
+  function lenM(cs) {
+    let d = 0;
+    for (let i = 1; i < cs.length; i++) {
+      const [x1, y1] = cs[i - 1], [x2, y2] = cs[i], k = Math.PI / 180;
+      const a = Math.sin((y2 - y1) * k / 2) ** 2 + Math.cos(y1 * k) * Math.cos(y2 * k) * Math.sin((x2 - x1) * k / 2) ** 2;
+      d += 12742000 * Math.asin(Math.sqrt(a));
+    }
+    return d;
+  }
+  const sxy = (i) => (X.stops[i] ? [X.stops[i][1], X.stops[i][2]] : null);
+  // Leg by leg: distance, time, fare and the cost of the time spent (walking, waiting and riding).
+  function breakup(p) {
+    const v = vot(), rows = [];
+    const add = (what, dist, mins, fare, kind) => rows.push({ what, dist, mins, fare, kind });
+    if (p.g !== "pt") {
+      const road = window.JRN[S.o].r[locById.get(S.d).i], er = window.JRN[S.o].e[locById.get(S.d).i];
+      const dist = p.mode === "erick" ? er : road;
+      if (p.mode === "car" || p.mode === "tw") {
+        const fuel = Math.round(road / 1000 / C[p.mode === "car" ? "car_kmpl" : "tw_kmpl"] * C.petrol), park = C[p.mode === "car" ? "car_park" : "tw_park"];
+        add("Parking and walking to the vehicle", null, C.park_min, park, "walk");
+        add(`${MODE[p.mode].lbl.split(" (")[0]} (fuel)`, dist, p.tot - C.park_min, fuel, "ride");
+      } else if (p.mode === "walk") add("Walk", dist, p.tot, 0, "walk");
+      else { add("Waiting for the ride", null, C.ride_wait_min, 0, "wait"); add(MODE[p.mode].lbl, dist, p.tot - C.ride_wait_min, p.cost, "ride"); }
+    } else {
+      const aDist = p.a.mode === "erick" ? p.aer : p.am, eDist = p.e.mode === "erick" ? p.eer : p.em;
+      const accT = p.am <= C.max_walk_m ? walkMin(p.am) : rideMin(p.am), egrT = p.em <= C.max_walk_m ? walkMin(p.em) : rideMin(p.em);
+      add(`${p.a.mode === "walk" ? "Walk" : MODE[p.a.mode].lbl} to the first stop`, aDist, accT, p.a.fare, p.a.mode === "walk" ? "walk" : "ride");
+      add("Waiting at stops and stations", null, p.wait, 0, "wait");
+      // in-vehicle time shared out by leg length
+      const lens = p.legs.map((l) => (l[0][0] === "m" ? l[3] * 1000 : (() => { const a = sxy(l[1]), b = sxy(l[2]); return a && b ? lenM(lineFor(l[0], a, b)) : 0; })()));
+      const tl = lens.reduce((a, b) => a + b, 0) || 1;
+      let mk = 0;
+      p.legs.forEach((l, i) => {
+        const isM = l[0][0] === "m"; let fare = 0;
+        if (isM) { mk += l[3]; const nx = p.legs[i + 1]; if (!nx || nx[0][0] !== "m") { fare = metroFare(mk); mk = 0; } }
+        else fare = busFare(l[3]);
+        add(`${routeName(l[0])}, ${stopName(l[1])} to ${stopName(l[2])}`, lens[i], (p.ivt || 0) * lens[i] / tl, fare, isM ? "metro" : "bus");
+        if (i < p.legs.length - 1 && p.xf[i] > 0) add(p.legs[i + 1][1] === l[2] ? "Change (within the station)" : "Walk to change", p.legs[i + 1][1] === l[2] ? null : p.xf[i] * C.walk_kmh * 1000 / 60, p.xf[i], 0, "walk");
+      });
+      add(`${p.e.mode === "walk" ? "Walk" : MODE[p.e.mode].lbl} from the last stop`, eDist, egrT, p.e.fare, p.e.mode === "walk" ? "walk" : "ride");
+    }
+    const kmTxt = (m) => (m == null || m < 0 ? "" : km(m));
+    const tot = rows.reduce((a, r) => ({ d: a.d + (r.dist > 0 ? r.dist : 0), t: a.t + r.mins, f: a.f + r.fare }), { d: 0, t: 0, f: 0 });
+    const tc = (mins) => `₹${Math.round(mins * v)}`;
+    return `<table class="cov-table jr-break"><thead><tr><th>Part</th><th>Distance</th><th>Time</th><th>Fare</th>${v > 0 ? "<th>Time cost</th>" : ""}</tr></thead><tbody>` +
+      rows.map((r) => `<tr><td>${esc(r.what)}</td><td class="gt-num">${kmTxt(r.dist)}</td><td class="gt-num">${dur(r.mins)}</td><td class="gt-num">${r.fare ? rs(r.fare) : "–"}</td>${v > 0 ? `<td class="gt-num">${tc(r.mins)}</td>` : ""}</tr>`).join("") +
+      `<tr class="jr-tot"><td>Total</td><td class="gt-num">${km(tot.d)}</td><td class="gt-num">${dur(p.tot)}</td><td class="gt-num">${rs(p.cost)}</td>${v > 0 ? `<td class="gt-num">${tc(p.tot)}</td>` : ""}</tr></tbody></table>` +
+      (v > 0 ? `<p class="note">Fare plus time cost: <b>₹${Math.round(gen(p))}</b>. Time cost = minutes × ₹${v.toFixed(2)} a minute.</p>` : "") +
+      (p.range ? `<p class="note">Cab fares vary from ${rs(p.range[0])} to ${rs(p.range[1])} with demand.</p>` : "");
+  }
   function optRow(p, i, tag) {
-    let cost = p.range ? `${rs(p.cost)}<span class="note"> (${rs(p.range[0])} to ${rs(p.range[1])})</span>` : rs(p.cost);
-    if (tag && /with time cost/.test(tag) && vot() > 0) cost += `<span class="note"> + ₹${Math.round(p.tot * vot())} time = ₹${Math.round(gen(p))}</span>`;
-    const sub = p.g === "pt" ? `${X.classes[p.cls]}${p.a.mode !== "walk" || p.e.mode !== "walk" ? ` · ${[p.a, p.e].filter((x) => x.mode !== "walk").map((x) => MODE[x.mode].lbl.toLowerCase()).join(" and ")} for the last mile` : ""}` : GROUP[p.g];
-    const times = p.g === "pt" ? `<span class="note">wait and change ${dur(p.wait)} · in vehicle ${dur(p.ivt)}</span>` : "";
+    const cost = p.range ? `${rs(p.cost)}<span class="note"> (${rs(p.range[0])} to ${rs(p.range[1])})</span>` : rs(p.cost);
+    const sub = p.g === "pt" ? `${X.classes[p.cls]}${p.a.mode !== "walk" || p.e.mode !== "walk" ? ` · ${[p.a, p.e].filter((x) => x.mode !== "walk").map((x) => MODE[x.mode].lbl.toLowerCase()).join(" and ")} for the first or last mile` : ""}` : GROUP[p.g];
     return `<tr data-i="${i}" class="${S.open === i ? "on" : ""}"><td><i class="jr-sw" style="background:${MODE[p.mode].hex}"></i>${tag ? `<span class="jr-tag">${tag}</span> ` : ""}<button class="jr-opt">${esc(p.title)}</button>` +
-      `<span class="gt-sub">${esc(sub)}</span>${times}${S.open === i && p.g === "pt" ? legsHtml(p) : ""}</td><td class="gt-num">${dur(p.tot)}</td><td class="gt-num">${cost}</td></tr>`;
+      `<span class="gt-sub">${esc(sub)}</span>${S.open === i ? (p.g === "pt" ? legsHtml(p) : "") + breakup(p) : ""}</td><td class="gt-num">${dur(p.tot)}</td><td class="gt-num">${cost}</td></tr>`;
   }
   function spark() {
-    // fastest public transport time at every departure of the day
     const R = window.JRN[S.o], arr = R.j[S.d] || [];
     const v = X.deps.map((_, di) => { let b = null; arr.forEach((p) => { const t = dec(p[7], p[8], di); if (t != null && (b == null || t < b)) b = t; }); return b; });
     const ok = v.filter((x) => x != null); if (!ok.length) return "";
     const mx = Math.max(...ok), W = 300, H = 56, bw = W / v.length;
     const bars = v.map((t, i) => (t == null ? "" : `<rect data-di="${i}" x="${(i * bw).toFixed(1)}" y="${(H - (t / mx) * (H - 4)).toFixed(1)}" width="${(bw - 1).toFixed(1)}" height="${((t / mx) * (H - 4)).toFixed(1)}" fill="${i === S.di ? "#0b5563" : "#b9c8cb"}"><title>${hm(X.deps[i])}: ${dur(t)}</title></rect>`)).join("");
     return `<h3>Fastest public transport time by departure, 6 am to 11 pm</h3><svg class="jr-spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Fastest public transport time ranges from ${dur(Math.min(...ok))} to ${dur(mx)} over the day">${bars}</svg>` +
-      `<p class="note">Range over the day: ${dur(Math.min(...ok))} to ${dur(mx)}. Click a bar to pick that departure.</p>`;
+      `<p class="note">From ${dur(Math.min(...ok))} to ${dur(mx)} over the day. Click a bar to pick that time.</p>`;
+  }
+  // the five fastest distinct public transport journeys (one per stored option)
+  function topPT(ops) {
+    const seen = new Set(), out = [];
+    ops.map((p, i) => [p, i]).filter(([p]) => p.g === "pt").sort((a, b) => a[0].tot - b[0].tot || a[0].cost - b[0].cost)
+      .forEach(([p, i]) => { if (!seen.has(p.k) && out.length < 5) { seen.add(p.k); out.push(i); } });
+    return out;
   }
   function pairCard() {
     const o = locById.get(S.o), d = locById.get(S.d), R = window.JRN[S.o];
     const ops = options(S.o, S.d);
     S.ops = ops;
     const road = R.r[d.i];
-    let html = `<p class="kind">Journey</p><h2>${esc(o.n)} to ${esc(d.n)}</h2>${controls()}` +
-      `<p class="note">${road >= 0 ? `${km(road)} by road. ` : ""}${S.women ? "Free bus travel for women applied. " : ""}${S.ac ? "AC bus fares." : "Non-AC bus fares."}</p>`;
+    let html = `<p class="kind">Journey</p><h2>${esc(o.n)} to ${esc(d.n)}</h2>${leaving()}` +
+      `<p class="note">${road >= 0 ? `${km(road)} by road. ` : ""}${S.women ? "Free bus travel for women. " : ""}${S.ac ? "AC bus fares." : "Non-AC bus fares."}</p>`;
+    let primary = null;
     if (!ops.length) html += `<p class="flag">No option found from this neighbourhood's journey point.</p>`;
     else {
       const fastest = ops.reduce((a, b) => (b.tot < a.tot ? b : a));
       const iF = ops.indexOf(fastest);
       const v = vot();
       const iG = v > 0 ? ops.reduce((bi, p, i) => (gen(p) < gen(ops[bi]) - 1e-9 || (Math.abs(gen(p) - gen(ops[bi])) < 1e-9 && p.tot < ops[bi].tot) ? i : bi), 0) : -1;
-      // one row per distinct option, tags joined when the same option wins more than one test
       const top = [];
       const add = (i, t) => { const r = top.find((x) => x[0] === i); if (r) r[1].push(t); else top.push([i, [t]]); };
-      if (iG >= 0) add(iG, "Cheapest (with time cost)");
-      add(0, v > 0 ? "Cheapest (without time cost)" : "Cheapest");
+      add(0, v > 0 ? "Cheapest (fare only)" : "Cheapest");
+      if (iG >= 0) add(iG, "Cheapest with time cost");
       add(iF, "Fastest");
-      html += `<table class="cov-table jr-table"><thead><tr><th>Option</th><th>Time</th><th>Cost</th></tr></thead><tbody>` +
+      if (S.open === -1) S.open = top[0][0];
+      html += `<table class="cov-table jr-table"><thead><tr><th>Option (click for the breakup)</th><th>Time</th><th>Cost</th></tr></thead><tbody>` +
         top.map(([i, t]) => optRow(ops[i], i, t.join(", "))).join("") + `</tbody></table>`;
-      if (v > 0) {
-        const c = ops[0], g = ops[iG], tc = (p) => Math.round(p.tot * v);
-        const lbl = (p) => esc(p.title);
-        html += `<p class="note jr-tc">Time valued at ₹${v.toFixed(2)} a minute (income ₹${Math.round(S.inc).toLocaleString("en-IN")} a month). ` +
-          (iG === 0
-            ? `With time cost, ${lbl(c)} costs ₹${tc(c)} more (₹${Math.round(gen(c))} in all), but it still remains the cheapest.`
-            : `With time cost, ${lbl(c)} costs ₹${tc(c)} more (₹${Math.round(gen(c))} in all), so the cheapest is now ${lbl(g)} at ₹${Math.round(gen(g))} (₹${Math.round(g.cost)} fare and ₹${tc(g)} time).`) + `</p>`;
-      }
       const shown = new Set(top.map((x) => x[0]));
       const rest = ops.map((p, i) => [p, i]).filter(([, i]) => !shown.has(i));
       if (rest.length) {
@@ -238,27 +275,32 @@
         });
         html += `</details>`;
       }
-      if (!ops.some((p) => p.g === "pt")) html += `<p class="flag">No public transport journey was found: no bus stop within the walking or ride limits, or no trip at this time.</p>`;
+      if (!ops.some((p) => p.g === "pt")) html += `<p class="flag">No public transport journey was found: no stop within reach, or no trip at this time.</p>`;
       html += spark();
+      primary = S.open >= 0 && ops[S.open].g === "pt" ? S.open : (topPT(ops)[0] ?? -1);
     }
-    html += `<p class="note">Cost is for one person, one way. Cab shows the base fare with the 0.5 to 2 times range the aggregator rules allow. Click an option to see its legs on the map.</p>` +
+    html += `<p class="note">One person, one way. The map shows the five fastest public transport journeys: the chosen one in colour, the others in grey.</p>` +
       `<p><button class="chip" data-act="swap">Swap direction</button> <button class="chip" data-act="orig">Back to origin</button> <button class="chip" data-act="new">New origin</button></p>`;
     DASH.showCard(html);
-    bindControls();
+    bindActs();
     document.querySelectorAll("#card-body .jr-opt").forEach((b) => b.addEventListener("click", () => {
-      const i = +b.closest("tr").dataset.i; S.open = S.open === i ? -1 : i; S.moreOpen = !!b.closest(".jr-more"); pairCard();
+      const i = +b.closest("tr").dataset.i; S.open = S.open === i ? -2 : i; S.moreOpen = !!b.closest(".jr-more"); pairCard();
     }));
     document.querySelectorAll("#card-body .jr-spark rect").forEach((r) => r.addEventListener("click", () => setDep(+r.dataset.di)));
-    drawPath(S.open >= 0 ? ops[S.open] : ops.find((p) => p.g === "pt"));
+    if (ops.length) {
+      const five = topPT(ops);
+      const order = primary != null && primary >= 0 ? [primary, ...five.filter((i) => ops[i].k !== ops[primary].k).slice(0, 4)] : five;
+      drawPaths(order.map((i) => ops[i]));
+    } else clearPath();
   }
   function setDep(i) {
     S.di = Math.max(0, Math.min(X.deps.length - 1, i));
     const sl = document.getElementById("jr-dep"); if (sl) { sl.value = S.di; document.getElementById("jr-dep-l").textContent = hm(depMin()); }
-    S.open = -1; paint();
+    S.open = -1;
     if (S.d != null) pairCard(); else if (S.o != null) originCard();
   }
 
-  /* ---------------- journey on the map ---------------- */
+  /* ---------------- journeys on the map ---------------- */
   const EMPTY = { type: "FeatureCollection", features: [] };
   function nearestIdx(cs, p) { let b = 0, bd = Infinity; cs.forEach((c, i) => { const d = (c[0] - p[0]) ** 2 + (c[1] - p[1]) ** 2; if (d < bd) { bd = d; b = i; } }); return b; }
   function clip(cs, a, b) {
@@ -269,142 +311,158 @@
   function lineFor(key, a, b) {
     if (key[0] === "b") { const f = routeF.get(key.slice(1)); if (f && f.geometry.type === "LineString") return clip(f.geometry.coordinates, a, b); }
     if (key[0] === "m" && N) {
-      const r = X.routes[key]; const f = r && N.metro.lines.features.find((x) => x.properties.ft === r[1]) ;
+      const r = X.routes[key]; const f = r && N.metro.lines.features.find((x) => x.properties.ft === r[1]);
       if (f && f.geometry.type === "LineString") return clip(f.geometry.coordinates, a, b);
     }
     return [a, b];
   }
-  function drawPath(p) {
+  // Google encoded polyline (precision 5) to [lon, lat] pairs
+  function decode(str) {
+    const out = []; let i = 0, lat = 0, lon = 0;
+    while (i < str.length) {
+      for (const k of [0, 1]) {
+        let r = 0, s = 0, b;
+        do { b = str.charCodeAt(i++) - 63; r |= (b & 0x1f) << s; s += 5; } while (b >= 0x20);
+        const d = r & 1 ? ~(r >> 1) : r >> 1;
+        if (k === 0) lat += d; else lon += d;
+      }
+      out.push([lon / 1e5, lat / 1e5]);
+    }
+    return out;
+  }
+  // road path between a neighbourhood point and a stop; e-rickshaws avoid the barred roads
+  function roadPath(loc, stopIdx, mode, fromStop) {
+    const a = (window.ACC[loc.id] || {})[stopIdx];
+    let cs = a ? decode(mode === "erick" && a[1] ? a[1] : a[0]) : [loc.xy, sxy(stopIdx)];
+    if (fromStop) cs = cs.slice().reverse();
+    return cs;
+  }
+  function drawPaths(list) {
     const m = DASH.map; if (!m.getSource("jr_path")) return;
-    if (!p || p.g !== "pt") return clearPath();
+    if (!list.length) return clearPath();
     const o = locById.get(S.o), d = locById.get(S.d), feats = [], pts = [];
-    const sxy = (i) => (X.stops[i] ? [X.stops[i][1], X.stops[i][2]] : null);
-    const first = sxy(p.legs[0][1]), last = sxy(p.legs[p.legs.length - 1][2]);
-    if (first) feats.push({ type: "Feature", properties: { k: p.a.mode === "walk" ? "walk" : "ride" }, geometry: { type: "LineString", coordinates: [o.xy, first] } });
-    p.legs.forEach((l, i) => {
-      const a = sxy(l[1]), b = sxy(l[2]); if (!a || !b) return;
-      feats.push({ type: "Feature", properties: { k: l[0][0] === "m" ? "metro" : "bus" }, geometry: { type: "LineString", coordinates: lineFor(l[0], a, b) } });
-      pts.push({ type: "Feature", properties: { n: stopName(l[1]) }, geometry: { type: "Point", coordinates: a } });
-      pts.push({ type: "Feature", properties: { n: stopName(l[2]) }, geometry: { type: "Point", coordinates: b } });
-      const nx = p.legs[i + 1]; if (nx && nx[1] !== l[2] && sxy(nx[1])) feats.push({ type: "Feature", properties: { k: "walk" }, geometry: { type: "LineString", coordinates: [b, sxy(nx[1])] } });
+    const ln = (coords, k, r) => feats.push({ type: "Feature", properties: { k, r }, geometry: { type: "LineString", coordinates: coords } });
+    list.forEach((p, r) => {
+      const first = p.legs[0][1], last = p.legs[p.legs.length - 1][2];
+      if (sxy(first)) ln(roadPath(o, first, p.a.mode, false), p.a.mode === "walk" ? "walk" : "ride", r);
+      p.legs.forEach((l, i) => {
+        const a = sxy(l[1]), b = sxy(l[2]); if (!a || !b) return;
+        ln(lineFor(l[0], a, b), l[0][0] === "m" ? "metro" : "bus", r);
+        if (r === 0) {
+          pts.push({ type: "Feature", properties: { n: stopName(l[1]) }, geometry: { type: "Point", coordinates: a } });
+          pts.push({ type: "Feature", properties: { n: stopName(l[2]) }, geometry: { type: "Point", coordinates: b } });
+        }
+        const nx = p.legs[i + 1]; if (nx && nx[1] !== l[2] && sxy(nx[1])) ln([b, sxy(nx[1])], "walk", r);
+      });
+      if (sxy(last)) ln(roadPath(d, last, p.e.mode, true), p.e.mode === "walk" ? "walk" : "ride", r);
     });
-    if (last) feats.push({ type: "Feature", properties: { k: p.e.mode === "walk" ? "walk" : "ride" }, geometry: { type: "LineString", coordinates: [last, d.xy] } });
     m.getSource("jr_path").setData({ type: "FeatureCollection", features: feats });
     m.getSource("jr_pstops").setData({ type: "FeatureCollection", features: pts });
     const bb = new maplibregl.LngLatBounds(o.xy, o.xy); bb.extend(d.xy); feats.forEach((f) => f.geometry.coordinates.forEach((c) => bb.extend(c)));
-    const narrow = window.innerWidth < 900;
-    m.fitBounds(bb, { padding: narrow ? 40 : { top: 56, bottom: 80, left: 56, right: 440 }, maxZoom: 15, duration: 600 });
+    m.fitBounds(bb, { padding: DASH.pad(), maxZoom: 15, duration: 600 });
   }
   function clearPath() { const m = DASH.map; if (m && m.getSource("jr_path")) { m.getSource("jr_path").setData(EMPTY); m.getSource("jr_pstops").setData(EMPTY); } }
-  function highlight() {
-    const m = DASH.map; if (!m.getLayer("jr-o")) return;
-    m.setFilter("jr-o", ["==", ["get", "id"], S.o == null ? "__none__" : String(S.o)]);
-    m.setFilter("jr-d", ["==", ["get", "id"], S.d == null ? "__none__" : String(S.d)]);
-  }
 
   /* ---------------- panel ---------------- */
   const LOCS = { type: "FeatureCollection", features: COV.localities.features.map((f) => ({ type: "Feature", properties: { id: f.properties.id, n: f.properties.n, m: "" }, geometry: f.geometry })) };
-  const PTS = { type: "FeatureCollection", features: X.loc.map(([id, n, x, y]) => ({ type: "Feature", properties: { id: String(id), n }, geometry: { type: "Point", coordinates: [x, y] } })) };
-  const legendHtml = `
-    <div class="lg-group"><h3>Departure time</h3>
-      <input type="range" id="jr-dep" min="0" max="${X.deps.length - 1}" step="1" value="${S.di}" aria-label="Departure time" style="width:100%">
-      <p class="note">Leaving at <b id="jr-dep-l">${hm(X.deps[S.di])}</b> (every 15 minutes, 6 am to 11 pm)</p></div>
-    <div class="lg-group"><h3>Settings</h3>
-      <label class="lg-radio"><input type="checkbox" id="jr-women"> Woman travelling (free bus travel)</label>
-      <label class="lg-radio"><input type="checkbox" id="jr-ac" checked> AC bus fares (untick for non-AC)</label>
-      <label class="lg-radio"><input type="checkbox" id="jr-own" checked> Count own car and two-wheeler</label>
-      <label class="lg-radio" style="display:block;margin-top:6px">Your monthly income (₹), to value time<br><input type="number" id="jr-inc" min="0" step="1000" value="${S.inc}" style="width:9em" aria-label="Monthly income in rupees"></label>
-      <p class="note">Time value = income ÷ 176 working hours a month. Leave blank or 0 to ignore time cost.</p></div>
-    <div class="lg-group"><h3>Cheapest likely mode from the origin</h3>
-      ${Object.entries(MODE).map(([, v]) => `<div class="lg-row"><span></span><span class="sw" style="background:${v.hex}"></span><span>${esc(v.lbl)}</span></div>`).join("")}
-      <div class="lg-row"><span></span><span class="sw" style="background:#fff;border:3px solid #1b1d1f"></span><span>Origin</span></div>
-      <div class="lg-row"><span></span><span class="sw" style="background:#fff;border:3px dashed #1b1d1f"></span><span>Destination</span></div>
-      <p class="note" id="jr-counts">Click a neighbourhood to colour the map from it.</p></div>
-    <div class="lg-group"><h3>Journey drawn</h3>
+  const toolsHtml = () => `
+    <div class="tool"><button class="chip" data-step="-1" aria-label="Earlier">◀</button>
+      <input type="range" id="jr-dep" min="0" max="${X.deps.length - 1}" step="1" value="${S.di}" aria-label="Departure time">
+      <button class="chip" data-step="1" aria-label="Later">▶</button><span>Leaving <b id="jr-dep-l">${hm(X.deps[S.di])}</b></span></div>
+    <div class="pop"><button type="button" id="jr-set-btn" aria-expanded="false" aria-controls="jr-set">Settings ▾</button>
+      <div class="pop-body" id="jr-set" hidden>
+        <label><input type="checkbox" id="jr-women"> Woman travelling (free bus)</label>
+        <label><input type="checkbox" id="jr-ac" checked> AC bus fares (untick for non-AC)</label>
+        <label><input type="checkbox" id="jr-own" checked> Include own car and two-wheeler</label>
+        <label style="display:block;margin-top:6px">Monthly income (₹), to value time<br><input type="number" id="jr-inc" min="0" step="1000" style="width:9em" aria-label="Monthly income in rupees"></label>
+        <p class="note">Time value = income ÷ 176 working hours. 0 or blank ignores time cost.</p></div></div>`;
+  const legendHtml = () => `
+    <div class="lg-group" data-g="areas"><div class="lg-head"><label class="lg-main"><span class="lg-name">Neighbourhoods</span></label>
+      <span class="lg-strip"><i style="background:#cfe0e3"></i><i style="background:#0b5563"></i><i style="background:#c2541b"></i></span><button type="button" class="lg-exp" aria-expanded="false">▸</button></div>
+      <div class="lg-items" hidden>
+      <div class="lg-row"><span></span><span class="sw" style="background:#cfe0e3;border:1px solid #5f8790"></span><span>Locality (click to choose)</span></div>
+      <div class="lg-row"><span></span><span class="sw" style="background:#7fa7ae;border:3px solid #0b5563"></span><span>Origin</span></div>
+      <div class="lg-row"><span></span><span class="sw" style="background:#e9b49a;border:3px solid #c2541b"></span><span>Destination</span></div></div></div>
+    <div class="lg-group" data-g="drawn"><div class="lg-head"><label class="lg-main"><span class="lg-name">Journeys drawn</span></label>
+      <span class="lg-strip"><i style="background:${MODE.bus.hex}"></i><i style="background:${MODE.metro.hex}"></i><i style="background:#9aa0a6"></i></span><button type="button" class="lg-exp" aria-expanded="false">▸</button></div>
+      <div class="lg-items" hidden>
       <div class="lg-row"><span></span><span class="sw sw-line" style="border-color:${MODE.bus.hex};border-top-width:4px"></span><span>Bus</span></div>
       <div class="lg-row"><span></span><span class="sw sw-line" style="border-color:${MODE.metro.hex};border-top-width:4px"></span><span>Metro</span></div>
-      <div class="lg-row"><span></span><span class="sw sw-dash" style="border-color:#1b1d1f"></span><span>Walk (straight line)</span></div>
-      <div class="lg-row"><span></span><span class="sw sw-dash" style="border-color:${MODE.erick.hex}"></span><span>Ride to or from the stop (straight line)</span></div>
-      <label class="lg-row"><input type="checkbox" data-l="points" checked><span class="sw sw-dot" style="background:#1b1d1f"></span><span>Journey point of each neighbourhood</span></label></div>`;
+      <div class="lg-row"><span></span><span class="sw sw-dash" style="border-color:#1b1d1f"></span><span>Walk (on roads)</span></div>
+      <div class="lg-row"><span></span><span class="sw sw-line" style="border-color:${MODE.erick.hex};border-top-width:3px"></span><span>Ride to or from the stop (on roads)</span></div>
+      <div class="lg-row"><span></span><span class="sw sw-line" style="border-color:#9aa0a6;border-top-width:3px"></span><span>Four other fast journeys</span></div></div></div>`;
 
   const TAB = {
     id: "journeys",
-    question: "How long does it take, and what does it cost, to go from one neighbourhood to another by each mode, at any time of day?",
+    question: "How long does a trip between two neighbourhoods take, and what does it cost, by each mode and at any time of day?",
     searchLabel: "Find a neighbourhood (origin, then destination)",
     searchHint: "Type a name, for example Sangam Vihar",
-    legendHtml,
-    how: `<ul><li>Click a neighbourhood to make it the origin. The map colours every other neighbourhood by the cheapest likely way to get there.</li>
-      <li>Click a second neighbourhood for the journey card: the cheapest with and without time cost and the fastest option first, then every other option by public transport, IPT and own vehicle.</li>
-      <li>Click an option to see its legs and draw it on the map. Change the departure with the slider or the arrows; the bar chart shows how the fastest public transport time changes over the day.</li>
-      <li>Tick "Woman travelling" for free bus travel. Search above for a neighbourhood by name.</li>
-      <li>Press <b>Clear selection</b> at the top left of the map to start again.</li></ul>`,
-    method: `<ol><li>Neighbourhoods: ${num(X.loc.length)} GSDL localities. Each journey starts and ends at one point: the centre of the locality's built-up sub-localities, or a point inside the locality where it has none.</li>
-      <li>Public transport: a timetable search (RAPTOR, up to three vehicles) from every locality at every departure from 6 am to 11 pm, every 15 minutes, in three runs: bus only with a walk of up to 1 km at each end; metro with a first and last mile (walk up to 1 km, or a ride up to 5 km); bus and metro together (bus stops up to 2 km).</li>
-      <li>Bus routes, stops and departures from the bus timetable v32. Bus running times come from the live bus positions (Jul 2025 to Apr 2026): each route's real time against the timetable by clock hour, or the city median for that hour where a route has too little data.</li>
-      <li>Metro: DMRC weekday timetable. 3 minutes added to enter a station and 5 to change lines.</li>
-      <li>Walks and distances on the TomTom road network (motorways and expressways barred for walking). E-rickshaw distances avoid the 236 barred roads and Barapulla Road; e-rickshaws only up to 5 km.</li>
-      <li>Every distinct journey found is kept as an option. On this page each pair shows the most used option of each kind plus one more, timed at every departure; the full list is in the tables.</li>
-      <li>Fares: bus by fare stages (DTC chart 2020); metro by track distance (fares from Aug 25 2025); auto by the Jan 2023 notification (25% more 11 pm to 5 am); e-rickshaw ₹10 for 2 km then ₹5 a km; cab: AC taxi fare, minimum 3 km, 0.5 to 2 times.</li>
-      <li>Own vehicle: petrol at ₹${C.petrol} a litre (Delhi, Dec 2026), ${C.car_kmpl} km a litre for a car and ${C.tw_kmpl} for a two-wheeler, plus one hour of parking (₹${C.car_park} car, ₹${C.tw_park} two-wheeler, NDMC surface rate).</li>
-      <li>Cheapest likely mode: the option with the lowest cost for one person, with time as the tie-break. The map uses fare only.</li>
-      <li>Cheapest with time cost: fare plus travel time valued at the user's monthly income divided by 176 working hours (22 days of 8 hours). This is a simple wage-rate value; studies often value non-work travel time at a fraction of the wage.</li></ol>`,
-    assumptions: `<ul><li>Walking 4.5 km/h; rides to and from stops 15 km/h after a 3-minute wait.</li>
-      <li>Road speeds by hour (car ${C.car_kmh}, two-wheeler ${C.tw_kmh}, auto ${C.auto_kmh}, cab ${C.cab_kmh} km/h on average) rise and fall with the city's bus speed by hour from the live positions; e-rickshaw 15 km/h.</li>
-      <li>Every bus fare uses the AC or non-AC chart for all routes, as set; each bus boarded is a new ticket. Metro journeys across lines pay one fare on the total track distance.</li>
-      <li>Own vehicle costs count fuel and parking only, not buying or upkeep.</li>
-      <li>Weekday timetables; no Sunday metro fares or smart card discount.</li></ul>`,
-    limitations: `<ul><li>One journey point per neighbourhood: large localities can have very different journeys from their edges.</li>
-      <li>Bus timetable v32 departures may not match buses that ran; live running times are from Jul 2025 to Apr 2026 and are weak before 9 am (6 to 8 am are interpolated).</li>
-      <li>The metro timetable (2023) lacks stretches opened since (Magenta and Pink Line extensions) and Namo Bharat in Delhi, so those are not used in journeys.</li>
-      <li>Walks and rides are drawn as straight lines; their lengths are on the road network.</li>
-      <li>Gramin Sewa, shared autos and surveyed IPT routes are not in the journey search yet.</li>
-      <li>Cab and auto times ignore congestion on a given day; cab prices from apps vary within the range shown.</li></ul>`,
-    sources: `<ul><li>Bus, metro timetables: Transport Stack static GTFS (GNCTD, IIIT Delhi).</li>
-      <li>Bus running times: live bus positions from the Open Transit Data portal, Jul 2025 to Apr 2026.</li>
-      <li>Neighbourhoods: GSDL localities via DataMeet (ramSeraph/indian_admin_boundaries, CC0).</li>
-      <li>Roads: TomTom MultiNet, used under CSE's licence. E-rickshaw barred roads: Transport Department notification of Dec 11 2014 and Barapulla Road (2021).</li>
-      <li>Fares: DTC fare chart (2020); DMRC fares from Aug 25 2025 (unofficial list); Delhi Gazette Jan 9 2023 (auto, taxi); Motor Vehicle Aggregator Guidelines 2025; petrol price Dec 11 2026; NDMC parking charges.</li>
-      <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors. Map library: MapLibre GL JS.</li></ul>
-      <p class="note">Prepared December 2026. Layers and tables can be downloaded (link to be added on publication).</p>`,
-    caption: `<b>Map 4.</b> Cheapest likely mode from the chosen neighbourhood to every other, and journey options by departure time, Dec 2026.<br><b>Source:</b> Transport Stack (GNCTD, IIIT Delhi); live bus positions; GSDL; TomTom; fare notifications.`,
-    onCardClose() { S.d = null; S.open = -1; clearPath(); highlight(); },
-    onClear() { S.o = null; S.d = null; S.open = -1; clearPath(); paint(); highlight(); },
+    searchOrder: ["Neighbourhoods"],
+    legendHtml, toolsHtml,
+    how: `<ul><li>Click a neighbourhood to start there, then click where you want to go.</li>
+      <li>The card shows the cheapest and the fastest ways. Click any option for its legs and its breakup of distance, time and cost.</li>
+      <li>The map draws the five fastest public transport journeys: the chosen one in colour, the rest in grey.</li>
+      <li>Set the time, fares and your income at the top right of the map.</li></ul>`,
+    method: `<ul><li>Each of the ${num(X.loc.length)} localities has one start and end point, in its built-up area.</li>
+      <li>Bus and metro journeys are found from the timetables for every 15 minutes from 6 am to 11 pm, with up to three vehicles.</li>
+      <li>Bus travel times use real bus speeds from the live bus positions, by route and hour.</li>
+      <li>Walks and rides to and from stops follow the roads. E-rickshaws avoid the roads where they are banned and go up to 5 km.</li>
+      <li>Fares follow the official fare charts and notifications. Own vehicles count fuel and one hour of parking.</li>
+      <li>Time cost = minutes × your income per working minute (income ÷ 176 hours).</li></ul>`,
+    assumptions: `<ul><li>Walking 4.5 km/h. Rides to stops 15 km/h after a 3-minute wait.</li>
+      <li>Each bus boarded is a new ticket; a metro trip across lines pays one fare.</li>
+      <li>Weekday timetables, no smart card discount.</li></ul>`,
+    limitations: `<ul><li>One point per locality: trips from its edges can differ.</li>
+      <li>Metro lines opened after 2023 and Namo Bharat in Delhi are not in the trip search yet.</li>
+      <li>Shared autos, Gramin Sewa and surveyed IPT routes are not in the trip search yet.</li>
+      <li>Walks between stops when changing are drawn as straight lines.</li></ul>
+      <p>See where people live far from stops in <a href="#coverage">Coverage and last mile</a>.</p>`,
+    sources: `<ul><li>Bus and metro timetables: Transport Stack (GNCTD, IIIT Delhi).</li>
+      <li>Bus speeds: live bus positions, Open Transit Data portal, Jul 2025 to Apr 2026.</li>
+      <li>Localities: GSDL via DataMeet (CC0). Roads: TomTom MultiNet, under CSE's licence. E-rickshaw barred roads: Transport Department notification, Dec 11 2014, and Barapulla Road (2021).</li>
+      <li>Fares: DTC fare chart (2020); DMRC fares from Aug 25 2025; Delhi Gazette Jan 9 2023 (auto, taxi); Motor Vehicle Aggregator Guidelines 2025; petrol price Dec 11 2026; NDMC parking charges.</li>
+      <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul>
+      <p class="note">Prepared December 2026.</p>`,
+    onCardClose() { S.d = null; S.open = -1; clearPath(); paint(); },
+    onClear() { S.o = null; S.d = null; S.open = -1; clearPath(); paint(); },
 
     init(map) {
       map.addSource("jr_loc", { type: "geojson", data: LOCS });
-      map.addSource("jr_pts", { type: "geojson", data: PTS });
       map.addSource("jr_path", { type: "geojson", data: EMPTY });
       map.addSource("jr_pstops", { type: "geojson", data: EMPTY });
-      const col = ["match", ["get", "m"], ...Object.entries(MODE).flatMap(([k, v]) => [k, v.hex]), "origin", "#ffffff", "#e9ebee"];
-      map.addLayer({ id: "jr-fill", type: "fill", source: "jr_loc", paint: { "fill-color": col, "fill-opacity": 0.62 } });
-      map.addLayer({ id: "jr-line", type: "line", source: "jr_loc", paint: { "line-color": "#ffffff", "line-width": 0.8 } });
-      map.addLayer({ id: "jr-o", type: "line", source: "jr_loc", filter: ["==", ["get", "id"], "__none__"], paint: { "line-color": "#1b1d1f", "line-width": 3 } });
-      map.addLayer({ id: "jr-d", type: "line", source: "jr_loc", filter: ["==", ["get", "id"], "__none__"], paint: { "line-color": "#1b1d1f", "line-width": 3, "line-dasharray": [2, 1] } });
-      map.addLayer({ id: "jr-pts", type: "circle", source: "jr_pts", minzoom: 11, paint: { "circle-radius": 2.5, "circle-color": "#1b1d1f", "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
-      map.addLayer({ id: "jr-path-case", type: "line", source: "jr_path", filter: ["in", ["get", "k"], ["literal", ["bus", "metro"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 8 } });
-      map.addLayer({ id: "jr-path", type: "line", source: "jr_path", filter: ["in", ["get", "k"], ["literal", ["bus", "metro"]]], layout: { "line-cap": "round", "line-join": "round" },
+      map.addLayer({ id: "jr-fill", type: "fill", source: "jr_loc",
+        paint: { "fill-color": ["match", ["get", "m"], "o", "#0b5563", "d", "#c2541b", "#cfe0e3"], "fill-opacity": ["match", ["get", "m"], "o", 0.45, "d", 0.4, 0.55] } });
+      map.addLayer({ id: "jr-line", type: "line", source: "jr_loc", paint: { "line-color": "#5f8790", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.5, 14, 1.4] } });
+      map.addLayer({ id: "jr-od", type: "line", source: "jr_loc", filter: ["in", ["get", "m"], ["literal", ["o", "d"]]],
+        paint: { "line-color": ["match", ["get", "m"], "o", "#0b5563", "#c2541b"], "line-width": 3 } });
+      const r0 = ["==", ["get", "r"], 0];
+      map.addLayer({ id: "jr-alt", type: "line", source: "jr_path", filter: ["!", r0], layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#8a9096", "line-width": ["match", ["get", "k"], "walk", 2, "ride", 2.5, 4], "line-opacity": 0.8 } });
+      map.addLayer({ id: "jr-path-case", type: "line", source: "jr_path", filter: ["all", r0, ["in", ["get", "k"], ["literal", ["bus", "metro"]]]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#fff", "line-width": 8 } });
+      map.addLayer({ id: "jr-path", type: "line", source: "jr_path", filter: ["all", r0, ["in", ["get", "k"], ["literal", ["bus", "metro"]]]], layout: { "line-cap": "round", "line-join": "round" },
         paint: { "line-color": ["match", ["get", "k"], "metro", MODE.metro.hex, MODE.bus.hex], "line-width": 5 } });
-      map.addLayer({ id: "jr-path-walk", type: "line", source: "jr_path", filter: ["in", ["get", "k"], ["literal", ["walk", "ride"]]],
-        paint: { "line-color": ["match", ["get", "k"], "ride", MODE.erick.hex, "#1b1d1f"], "line-width": 2.5, "line-dasharray": [1.5, 1.2] } });
+      map.addLayer({ id: "jr-path-ride", type: "line", source: "jr_path", filter: ["all", r0, ["==", ["get", "k"], "ride"]], layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": MODE.erick.hex, "line-width": 3.5 } });
+      map.addLayer({ id: "jr-path-walk", type: "line", source: "jr_path", filter: ["all", r0, ["==", ["get", "k"], "walk"]], layout: { "line-join": "round" },
+        paint: { "line-color": "#1b1d1f", "line-width": 2.5, "line-dasharray": [1.5, 1.2] } });
       map.addLayer({ id: "jr-pstops", type: "circle", source: "jr_pstops", paint: { "circle-radius": 5, "circle-color": "#fff", "circle-stroke-color": "#1b1d1f", "circle-stroke-width": 2 } });
 
       DASH.hover(["jr-pstops", "jr-fill"], (f, id) => {
         if (id === "jr-pstops") return f.properties.n;
         const d = +f.properties.id, n = f.properties.n;
         if (S.o == null) return `${n}: click to start here`;
-        if (d === S.o) return `${n} (origin)`;
-        const ops = options(S.o, d); if (!ops.length) return `${n}: no option found`;
-        const pt = ops.filter((p) => p.g === "pt");
-        return `${n}: cheapest ${MODE[ops[0].mode].lbl.toLowerCase()} ${rs(ops[0].cost)}, ${dur(ops[0].tot)}` + (pt.length ? `; public transport from ${dur(Math.min(...pt.map((p) => p.tot)))}` : "");
+        if (d === S.o) return `${n} (start)`;
+        return `${n}: click to go here`;
       });
       DASH.click(["jr-fill"], (f) => { const id = +f.properties.id; if (S.o == null) setOrigin(id); else setDest(id); });
-      DASH.setSearch(X.loc.map(([id, n]) => ({ label: n, go: () => (S.o == null ? setOrigin(id) : setDest(id)) })).sort((a, b) => a.label.localeCompare(b.label)));
+      DASH.setSearch(X.loc.map(([id, n]) => ({ group: "Neighbourhoods", label: n, go: () => (S.o == null ? setOrigin(id) : setDest(id)) })).sort((a, b) => a.label.localeCompare(b.label)));
     },
-    afterFill(map) {
-      const groups = { points: ["jr-pts"] };
-      document.querySelectorAll("#box-legend input[data-l]").forEach((cb) => cb.addEventListener("change", () => groups[cb.dataset.l].forEach((id) => map.setLayoutProperty(id, "visibility", cb.checked ? "visible" : "none"))));
+    afterFill() {
       const sl = document.getElementById("jr-dep"); sl.value = S.di; document.getElementById("jr-dep-l").textContent = hm(depMin());
       sl.addEventListener("input", () => setDep(+sl.value));
+      document.querySelectorAll("#map-tools [data-step]").forEach((b) => b.addEventListener("click", () => setDep(S.di + +b.dataset.step)));
+      const btn = document.getElementById("jr-set-btn"), pop = document.getElementById("jr-set");
+      btn.addEventListener("click", () => { pop.hidden = !pop.hidden; btn.setAttribute("aria-expanded", String(!pop.hidden)); });
       const w = document.getElementById("jr-women"), ac = document.getElementById("jr-ac"), own = document.getElementById("jr-own");
       w.checked = S.women; ac.checked = S.ac; own.checked = S.own;
       w.addEventListener("change", () => { S.women = w.checked; setDep(S.di); });

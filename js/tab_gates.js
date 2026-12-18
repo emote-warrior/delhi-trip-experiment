@@ -1,4 +1,4 @@
-/* Tab 3: Metro gate access. Data from data/gates.js (built by scripts/dashboard/10_gate_paths.py)
+/* Section: Metro gate access. Data from data/gates.js (built by scripts/dashboard/10_gate_paths.py)
    and data/bus_stops.js, metro.js, namo_bharat.js (tab 1). */
 (function () {
   "use strict";
@@ -76,7 +76,7 @@
       s.p.forEach(([sid]) => { const f = stops.get(sid); if (f) b.extend(f.geometry.coordinates); });
       if (!s.p.length) { b.extend([s.xy[0] - 0.006, s.xy[1] - 0.005]); b.extend([s.xy[0] + 0.006, s.xy[1] + 0.005]); }
       const narrow = window.innerWidth < 900;
-      m.fitBounds(b, { padding: narrow ? 40 : { top: 56, bottom: 80, left: 56, right: 440 }, maxZoom: 16.5, duration: 700 });
+      m.fitBounds(b, { padding: DASH.pad(), maxZoom: 16.5, duration: 700 });
     }
     stationCard(s);
   }
@@ -148,18 +148,20 @@
     const s = G.share_all;
     return `Across all ${num(G.counts.paths)} walks, ${Math.round(s["Arterial"])}% of the metres are along arterial roads, ${Math.round(s["Sub-arterial"])}% sub-arterial, ${Math.round(s["Collector"])}% collector and ${Math.round(s["Local street"])}% local streets.`;
   };
-  const legendHtml = `
-    <div class="lg-group"><h3>Walking path, by road type walked along</h3>
-      ${GROUP.map((g, i) => `<div class="lg-row"><span></span><span class="sw ${i === 4 ? "sw-dash" : "sw-line"}" style="border-color:${g.hex};border-top-width:${i === 4 ? 2 : 4}px"></span><span>${esc(g.lbl)}</span></div>`).join("")}
-      <p class="note">${shareLine()}</p></div>
-    <div class="lg-group"><h3>Points</h3>
-      <label class="lg-row"><input type="checkbox" data-l="stations" checked><span class="sw sw-dot" style="background:#fff;border:2px solid #1b1d1f"></span><span>Metro and Namo Bharat stations (click one)</span></label>
-      <div class="lg-row"><span></span><span class="sw sw-dot" style="background:#1b1d1f;border:2px solid #fff;box-shadow:0 0 0 1px #1b1d1f"></span><span>Gate (or station point) a walk starts from</span></div>
-      <div class="lg-row"><span></span><span class="sw sw-dot" style="background:#0b5563;border:2px solid #fff;box-shadow:0 0 0 1px #0b5563"></span><span>Bus stop reached within 1 km</span></div>
-      <label class="lg-row"><input type="checkbox" data-l="busstops" checked><span class="sw sw-dot" style="background:#9aa0a6"></span><span>Other bus stops (zoom in)</span></label>
-      <label class="lg-row"><input type="checkbox" data-l="rail" checked><span class="sw sw-line" style="border-color:#8E9094;border-top-width:3px"></span><span>Metro and Namo Bharat lines</span></label>
-      <div class="lg-row"><span></span><span class="sw sw-dot" style="background:#c9ccd0;border:2px solid #8e9094"></span><span>Station outside Delhi (walks not worked out)</span></div>
-    </div>`;
+  const legendHtml = () => `
+    <div class="lg-group" data-g="walk"><div class="lg-head"><label class="lg-main"><span class="lg-name">Walking paths, by road type</span></label>
+      <span class="lg-strip">${GROUP.slice(0, 4).map((g) => `<i style="background:${g.hex}"></i>`).join("")}</span><button type="button" class="lg-exp" aria-expanded="false">▸</button></div>
+      <div class="lg-items" hidden>${GROUP.map((g, i) => `<div class="lg-row"><span></span><span class="sw ${i === 4 ? "sw-dash" : "sw-line"}" style="border-color:${g.hex};border-top-width:${i === 4 ? 2 : 4}px"></span><span>${esc(g.lbl)}</span></div>`).join("")}
+      <div class="lg-row"><span></span><span class="sw sw-dot" style="background:#1b1d1f;border:2px solid #fff;box-shadow:0 0 0 1px #1b1d1f"></span><span>Gate a walk starts from</span></div>
+      <div class="lg-row"><span></span><span class="sw sw-dot" style="background:#0b5563;border:2px solid #fff;box-shadow:0 0 0 1px #0b5563"></span><span>Bus stop within 1 km</span></div>
+      <p class="note">${shareLine()}</p></div></div>
+    ${DASH.legend([
+      { key: "rail", label: "Metro and Namo Bharat", strip: ["#8E9094", "#B0216F", "#D7262F"], items: [
+        { l: "stations", label: "Stations (click one; grey: outside Delhi, no walks)", sw: `<span class="sw sw-ic">${window.ICONS ? ICONS.tag("metro", 18) + ICONS.tag("nb", 18) : ""}</span>` },
+        { l: "rail", label: "Lines", sw: `<span class="sw sw-line" style="border-color:#8E9094;border-top-width:3px"></span>` }] },
+      { key: "bus", label: "Bus", strip: ["#9aa0a6"], items: [
+        { l: "busstops", label: "Other bus stops (zoom in)", sw: `<span class="sw sw-dot" style="background:#9aa0a6"></span>` }] },
+    ])}`;
 
   const TAB = {
     id: "gates",
@@ -167,30 +169,24 @@
     searchLabel: "Find a metro or Namo Bharat station",
     searchHint: "Type a name, for example Rajiv Chowk",
     legendHtml,
-    how: `<ul><li>Click a metro or Namo Bharat station, or search for one above. The map zooms to it and draws the shortest walk from its gates to every bus stop within 1 km.</li>
-      <li>Path colours show the type of road walked along.</li>
-      <li>The card lists the bus stops reached, nearest first, with the walk, the gate it starts from, the routes and the buses an hour from 8 to 10 am. Click a stop in the card or on the map to light up its walk.</li>
-      <li>Press <b>Clear selection</b> at the top left of the map to start again.</li></ul>`,
-    method: `<ol><li>Walking network: TomTom roads with motorways and expressways removed (25,740 km, 99.6% of it in one connected network).</li>
-      <li>Walks start from each station's usable gates (${num(G.counts.gates)} gates within 600 m of their station, from the DMRC sheet). Stations with no usable gate, the ${G.counts.added} open stations missing from the timetables and the Namo Bharat stations start from the station point.</li>
-      <li>Every gate and bus stop joins its nearest walkable road by a straight line, which counts in the walk.</li>
-      <li>From all of a station's gates at once, the shortest walk on the network is found to every bus stop (${num(N.bus_stops.features.length)} stops in the bus timetable v32) up to 1 km. Each stop keeps the gate that gives it the shortest walk.</li>
-      <li>Walk time at 4.5 km/h (75 m a minute), rounded to whole minutes.</li>
-      <li>Road type is TomTom's road class: arterial (classes 1 and 2), sub-arterial (3), collector (4), local street (6 and 7).</li></ol>`,
-    assumptions: `<ul><li>Walking is allowed on every road except motorways and expressways, because TomTom has no footpaths, foot overbridges, subways or crossings. Real walks may be longer where a road cannot be crossed, or shorter where a footpath cuts through.</li>
-      <li>A walk may use either side of a road; the bus stop's side is not modelled.</li>
-      <li>Walking speed 4.5 km/h for everyone, with no time for waiting at crossings or climbing stairs.</li></ul>`,
-    limitations: `<ul><li>Gates: the DMRC gate sheet is badly broken; 81 stations have no usable gate, so their walks start at the station point, which can be off by up to a few hundred metres.</li>
-      <li>The walking network covers Delhi NCT only, so ${G.counts.stations - Object.values(G.stations).filter((s) => s.net).length} stations outside Delhi (Noida, Gurugram, Faridabad, Ghaziabad, Bahadurgarh, Meerut) have no walks.</li>
-      <li>Road type is not the same as walking comfort: the data have no footpath, shade, lighting, traffic speed or crossing information.</li>
-      <li>Buses an hour come from the 2024 bus timetable (v32), which may differ from the buses that actually run.</li></ul>`,
-    sources: `<ul><li>Metro and Namo Bharat stations, bus stops and bus timetable: Transport Stack static GTFS (GNCTD, IIIT Delhi), Dec 2026.</li>
-      <li>Metro gates: DMRC station and gate locations sheet on Transport Stack, cleaned.</li>
-      <li>Open stations missing from the timetables: © OpenStreetMap contributors via Overture Maps.</li>
-      <li>Roads: TomTom MultiNet, used under CSE's licence.</li>
-      <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors. Map library: MapLibre GL JS.</li></ul>
-      <p class="note">Prepared December 2026. Layers can be downloaded as shapefile, GeoPackage and GeoJSON (link to be added on publication).</p>`,
-    caption: `<b>Map 3.</b> Shortest walks on roads from metro and Namo Bharat station gates to bus stops within 1 km, by type of road walked along, Dec 2026.<br><b>Source:</b> Transport Stack (GNCTD, IIIT Delhi); DMRC gate sheet; TomTom; OpenStreetMap contributors.`,
+    searchOrder: ["Metro stations", "Namo Bharat stations"],
+    how: `<ul><li>Click a metro or Namo Bharat station, or search for one.</li>
+      <li>The map shows the shortest walk from its gates to every bus stop within 1 km. Colours show the type of road.</li>
+      <li>The card lists the stops, nearest first. Click a stop to light up its walk.</li></ul>`,
+    method: `<ul><li>Walks follow the road network from the station's gates (or the station point where no gate is known) to each bus stop within 1 km.</li>
+      <li>Each stop keeps the gate with the shortest walk. Walk time is at 4.5 km/h.</li>
+      <li>Road types are from TomTom: arterial, sub-arterial, collector and local street.</li></ul>`,
+    assumptions: `<ul><li>People can walk on every road except motorways and expressways, on either side.</li>
+      <li>No time is added for crossings or stairs.</li></ul>`,
+    limitations: `<ul><li>Gates are known for 159 of 240 metro stations; the others start from the station point.</li>
+      <li>The road data cover Delhi only, so stations outside Delhi have no walks.</li>
+      <li>Road type is not walking comfort: footpaths, shade, lighting and crossings are not in the data.</li></ul>
+      <p>For walks from homes to stops, see <a href="#coverage">Coverage and last mile</a>.</p>`,
+    sources: `<ul><li>Stations, bus stops and bus timetable: Transport Stack timetables (GNCTD, IIIT Delhi), Dec 2026. Metro gates: DMRC gate sheet, cleaned.</li>
+      <li>New stations: © OpenStreetMap contributors via Overture Maps.</li>
+      <li>Roads: TomTom MultiNet, under CSE's licence.</li>
+      <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul>
+      <p class="note">Prepared December 2026.</p>`,
     onCardClose() {
       sel = null; selStop = null;
       const m = DASH.map;
@@ -234,10 +230,9 @@
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 4, 17, 8], "circle-color": "#0b5563", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5 } });
       map.addLayer({ id: "gt-reached-hl", type: "circle", source: "gt_reached", filter: ["==", ["get", "id"], "__none__"],
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 12, 7, 17, 11], "circle-color": "#0b5563", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
-      map.addLayer({ id: "gt-stations", type: "circle", source: "gt_stations",
-        paint: { "circle-radius": z(3, 8), "circle-color": ["case", ["==", ["get", "net"], 1], "#fff", "#c9ccd0"],
-                 "circle-stroke-color": ["case", ["==", ["get", "net"], 1], ["case", ["==", ["get", "sys"], "Namo Bharat"], "#D7262F", "#1b1d1f"], "#8e9094"],
-                 "circle-stroke-width": z(1.4, 2.4) } });
+      map.addLayer({ id: "gt-stations", type: "symbol", source: "gt_stations",
+        layout: { "icon-image": ["case", ["==", ["get", "sys"], "Namo Bharat"], ["case", ["==", ["get", "net"], 1], "ic-nb", "ic-nb-x"], ["case", ["==", ["get", "net"], 1], "ic-metro", "ic-metro-x"]],
+                  "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.3, 16, 0.6], "icon-allow-overlap": true, "icon-ignore-placement": true } });
       map.addLayer({ id: "gt-stations-hl", type: "circle", source: "gt_stations", filter: ["==", ["get", "id"], "__none__"],
         paint: { "circle-radius": z(6, 12), "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#0b5563", "circle-stroke-width": 3 } });
       map.addLayer({ id: "gt-origins", type: "circle", source: "gt_origins",
@@ -262,7 +257,7 @@
       });
 
       const kind = { Metro: "metro", "Namo Bharat": "Namo Bharat" };
-      DASH.setSearch(Object.entries(G.stations).map(([id, s]) => ({ label: `${s.n} (${kind[s.sys] || "metro"})`, go: () => selectStation(id) }))
+      DASH.setSearch(Object.entries(G.stations).map(([id, s]) => ({ group: s.sys === "Namo Bharat" ? "Namo Bharat stations" : "Metro stations", label: s.n, go: () => selectStation(id) }))
         .sort((a, b) => a.label.localeCompare(b.label)));
     },
 
