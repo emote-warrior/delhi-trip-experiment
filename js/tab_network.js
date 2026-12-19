@@ -167,7 +167,7 @@
       declared("DMRC timetable (to Dec 31 2025), DMRC parking and lift files."));
     document.querySelectorAll("#card-body [data-lk]").forEach((b) => b.addEventListener("click", () => {
       const f = N.metro.lines.features.find((x) => x.properties.lk === b.dataset.lk);
-      if (f) DASH.sub(() => metroStationCard(p), () => metroLineCard(f.properties));
+      if (f) DASH.sub(() => metroStationCard(p), () => metroLineCard(f.properties, true));
     }));
   }
   function addedStationCard(p) {
@@ -186,10 +186,19 @@
             dl([["Type", depot ? "Station and depot" : "Station"], ["Status, Dec 2026", esc(p.s)], ["Opened", esc(p.o || "not known")]])) +
       declared("NCRTC timetable on Transport Stack (trains only from Sahibabad to Modinagar North). The whole corridor opened on Feb 22 2026."));
   }
-  function metroLineCard(p) {
+  // A line is several timetable services (full runs and short runs), so the card sums them
+  // and lists each one, instead of showing whichever service happens to come first.
+  function metroLineCard(p, whole) {
     selectMetro([p.lk], true);
-    DASH.showCard(`<p class="kind">${ic("ml-" + (LINE_HEX[p.lk] ? p.lk : "X"))} Metro line</p><h2>${esc(p.line)} Line</h2><p>${esc(p.ft)}</p>` +
-      dl([["Trains a weekday (this direction)", num(p.t)], ["First departure", time(p.f)], ["Last departure", time(p.l)], ["Length", `${p.km} km`]]) +
+    const svc = N.metro.lines.features.map((f) => f.properties).filter((q) => q.lk === p.lk).sort((a, b) => b.km - a.km);
+    const hm = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
+    const first = svc.reduce((a, q) => (hm(q.f) < hm(a) ? q.f : a), svc[0].f);
+    const last = svc.reduce((a, q) => (hm(q.l) > hm(a) ? q.l : a), svc[0].l);
+    const total = svc.reduce((a, q) => a + (q.t || 0), 0);
+    const rows = svc.map((q) => `<tr${!whole && q.ft === p.ft && svc.length > 1 ? ' class="on"' : ""}><td>${esc(q.ft)}<br><span class="note">${q.km} km · ${time(q.f)} to ${time(q.l)}</span></td><td>${num(q.t)}</td></tr>`).join("");
+    DASH.showCard(`<p class="kind">${ic("ml-" + (LINE_HEX[p.lk] ? p.lk : "X"))} Metro line</p><h2>${esc(p.line)} Line</h2><p>${esc(svc[0].ft)}${svc.length > 1 ? " (longest service)" : ""}</p>` +
+      dl([["Trains a weekday (one direction, all services)", num(total)], ["First departure", time(first)], ["Last departure", time(last)], ["Longest service", `${svc[0].km} km`]]) +
+      (svc.length > 1 ? `<table class="cov-table gt-table"><thead><tr><th>Services in the timetable</th><th>Trains</th></tr></thead><tbody>${rows}</tbody></table>` : "") +
       declared("DMRC timetable on Transport Stack."));
   }
   function addedLineCard(p) {

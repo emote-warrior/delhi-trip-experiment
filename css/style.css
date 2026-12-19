@@ -113,7 +113,7 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 .tag-sur { background: #fdf0d8; color: #7a5200; }
 
 /* Map tools: the important switches of a section, top right of the map */
-.map-tools { position: absolute; top: 10px; right: 10px; z-index: 3; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--s2);
+.map-tools { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--s2);
   max-width: calc(100% - 260px); }
 .seg { display: inline-flex; flex-wrap: wrap; background: #fff; border: 1px solid #9aa0a6; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.2); overflow: hidden; }
 .seg button { border: 0; border-right: 1px solid var(--rule); background: #fff; padding: 6px 10px; font-size: 0.8125rem; font-weight: 700; color: var(--ink-2); cursor: pointer; }
