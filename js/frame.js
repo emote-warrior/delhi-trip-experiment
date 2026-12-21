@@ -364,6 +364,7 @@
       if (tab.onShow) tab.onShow(map);
       document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === id)));
       document.body.classList.toggle("on-network", id === "network");
+      document.body.dataset.tab = id;
       $("search-box").value = "";
       $("search-box").placeholder = tab.searchHint || "Type a name";
       document.querySelector('label[for="search-box"]').textContent = tab.searchLabel || "Find a stop or station";

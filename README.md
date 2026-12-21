@@ -9,4 +9,4 @@ The basemap (OpenFreeMap) and the font (IBM Plex Sans) load from the internet; w
 - `data/`: built by `scripts/dashboard/08_web_network.py`
 - `lib/`: MapLibre GL JS 5.24.2 (BSD licence, see `lib/maplibre-LICENSE.txt`)
 
-Tabs 2 to 5 are shown greyed out until they are built.
+- `js/tab_actual.js` and `data/sim/`: Schedule against actual, a simulation of Fri 18, Sat 19 and Sun 20 Dec 2026 against the timetable (data loaded when a day is picked).

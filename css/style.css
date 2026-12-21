@@ -289,3 +289,48 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 .jr-fbar { display: flex; height: 14px; gap: 1px; }
 .jr-fbar i { display: block; min-width: 1px; }
 .jr-key span i + i { margin-left: -2px; }
+
+/* Schedule against actual: the simulation card */
+body[data-tab="actual"] #card-close { display: none; }
+.sm-run, .sm-play, .sm-ask button { border: 0; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9375rem; padding: var(--s2) var(--s4); cursor: pointer; }
+.sm-run { display: block; width: 100%; margin-top: var(--s3); font-size: 1rem; padding: var(--s3); }
+.sm-run:hover, .sm-play:hover, .sm-ask button:hover { background: #083f49; }
+.sm-days { display: grid; gap: var(--s2); margin: var(--s3) 0; }
+.sm-day { text-align: left; border: 1px solid #9aa0a6; border-radius: 6px; background: #fff; padding: var(--s2) var(--s3); cursor: pointer; font-size: 0.9375rem; }
+.sm-day span { display: block; font-size: 0.8125rem; color: var(--ink-2); }
+.sm-day:hover { background: var(--accent-soft); border-color: var(--accent); }
+.sm-seg { margin: var(--s1) 0 var(--s2); box-shadow: none; }
+.sm-ask { background: #fdf0d8; border: 1px solid #e3c27a; border-radius: 6px; padding: var(--s2) var(--s3); margin-bottom: var(--s2); font-size: 0.875rem; }
+.sm-ask p { margin: 0 0 var(--s2); }
+.sm-ask button { font-size: 0.8125rem; padding: 4px var(--s3); }
+.sm-ask button[data-act="no"] { background: #fff; color: var(--ink); border: 1px solid #9aa0a6; }
+.sm-clock { display: flex; align-items: baseline; gap: var(--s2); flex-wrap: wrap; }
+#sm-time { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sm-dayname { font-size: 0.8125rem; color: var(--ink-2); flex: 1; }
+.sm-play { align-self: center; min-width: 118px; }
+.sm-play.on { background: #fff; color: var(--accent); border: 2px solid var(--accent); padding: 6px var(--s4); }
+.sm-slider { width: 100%; margin: var(--s2) 0 0; accent-color: var(--accent); }
+.sm-ticks { display: flex; justify-content: space-between; font-size: 0.6875rem; color: #6b7177; margin-bottom: var(--s2); }
+.sm-speed { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.sm-speed .seg { box-shadow: none; }
+.sm-speed .seg button { padding: 4px 8px; line-height: 1.1; }
+.sm-speed .seg small { display: block; font-weight: 400; font-size: 0.625rem; }
+.sm-tip { margin: var(--s2) 0; font-style: italic; }
+.sm-h { font-size: 0.9375rem; margin: var(--s3) 0 var(--s1); }
+.sm-stats { margin: 0 0 var(--s1); }
+.sm-chart { width: 100%; height: 196px; display: block; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list button { width: 100%; display: grid; grid-template-columns: 10px 84px 1fr auto; align-items: center; gap: var(--s2); text-align: left; border: 0; border-bottom: 1px solid #eef0f2; background: none; padding: 4px 2px; font-size: 0.8125rem; cursor: pointer; }
+.sm-list button:disabled { cursor: default; color: inherit; }
+.sm-list button:not(:disabled):hover { background: var(--accent-soft); }
+.sm-list i { width: 10px; height: 10px; border-radius: 50%; }
+.sm-list span { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-list em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sm-big { font-size: 1.0625rem; margin: var(--s2) 0; }
+.sm-prog { margin-bottom: var(--s3); }
+.sm-prog > div:not(.sm-bar) { display: flex; gap: var(--s2); align-items: baseline; font-size: 0.875rem; margin-top: var(--s2); }
+.sm-prog span { width: 72px; color: var(--ink-2); }
+.sm-prog em { margin-left: auto; font-style: normal; color: var(--ink-2); }
+.sm-bar { height: 10px; background: #eef0f2; border-radius: 5px; overflow: hidden; margin-top: 3px; }
+.sm-bar i { display: block; height: 100%; }
+.sm-toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 6; background: #1b1d1f; color: #fff; padding: var(--s2) var(--s4); border-radius: 6px; font-size: 0.875rem; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
