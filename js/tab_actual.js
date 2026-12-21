@@ -332,7 +332,7 @@
     const a = $("sm-ask"); if (a) a.hidden = true;
     document.querySelectorAll("#card-body [data-switch]").forEach((x) => x.classList.remove("pending"));
     updateCard();
-    if (!S.raf) S.raf = requestAnimationFrame(frame);
+    if (!S.raf && !S.manual) S.raf = requestAnimationFrame(frame);
   }
   function pause() {
     S.playing = false; if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; updateCard();
@@ -502,5 +502,11 @@
     if (!S.data) toast("Run the simulation and pick a day first; then you can find its routes here.");
   });
 
+  // for filming the walkthrough video: step the day by hand instead of by the screen's frames
+  DASH.sim = {
+    manual(on) { S.manual = on; if (on && S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; } },
+    step(sec) { if (!S.playing) return; setTime(Math.min(T1, S.t + sec * BASE * S.speed)); if (S.t >= T1) pause(); },
+    get t() { return S.t; },
+  };
   DASH.register(TAB);
 })();
