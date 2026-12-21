@@ -507,6 +507,9 @@
     manual(on) { S.manual = on; if (on && S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; } },
     step(sec) { if (!S.playing) return; setTime(Math.min(T1, S.t + sec * BASE * S.speed)); if (S.t >= T1) pause(); },
     get t() { return S.t; },
+    state: (i) => stateOf(S.data.trips[i], S.t),
+    trips: () => S.data.trips,
+    part: (i, f0, f1) => part(S.data.trips[i].sh, f0, f1),
   };
   DASH.register(TAB);
 })();
