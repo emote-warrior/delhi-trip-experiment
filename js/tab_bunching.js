@@ -13,9 +13,9 @@
   ];
   const T0 = 5 * 60, T1 = 24 * 60, BASE = 2, SPEEDS = [1, 2, 5, 10], BIN = 15, NB = (T1 - T0) / BIN;
   const FADE = 8, PULSE = 6;                                    // simulated minutes a dot fades after it ends / rings when it starts
-  const ROAD = "#eb6834", EARLY = "#2a78d6", INK = "#1b1d1f";   // closed up along the way / already close when first tracked
+  const ROAD = "#eb6834", EARLY = "#2a78d6", INK = "#1b1d1f";   // bunched on route / started bunched
   const COL = [ROAD, EARLY];
-  const KIND = ["Closed up along the way", "Already close when first tracked"];
+  const KIND = ["Bunched on route", "Started bunched"];
   const RULE = { quarter: "Under a quarter of the planned gap", two: "Under 2 minutes" };
   // plain words for the four labels: shown by their (i) buttons and listed under How to use
   const RULE_TERM = {
@@ -24,7 +24,7 @@
   };
   const KIND_TERM = [
     "When we first see both buses they are properly apart, and the gap closes as they travel: the one in front is held up, the one behind has a clearer run, or both.",
-    "The two buses are bunched within 1 km of the first point where we can see both. They probably left the terminal together, or met before we could track them, so the road we can see did not cause it.",
+    "The two buses are bunched within 1 km of the first point where we can see both. Most likely they left the terminal together. Some may have met before we could track them, so “started” means the start of what we can see, not always the first stop.",
   ];
   const S = { phase: "intro", day: "tue", D: null, X: null, t: T0, playing: false, speed: 1, rule: "quarter", view: "now", metric: "n",
     on: [true, true], sel: null, last: 0, raf: 0, scrub: false, started: false };
@@ -333,7 +333,7 @@
       <p><b>Counting.</b> Each run is placed on its route's line, and its passing time is read at check points 250 m apart. Buses are sorted by time at each point. One <b>incident</b> is one pair of neighbouring buses, same route and direction, that stays bunched for at least 2 km. A pair is counted once per run, in the quarter hour it began, even if it parts and meets again. Three buses together make two incidents.</p>
       <p><b>Left out:</b> hours when a route is planned less often than every 20 minutes, and depot runs.</p>
       <p><b>Why it happens in Delhi.</b> We tested the usual reasons on these days:</p>
-      <ul><li><b>Uneven starts matter.</b> More than four in ten incidents are already close when first tracked. On long routes about 10% of gaps are bunched in the first kilometre and 17% by the 14th. Overall, 16% are bunched; buses arriving purely at random would give about 15%.</li>
+      <ul><li><b>Uneven starts matter.</b> More than four in ten incidents started bunched. On long routes about 10% of gaps are bunched in the first kilometre and 17% by the 14th. Overall, 16% are bunched; buses arriving purely at random would give about 15%.</li>
       <li><b>Traffic matters.</b> Over the next 2 km, an ordinary gap turns into bunching 4% to 5% of the time on clear roads, and 10% to 11% of the time where the trip takes over twice as long.</li>
       <li><b>Crowded late buses are unproven here.</b> In the textbook account a late bus finds more people waiting, spends longer at stops and falls further behind (Newell and Potts; Daganzo). We found no sign that short gaps keep shrinking, but there are no passenger counts to test it properly.</li></ul>`,
     assumptions: `<ul><li>The planned gap is the average gap in timetable v32 within an hour either side. The timetable is the same on all days.</li><li>A bus moves at an even speed between two saved positions.</li><li>If a bus gets a new trip number part way along a route and carries on within 20 minutes, it is the same run.</li><li>The first and last 500 m of a route are left out, as buses wait there together by design.</li><li>Up and Down are separate routes, and each route is measured on its main line.</li></ul>`,
