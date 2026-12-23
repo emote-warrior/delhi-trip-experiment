@@ -479,8 +479,7 @@
   function pick(i) {
     if (S.phase !== "run") return;
     if (S.sel != null) { S.sel = i; cardTrip(i); drawMap(); return; }
-    const m = DASH.map, view = { center: m.getCenter(), zoom: m.getZoom(), bearing: m.getBearing() };
-    DASH.sub(() => { S.sel = null; cardRun(); drawMap(); m.flyTo({ ...view, duration: 600 }); }, () => cardTrip(i));
+    DASH.sub(() => { S.sel = null; cardRun(); drawMap(); DASH.resetView(); }, () => cardTrip(i));
     drawMap();
   }
 

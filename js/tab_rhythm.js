@@ -217,11 +217,12 @@
   }
 
   /* ---------------- fixed panel under the map: clock, controls, ECG, ridership ---------------- */
-  const ECG_INFO = () => `<button type="button" class="rh-x" data-act="info" aria-label="Close">×</button><h3>How the ECG is drawn</h3>
-    <div class="rh-two"><svg viewBox="0 0 340 152" role="img" aria-label="One beat: a small first wave for people going in, a tall spike for everyone, a round last wave for people coming out">
+  const beatSvg = (unit) => `<svg viewBox="0 0 340 152" role="img" aria-label="One beat: a small first wave for people going in, a tall spike for everyone, a round last wave for people coming out">
       <path d="M8 104 H332" stroke="#d9dcdf"/><path d="${Array.from({ length: 163 }, (_, k) => `${k ? "L" : "M"}${8 + k * 2} ${(104 - 82 * beat(k / 162, 1, 1, 1)).toFixed(1)}`).join(" ")}" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-size="17" fill="#1b1d1f" text-anchor="middle"><text x="60" y="68">1. In</text><text x="206" y="26">2. Everyone</text><text x="235" y="62">3. Out</text></g>
-      <path d="M8 124 v6 H332 v-6" fill="none" stroke="#4a4f55"/><text x="170" y="146" font-size="17" text-anchor="middle" fill="#4a4f55">One beat = one ${S.P.unit}</text></svg>
+      <path d="M8 124 v6 H332 v-6" fill="none" stroke="#4a4f55"/><text x="170" y="146" font-size="17" text-anchor="middle" fill="#4a4f55">One beat = one ${unit}</text></svg>`;
+  const ECG_INFO = () => `<button type="button" class="rh-x" data-act="info" aria-label="Close">×</button><h3>How the ECG is drawn</h3>
+    <div class="rh-two">${beatSvg(S.P.unit)}
     <div><ol><li><b>First wave:</b> people going into the metro.</li><li><b>Spike:</b> in and out together, so a busier ${S.P.unit} has a taller spike.</li><li><b>Last wave:</b> people coming out.</li></ol></div></div>
     <p>A morning beat at a home station has a big first wave; at an office station, a big last wave. A flat line means the metro is closed. The small dips are only for the shape.</p>
     <p>Heights are against the busiest ${S.P.unit} of this period, so compare beats within one strip only.</p>`;
@@ -326,13 +327,25 @@
     let P; try { P = await build(); } catch (e) { if (id === job) DASH.showCard(`<h2>Could not load the data</h2><p>${esc(e.message)}</p>`); return; }
     if (id !== job || DASH.current !== "rhythm") return;
     S.P = P; S.p = P.unit === "hour" ? 1 : 0; $("rh-info").hidden = true;
-    setSeries(); card(); drawNames(); rate(); paint(1); if (was && !still) play();
+    setSeries(); card(); drawNames(); rate(); paint(1); if (go || (was && !still)) play();
   }
+  /* The tab opens on a card with a description; nothing moves until the reader presses Run simulation. */
+  function waiting(on) { S.ran = !on; dock().hidden = on; $("rh-key").hidden = on; }
+  function cardIntro() {
+    waiting(true);
+    DASH.showCard(`<h2>Metro ECG (ridership)</h2>
+      <p>Watch Delhi's metro stations breathe. Each bubble swells as more people use the station and shrinks as they thin out. The strip below the map draws the same people as an ECG.</p>
+      <div class="rh-intro">${beatSvg("hour")}</div>
+      <p>It starts with an average weekday. You can then pick other dates, a station and the speed.</p>
+      <p class="note small">Delhi Metro Rail Corporation counts and trips, Jan 2021 to Feb 2025, through Delhi Transport Stack.</p>
+      <button type="button" class="sm-run" data-act="run">Run simulation</button>`);
+  }
+  async function run() { waiting(false); await load(true); DASH.resetView(); }
   function select(i) { S.sel = i; setSeries(); card(); drawNames(); paint(1); }
 
   function onCard(e) {
     if (DASH.current !== "rhythm") return; const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.kind) { S.kind = d.kind; load(); } else if (d.avg) { S.avg = d.avg; load(); }
+    if (d.act === "run") run(); else if (d.kind) { S.kind = d.kind; load(); } else if (d.avg) { S.avg = d.avg; load(); }
     else if (d.show) { S.show = d.show; card(); paint(1); } else if (d.pick != null) select(+d.pick === S.sel ? -1 : +d.pick);
   }
   function onChange(e) {
@@ -354,7 +367,7 @@
     legendHtml: () => `<div class="lg-group"><div class="lg-head"><span class="lg-name" style="font-weight:700">Stations</span><span></span><button type="button" class="lg-exp" aria-expanded="true" aria-label="Show or hide the key">▾</button></div>
       <div class="lg-items" style="padding-left:var(--s2)">${row(IN, "More people going in")}${row(EVEN, "In and out about equal")}${row(OUT, "More people coming out")}${row(TEAL, "Days and months: in and out together")}
       <div class="lg-note">Area of the bubble = people using the station in that hour, day or month. Small grey dots have no counts.</div></div></div>`,
-    how: `<ol><li>Pick a period on the card: an average day, week or month, one month, one year, all the data, or your own dates.</li><li>Press <b>Play</b>. Move the speed slider right to breathe faster, up to the pace of a person at rest (12 or more breaths a minute).</li><li>Click a station, or find it in the search box, to see its own numbers and ECG.</li><li>Drag along the ridership chart to move through time.</li></ol>`,
+    how: `<ol><li>Press <b>Run simulation</b> on the card when you are ready.</li><li>Pick a period on the card: an average day, week or month, one month, one year, all the data, or your own dates.</li><li>Press <b>Play</b>. Move the speed slider right to breathe faster, up to the pace of a person at rest (12 or more breaths a minute).</li><li>Click a station, or find it in the search box, to see its own numbers and ECG.</li><li>Drag along the ridership chart to move through time.</li></ol>`,
     method: `<p>Each bubble shows the people using a station at that moment, not a running total. It swells as more go in or come out and shrinks as they thin out.</p>
       <p><b>Up to 31 days</b>, bubbles follow the hourly counts. An ordinary weekday has two breaths, the morning and the evening rush; a Sunday has one long breath. <b>Longer periods</b> take one breath a day, or one a month beyond six months, and the size of the breath is the ridership.</p>
       <p><b>Estimated hours.</b> Hourly counts exist only from Sep 2024 to Feb 2025. For earlier dates, the average week of those six months is scaled, station by station, to the trips recorded in that month. Averages are scaled the same way, to the mean of three full years.</p>`,
@@ -363,12 +376,12 @@
       <li>The hourly files hold 3% to 11% more exits than entries, with no reason given. They are shown as counted.</li><li>Feb 2025 has no monthly trips file, so it uses the hourly counts, which run a little lower.</li><li>No counts for the Airport Line's own stations or the Noida Aqua Line. Changing trains is not counted.</li><li>Movement within an hour is smoothed.</li></ul>`,
     sources: `<ul><li>Hourly entries and exits (Sep 2024 to Feb 2025) and monthly station to station trips (Jan 2021 to Jan 2025): Delhi Metro Rail Corporation, through Delhi Transport Stack. Counts are rounded for this page.</li><li>Covid dates: National Herald (Dec 2021), Business Standard (1 Mar 2022).</li><li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul><p class="note">Prepared December 2026.</p>`,
     onCardClose() { pause(); },
-    onClear() { if (S.P) select(-1); },
+    onClear() { if (S.ran) select(-1); else cardIntro(); },
     async onShow(m) {
-      dock().hidden = false; await ready; if (DASH.current !== "rhythm") return;
-      if (!S.seen) { S.seen = 1; const phone = innerWidth < 900; m.fitBounds([[76.98, 28.4], [77.42, 28.75]], { padding: phone ? 20 : { top: 56, left: 50, right: 450, bottom: 224 }, duration: 0 }); }
-      DASH.setSearch(C.st.map((s, i) => ({ group: "Metro stations", label: s[0], sub: lineChips(i) + " Line", go: () => { select(i); m.flyTo({ center: [s[1], s[2]], zoom: Math.max(m.getZoom(), 11.5), offset: innerWidth < 900 ? [0, 0] : [-200, -100], duration: 600 }); } })));
-      load(true);
+      if (S.ran) waiting(false); else cardIntro();
+      await ready; if (DASH.current !== "rhythm") return;
+      DASH.setSearch(C.st.map((s, i) => ({ group: "Metro stations", label: s[0], sub: lineChips(i) + " Line", go: async () => { if (!S.ran) await run(); select(i); m.flyTo({ center: [s[1], s[2]], zoom: Math.max(m.getZoom(), 11.5), offset: innerWidth < 900 ? [0, 0] : [-200, -100], duration: 600 }); } })));
+      if (S.ran) { await load(); DASH.resetView(0); }
     },
     init(m) {
       map = m; const z = (r) => ["interpolate", ["exponential", 1.4], ["zoom"], 8, ["*", 0.55, r], 10, r, 14, ["*", 3, r]];

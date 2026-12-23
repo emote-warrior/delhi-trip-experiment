@@ -6,7 +6,7 @@
   const BASEMAP = "https://tiles.openfreemap.org/styles/positron";
   const BLANK = { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#f2f1ee" } }],
                   glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf" };
-  const HOME = { center: [77.17, 28.64], zoom: 10.2 };
+  const EDGE = window.NET.boundary, BOX = EDGE.bbox;   // outer boundary of the MCD area (data/boundary.js): every full view is centred on it
   const tabs = {};
   const $ = (id) => document.getElementById(id);
 
@@ -242,7 +242,7 @@
   }
 
   const DASH = {
-    esc, time, num, map: null, legend, HOME, dl, ib, INFO,
+    esc, time, num, map: null, legend, dl, ib, INFO,
     // From a card, open a card for one of its parts (a route of a stop, a sub-locality of a locality).
     // parent re-draws the card we came from; Back returns to it with the map selection it had.
     sub(parent, child) {
@@ -281,7 +281,7 @@
     clear() {
       $("card").hidden = true; nav.stack = []; setBack(); const t = tabs[DASH.current];
       if (t) { if (t.onClear) t.onClear(); else if (t.onCardClose) t.onCardClose(); }
-      $("search-box").value = "";
+      $("search-box").value = ""; DASH.resetView();
     },
     hideCard() { $("card").hidden = true; nav.stack = []; setBack(); const t = tabs[DASH.current]; if (t && t.onCardClose) t.onCardClose(); },
     // padding that keeps a fitted shape clear of the card and the map tools
@@ -325,7 +325,7 @@
     fill(tab) {
       $("tab-question").textContent = tab.question;
       $("box-how").querySelector(".box-body").innerHTML = tab.how;
-      $("box-legend").querySelector(".box-body").innerHTML = typeof tab.legendHtml === "function" ? tab.legendHtml() : tab.legendHtml;
+      $("box-legend").querySelector(".box-body").innerHTML = (typeof tab.legendHtml === "function" ? tab.legendHtml() : tab.legendHtml) + EDGE_KEY;
       $("box-method").querySelector(".box-body").innerHTML = tab.method;
       $("box-assumptions").querySelector(".box-body").innerHTML = tab.assumptions;
       $("box-limitations").querySelector(".box-body").innerHTML = tab.limitations;
@@ -361,6 +361,7 @@
       bindLegend();
       // the legend is redrawn with its default ticks, so make the layers follow them
       document.querySelectorAll("#box-legend input[data-l]").forEach((cb) => cb.dispatchEvent(new Event("change")));
+      liftBoundary(map, tab);
       if (tab.onShow) tab.onShow(map);
       document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === id)));
       document.body.classList.toggle("on-network", id === "network");
@@ -369,6 +370,7 @@
       $("search-box").placeholder = tab.searchHint || "Type a name";
       document.querySelector('label[for="search-box"]').textContent = tab.searchLabel || "Find a stop or station";
       DASH.searchOrder = tab.searchOrder || [];
+      DASH.resetView(old ? 500 : 0);
       if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     },
 
@@ -376,9 +378,41 @@
       if (DASH.current && tabs[DASH.current]) tabs[DASH.current].searchItems = items;
       search.items = items;
     },
-    resetView() { DASH.map.flyTo({ ...HOME, duration: 700 }); },
+    // The full view: the boundary in the middle of the part of the map that nothing covers.
+    resetView(ms = 700) {
+      view.moving = true; DASH.map.fitBounds(BOX, { padding: homePad(), bearing: 0, pitch: 0, duration: ms }); view.moving = false; view.home = true;
+    },
   };
   window.DASH = DASH;
+
+  /* ---------------- full view and the MCD boundary ---------------- */
+  const view = { home: true, was: false, moving: false };
+  function homePad() {
+    if (window.innerWidth <= 900) {   // the card sits under the map here, so only the tools can cover it
+      const wrap = $("map").getBoundingClientRect(), t = $("map-tools").getBoundingClientRect(), top = t.height ? t.bottom - wrap.top : 0;
+      return { top: top + 16, bottom: 16, left: 16, right: 16 };
+    }
+    const wrap = $("map").getBoundingClientRect(), at = (id) => { const e = $(id), r = e && e.getBoundingClientRect(); return r && r.width && r.height ? r : null; };
+    const card = $("card").classList.contains("folded") ? null : at("card"), dock = at("rh-dock");
+    const right = card ? wrap.right - card.left : 0, bottom = dock ? wrap.bottom - dock.top : 0;
+    const top = Math.max(0, ...["map-tools", "rh-key"].map(at).filter((r) => r && r.left < wrap.right - right - 8).map((r) => r.bottom - wrap.top));
+    const m = Math.min(28, (wrap.height - top - bottom) * 0.05);
+    return { top: top + m, bottom: bottom + m, left: m, right: right + m };
+  }
+  const rehome = () => { if (view.home) DASH.resetView(300); };
+  // The boundary is drawn on every view: above the areas of a section, below its lines, points and names.
+  const EDGE_LAYERS = ["mcd-inner", "mcd-outer"];
+  function addBoundary(map) {
+    map.addSource("mcd", { type: "geojson", data: EDGE });
+    const line = (id, k, paint) => map.addLayer({ id, type: "line", source: "mcd", filter: ["==", ["get", "k"], k], layout: { "line-join": "round" }, paint: { "line-color": "#4a4f55", ...paint } });
+    line("mcd-inner", "inner", { "line-width": 1.25, "line-dasharray": [3, 2] }); line("mcd-outer", "outer", { "line-width": 2 });
+  }
+  function liftBoundary(map, tab) {
+    const over = tab._layers.find((l) => map.getLayer(l) && !["fill", "raster", "heatmap"].includes(map.getLayer(l).type));
+    EDGE_LAYERS.forEach((l) => map.moveLayer(l, over));
+  }
+  const EDGE_KEY = `<div class="mcd-key"><div class="lg-row" style="grid-template-columns:32px 1fr;cursor:default"><i></i><span>MCD boundary</span></div>
+    <div class="lg-row" style="grid-template-columns:32px 1fr;cursor:default"><i class="in"></i><span>NDMC and Delhi Cantonment, not under MCD</span></div></div>`;
 
   // Full-view button under the zoom buttons
   class ResetControl {
@@ -394,7 +428,7 @@
   async function start() {
     const style = await styleOrBlank();
     const map = new maplibregl.Map({
-      container: "map", style, ...HOME, minZoom: 8, maxZoom: 18,
+      container: "map", style, bounds: BOX, fitBoundsOptions: { padding: 28 }, minZoom: 7, maxZoom: 18,
       attributionControl: { compact: true, customAttribution: "Transport Stack (GNCTD, IIIT Delhi) · Rail stretches: © OpenStreetMap contributors" },
       preserveDrawingBuffer: true,
     });
@@ -406,17 +440,21 @@
     map.addControl(new ResetControl(), "top-left");
     map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
     DASH.map = map;
-    $("card-close").addEventListener("click", DASH.hideCard);
+    // a full view stays centred when the window, the side panel or the card changes size; a view the reader moved is left alone
+    // (a resize also fires "movestart" just before "resize", so the state before it is kept for that moment)
+    map.on("movestart", () => { if (view.moving) return; view.was = view.home; view.home = false; Promise.resolve().then(() => { view.was = false; }); });
+    map.on("resize", () => { if (view.was) view.home = true; if (view.home && DASH.current) DASH.resetView(0); });
+    $("card-close").addEventListener("click", () => { DASH.hideCard(); rehome(); });
     $("card-min").addEventListener("click", () => {
       const c = $("card"), on = c.classList.toggle("folded");
       $("card-min").textContent = on ? "+" : "–"; $("card-min").setAttribute("aria-expanded", String(!on));
-      $("card-min").setAttribute("aria-label", on ? "Open the card" : "Fold the card");
+      $("card-min").setAttribute("aria-label", on ? "Open the card" : "Fold the card"); rehome();
     });
     $("map-clear").addEventListener("click", DASH.clear);
     $("card-back").addEventListener("click", DASH.back);
     $("card").addEventListener("scroll", () => $("card").classList.toggle("scrolled", $("card").scrollTop > 4), { passive: true });
     document.addEventListener("click", (e) => { const b = e.target.closest(".ib"); if (b) { e.preventDefault(); e.stopPropagation(); toggleInfo(b); } }, true);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") DASH.hideCard(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { DASH.hideCard(); rehome(); } });
 
     // search box
     const box = $("search-box"), list = $("search-list");
@@ -451,6 +489,7 @@
     window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (tabs[id]) DASH.show(id); });
 
     map.on("load", async () => {
+      addBoundary(map);
       if (window.ICONS) await window.ICONS.add(map);
       document.querySelectorAll(".tab").forEach((b) => {
         if (tabs[b.dataset.tab]) { b.disabled = false; b.removeAttribute("title"); b.addEventListener("click", () => DASH.show(b.dataset.tab)); }

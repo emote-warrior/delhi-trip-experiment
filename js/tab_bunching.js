@@ -17,6 +17,15 @@
   const COL = [ROAD, EARLY];
   const KIND = ["Closed up along the way", "Already close when first tracked"];
   const RULE = { quarter: "Under a quarter of the planned gap", two: "Under 2 minutes" };
+  // plain words for the four labels: shown by their (i) buttons and listed under How to use
+  const RULE_TERM = {
+    quarter: "Two buses of one route pass the same point closer together than a quarter of the gap that the timetable plans at that hour. If a bus is planned every 12 minutes, they are under 3 minutes apart; if every 20 minutes, under 5.",
+    two: "Two buses of one route pass the same point less than 2 minutes apart, whatever gap the timetable plans. It is simpler and treats all routes alike. It is also close to the 2 minutes between saved positions, so it is the rougher of the two.",
+  };
+  const KIND_TERM = [
+    "When we first see both buses they are properly apart, and the gap closes as they travel: the one in front is held up, the one behind has a clearer run, or both.",
+    "The two buses are bunched within 1 km of the first point where we can see both. They probably left the terminal together, or met before we could track them, so the road we can see did not cause it.",
+  ];
   const S = { phase: "intro", day: "tue", D: null, X: null, t: T0, playing: false, speed: 1, rule: "quarter", view: "now", metric: "n",
     on: [true, true], sel: null, last: 0, raf: 0, scrub: false, started: false };
 
@@ -92,7 +101,7 @@
       out.push(point(place(i, T), { i, k: X.o[i], o, s: Math.min(4, X.n[i]), p: age < PULSE && mine ? age / PULSE : 1 }));
     }
     m.getSource("bn_dots").setData(fc(S.view === "now" || S.sel != null ? out : []));
-    // the build-up map grows with the clock; redrawn once every simulated 5 minutes
+    // the heatmap grows with the clock; redrawn once every simulated 5 minutes
     const step = Math.floor(T / 5);
     if (S.view === "sum" && S.sel == null && (force || step !== heatAt)) {
       heatAt = step; const h = [];
@@ -181,16 +190,25 @@
   }
 
   /* ---------------- cards ---------------- */
-  const bus = (x, y, c) => `<g transform="translate(${x} ${y})"><rect width="26" height="13" rx="3" fill="${c}"/><rect x="3" y="3" width="20" height="4" fill="#fff"/><circle cx="7" cy="14" r="2.5" fill="${INK}"/><circle cx="20" cy="14" r="2.5" fill="${INK}"/></g>`;
-  const DIAGRAM = `<svg class="bn-dia" viewBox="0 0 380 112" role="img" aria-label="Evenly spaced buses above, two bunched buses followed by a long gap below">
-    <g font-family="Arial" font-size="12" fill="#4a4f55"><text x="0" y="12">As planned: a bus every 12 minutes</text><text x="0" y="70">Bunched: two together, then a long wait</text></g>
-    <path d="M0 40H380M0 98H380" stroke="#9aa0a6" stroke-width="2"/>${[20, 130, 240, 350].map((x) => bus(x - 13, 22, "#8a8f95")).join("")}
-    ${bus(7, 80, "#8a8f95")}${bus(200, 80, ROAD)}${bus(230, 80, ROAD)}${bus(337, 80, "#8a8f95")}</svg>`;
+  // side view of a bus, 960 x 350 units, facing right; the outline is reused as the red halo
+  const BODY = "M0 60Q0 12 48 12H880Q918 12 918 50V285Q918 318 890 318H0Z", BLUE = "#2a78d6", TRIM = "#1b57a3", GLASS = "#56607c", FRAME = "#1f2740";
+  const BUS = `<defs><g id="bn-bus-art">
+      <g fill="${TRIM}"><rect x="212" y="0" width="208" height="16" rx="5"/><rect x="630" y="0" width="64" height="16" rx="5"/><rect x="750" y="0" width="64" height="16" rx="5"/></g>
+      <path d="${BODY}" fill="${BLUE}"/><path d="M0 186H780V198H0Z" fill="${TRIM}"/>
+      <g fill="${GLASS}" stroke="${FRAME}" stroke-width="12" stroke-linejoin="round"><path d="M38 62H124V156H86L38 88Z"/><path d="M146 62H298V156H146ZM320 62H472V156H320ZM494 62H642V156H494Z"/><path d="M664 62H914V222H858V312H786V178L664 156Z"/><path d="M786 62V178M858 62V222" fill="none"/></g>
+      <path d="M918 38H934V52" fill="none" stroke="${BLUE}" stroke-width="9"/><rect x="929" y="50" width="12" height="46" rx="4" fill="${FRAME}"/><rect x="0" y="246" width="12" height="44" fill="#e5484d"/>
+      <path d="M132 318A72 72 0 0 1 276 318ZM610 318A72 72 0 0 1 754 318Z" fill="${FRAME}"/>
+      ${[204, 682].map((x) => `<circle cx="${x}" cy="302" r="47" fill="#2f364d"/><circle cx="${x}" cy="302" r="20" fill="#9aa3b8"/>`).join("")}</g></defs>`;
+  const bus = (x, y, halo) => `<g transform="translate(${x} ${y}) scale(.07)">${halo ? `<g fill="none" stroke="#e5292f" stroke-linejoin="round"><path d="${BODY}" stroke-width="150" opacity=".18"/><path d="${BODY}" stroke-width="95" opacity=".3"/><path d="${BODY}" stroke-width="44" opacity=".85"/></g>` : ""}<use href="#bn-bus-art"/></g>`;
+  const DIAGRAM = `<svg class="bn-dia" viewBox="0 0 388 128" role="img" aria-label="Evenly spaced buses above; below, two bunched buses with a red halo, and a long wait before the next one">${BUS}
+    <g font-family="Arial" font-size="12" fill="#4a4f55"><text x="0" y="11">As planned: a bus every 12 minutes</text><text x="0" y="75">Bunched: two together, then a long wait</text><text x="149" y="107" text-anchor="middle">long wait</text></g>
+    <path d="M0 45H388M0 116H388" stroke="#9aa0a6" stroke-width="2"/><path d="M76 112H222M82 109L76 112L82 115M216 109L222 112L216 115" fill="none" stroke="#4a4f55"/>
+    ${[4, 108, 212, 316].map((x) => bus(x, 20)).join("")}${bus(4, 91)}${bus(236, 91, 1)}${bus(314, 91, 1)}</svg>`;
   const SRC = `<p class="note small">Transport Stack GTFS-Realtime bus positions (DTC and cluster buses), saved every 2 minutes, 19 to 22 Dec 2026, and bus timetable v32.</p>`;
   function cardIntro() {
     S.phase = "intro"; S.sel = null;
     DASH.showCard(`<h2>Bus bunching</h2>
-      <p>Watch where Delhi's buses bunch through a day. A dot appears wherever two buses of one route run less than a quarter of the planned gap apart for at least 1 km, and a chart counts these incidents every 15 minutes. You can pause, change the speed, drag the time slider and switch days.</p>
+      <p>Watch where Delhi's buses bunch through a day. A dot appears wherever two buses of one route run less than a quarter of the planned gap apart for at least 2 km, and a chart counts them every 15 minutes. You can pause, speed up and switch days.</p>
       ${DIAGRAM}${SRC}
       <button type="button" class="sm-run" data-act="run">Run simulation</button>`);
   }
@@ -203,6 +221,7 @@
     S.sel = null; S.phase = "run";
     DASH.showCard(`<h2>Bus bunching</h2>${controls()}
       <div class="bn-head"><h3 class="sm-h">Across Delhi, every 15 minutes</h3>${seg("metric", [["n", "Incidents"], ["share", "Share of gaps"]], S.metric, "What the chart shows")}</div>
+      <p class="note small bn-keyline">Counted when ${RULE[S.rule].charAt(0).toLowerCase() + RULE[S.rule].slice(1)}${DASH.ib(RULE_TERM[S.rule])}</p>
       <p class="note small bn-keyline" id="bn-key"></p>
       <div class="bn-plot"><canvas id="bn-chart" height="${CH}" role="img" aria-label="Bus bunching across Delhi by quarter hour"></canvas><div class="bn-tip" id="bn-tip" hidden></div></div>
       <p class="note sm-stats" id="bn-stats"></p>
@@ -218,13 +237,13 @@
     DASH.showCard(`<h2>Route ${esc(nameOf(id))}</h2><p class="note sm-desc">${esc(descOf(id))}</p>${controls()}
       <h3 class="sm-h">Every bus on this route${DASH.ib("Each grey line is one bus: left to right is time, bottom to top is the way along the route. Evenly spaced lines are regular service. Where two lines meet, the buses run together: that stretch is drawn thick, in the colour of the dot on the map. A wide blank after it is the long wait that follows.")}</h3>
       <canvas id="bn-str" class="bn-str" height="230" role="img" aria-label="Time and distance chart of every bus on the route"></canvas><p class="note small" id="bn-nostr"></p>
-      ${DASH.dl([["Incidents so far", `<span id="bn-rn"></span> of ${num(L.length)} in the day`, "Pairs of buses on this route and direction that ran bunched for at least 1 km."],
+      ${DASH.dl([["Incidents so far", `<span id="bn-rn"></span> of ${num(L.length)} in the day`, "Pairs of buses on this route and direction that ran bunched for at least 2 km."],
         H != null && ["Planned gap, typical", `${Math.round(H)} min`, "Middle planned gap between buses at the times this route was bunched, from the timetable."],
         g != null && ["Gap while bunched, typical", mins(g), "Middle of the real gaps between the bunched buses."],
         big > 0 && ["Most buses in one bunch", big, "Buses linked one behind the other, each bunched with the next at the same time."]])}`);
     script(`data/bunching/str_${S.day}.js`).then(() => {
       if (S.sel == null || !$("bn-str")) return; const none = !strings().length;
-      $("bn-str").hidden = none; $("bn-nostr").textContent = none ? "Lines are kept only for routes with 10 or more incidents in the day." : ""; drawMap(true); drawStrings();
+      $("bn-str").hidden = none; $("bn-nostr").textContent = none ? "Lines are kept only for routes with 5 or more incidents in the day." : ""; drawMap(true); drawStrings();
     }).catch(() => { const e = $("bn-nostr"); if (e) e.textContent = "The chart's data could not be loaded."; });
     paint(true);
   }
@@ -235,9 +254,12 @@
     const p = $("bn-play"); p.textContent = S.t >= T1 ? "Play again" : S.playing ? "Pause ❚❚" : S.started ? "Continue ▶" : "Start ▶"; p.classList.toggle("on", S.playing);
     if (S.sel != null) { drawStrings(); const L = S.X.byRoute.get(S.sel) || []; $("bn-rn").textContent = num(L.filter((i) => S.X.t0[i] <= S.t).length); return; }
     drawChart(); const s = stats(), X = S.X.X;
-    $("bn-stats").innerHTML = `<b>${num(s.n)}</b> incidents began by ${clock(S.t)}; <b>${num(s.live)}</b> pairs bunched now.`;
-    if (all) $("bn-key").innerHTML = S.metric === "share" ? `Share of all gaps between buses, measured along the routes, that break the rule. It allows for how many buses are running. Whole day: <b>${(X.all * 100).toFixed(1)}%</b>.`
-      : [0, 1].filter((k) => S.on[k]).map((k) => `<span class="bn-k"><i style="background:${COL[k]}"></i>${KIND[k]}</span>`).join("");
+    $("bn-stats").innerHTML = `<b>${num(s.n)}</b> incidents up to ${clock(S.t)}; <b>${num(s.live)}</b> pairs bunched now.`;
+    const el0 = $("bn-key"), what = S.metric + S.on; if (all && el0.dataset.k !== what) {
+      while (el0.nextElementSibling.matches(".it-block")) el0.nextElementSibling.remove();
+      el0.dataset.k = what; el0.innerHTML = S.metric === "share" ? `Share of the gaps between buses, measured along the routes, that break the rule, where a bus is planned at least every 20 minutes. It allows for how many buses are running. Whole day: <b>${(X.all * 100).toFixed(1)}%</b>.`
+        : [0, 1].filter((k) => S.on[k]).map((k) => `<span class="bn-k"><i style="background:${COL[k]}"></i>${KIND[k]}${DASH.ib(KIND_TERM[k])}</span>`).join("");
+    }
     const key = s.top.map((q) => q.join(":")).join(); const el = $("bn-list");
     if (key !== listKey && !el.matches(":hover")) {
       listKey = key; el.innerHTML = s.top.length ? s.top.map(([r, n]) => `<li><button type="button" data-route="${r}"><b>${esc(nameOf(S.D.routes[r]))}</b><span>${esc(descOf(S.D.routes[r]))}</span><em>${num(n)}</em></button></li>`).join("") : `<li class="note">None yet.</li>`;
@@ -273,9 +295,8 @@
     drawMap(true); if (run) play();
   }
   function pick(r) {
-    const m = DASH.map, view = { center: m.getCenter(), zoom: m.getZoom(), bearing: m.getBearing() };
     if (S.sel != null) { S.sel = r; cardRoute(); }
-    else DASH.sub(() => { S.sel = null; cardRun(); drawMap(true); m.flyTo({ ...view, duration: 600 }); }, () => { S.sel = r; cardRoute(); });
+    else DASH.sub(() => { S.sel = null; cardRun(); drawMap(true); DASH.resetView(); }, () => { S.sel = r; cardRoute(); });
     $("card").scrollTop = 0; drawMap(true);
     const b = new maplibregl.LngLatBounds(); line(S.D.routes[r]).c.forEach((c) => b.extend(c));
     DASH.map.fitBounds(b, { padding: DASH.pad(), maxZoom: 13.5, duration: 600 });
@@ -293,37 +314,42 @@
     id: "bunching",
     question: "Where and when do buses of the same route run bunched together?",
     searchLabel: "Find a bus route", searchHint: "Type a route number, for example 534",
-    toolsHtml: () => seg("view", [["now", "Bunched now"], ["sum", "Build-up so far"]], S.view, "Map") + seg("rule", Object.entries(RULE), S.rule, "Rule for bunching"),
+    toolsHtml: () => seg("view", [["now", "Bunched now"], ["sum", "Bunching heatmap"]], S.view, "Map") + seg("rule", Object.entries(RULE), S.rule, "Rule for bunching"),
     legendHtml: () => `<div class="lg-group"><div class="lg-head"><span class="lg-name" style="font-weight:700">Bunched buses</span><span></span><button type="button" class="lg-exp" aria-expanded="true" aria-label="Show or hide the key">▾</button></div>
       <div class="lg-items" style="padding-left:var(--s2)"><div class="lg-sub">How it began (tick to show)</div>
-      ${KIND.map((k, i) => `<label class="lg-row"><input type="checkbox" data-kind="${i}"${S.on[i] ? " checked" : ""}><span class="bn-sw">${dot(6, COL[i])}</span><span>${k}</span></label>`).join("")}
+      ${KIND.map((k, i) => `<label class="lg-row"><input type="checkbox" data-kind="${i}"${S.on[i] ? " checked" : ""}><span class="bn-sw">${dot(6, COL[i])}</span><span>${k}${DASH.ib(KIND_TERM[i])}</span></label>`).join("")}
       <div class="lg-sub">Buses in the bunch</div>${row(dot(5, "#8a8f95"), "2")}${row(dot(7, "#8a8f95"), "3")}${row(dot(9.5, "#8a8f95"), "4 or more")}
       <div class="lg-sub">When a route is open</div>${row(dot(4, INK), "Every bus on that route")}
-      <div class="lg-sub">Build-up so far</div><div class="bn-ramp" aria-hidden="true"></div><div class="lg-note">Darker: more incidents began near here since 5 am.</div>
+      <div class="lg-sub">Bunching heatmap</div><div class="bn-ramp" aria-hidden="true"></div><div class="lg-note">Darker: more incidents near here, from 5 am up to the time on the clock.</div>
       <div class="lg-note">A dot moves with the buses, then fades once they separate.</div></div></div>`,
     how: `<ol><li>Press <b>Run simulation</b>. The clock runs from 5 am to midnight, 2 minutes a second at 1× and up to 20 at 10×, as in <a href="#actual">Bus schedule vs reality</a>.</li>
       <li>A dot rings where two buses of a route become bunched, travels with them, and fades when they separate. A larger dot is a longer bunch.</li>
       <li>The chart counts new incidents every 15 minutes. Point at a column for its numbers, or click it to jump there. <b>Share of gaps</b> allows for how many buses are running.</li>
       <li>Click a dot or a route in the list to see all its buses on the map and on a time and distance chart.</li>
-      <li><b>Build-up so far</b> shows where incidents add up through the day. The buttons beside it change the rule.</li></ol>`,
-    method: `<p><b>The gap.</b> At any point on a route, the gap (headway) is the time between one bus passing and the next: <i>h = t(n) − t(n−1)</i>. There is no single agreed limit for bunching. We follow Moreira-Matias and others: bunched when <i>h &lt; H ÷ 4</i>, where <i>H</i> is the planned gap. For a bus every 12 minutes, that is under 3 minutes. The limit never goes above 5 minutes, so that rare services are not called bunched. The second rule, a flat 2 minutes, is the one Feng and Figliozzi used in Portland.</p>
-      <p><b>Why it happens.</b> Time at a stop grows with the gap, as more people wait. If a share <i>β</i> of the gap is added at each stop, a small lateness <i>e</i> grows to about <i>(1 + β)e</i> at the next, and the bus behind speeds up. Even spacing is therefore unstable without control (Newell and Potts; Daganzo).</p>
-      <p><b>Counting.</b> Each trip is placed on its route's line, and its passing time is read at check points 250 m apart. Buses are sorted by time at each point. One <b>incident</b> is one pair of neighbouring buses, same route and direction, that stays bunched for at least 1 km; three buses together make two incidents. It is counted once, in the quarter hour it began.</p>
-      <p><b>How it began.</b> "Already close" means the pair was bunched within 1 km of the point where both could first be tracked, which often points to buses leaving together. The rest closed up along the way.</p>`,
-    assumptions: `<ul><li>The planned gap is the average gap in timetable v32 within an hour either side. The timetable is the same on all days.</li><li>A bus moves at an even speed between two saved positions.</li><li>The first and last 500 m of a route are left out, as buses wait there together by design.</li><li>Up and Down are separate routes, and each route is measured on its main line.</li></ul>`,
+      <li><b>Bunching heatmap</b> shows where incidents add up through the day. The buttons beside it change the rule.</li></ol>
+      <p><b>What the labels mean</b></p><dl class="bn-terms">${[...Object.keys(RULE).map((k) => [RULE[k], RULE_TERM[k]]), ...KIND.map((k, i) => [k, KIND_TERM[i]])].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`,
+    method: `<p><b>The gap.</b> At any point on a route, the gap (headway) is the time between one bus passing and the next: <i>h = t(n) − t(n−1)</i>. There is no single agreed limit for bunching. We follow Moreira-Matias and others, and the New York City Comptroller: bunched when <i>h &lt; H ÷ 4</i>, where <i>H</i> is the planned gap. The second rule, a flat 2 minutes, is the one Feng and Figliozzi used in Portland.</p>
+      <p><b>A jam alone does not count.</b> The gap is in minutes, not metres. Two buses crawling nose to tail in a jam count only if they also pass each point within minutes of each other.</p>
+      <p><b>Counting.</b> Each run is placed on its route's line, and its passing time is read at check points 250 m apart. Buses are sorted by time at each point. One <b>incident</b> is one pair of neighbouring buses, same route and direction, that stays bunched for at least 2 km. A pair is counted once per run, in the quarter hour it began, even if it parts and meets again. Three buses together make two incidents.</p>
+      <p><b>Left out:</b> hours when a route is planned less often than every 20 minutes, and depot runs.</p>
+      <p><b>Why it happens in Delhi.</b> We tested the usual reasons on these days:</p>
+      <ul><li><b>Uneven starts matter.</b> More than four in ten incidents are already close when first tracked. On long routes about 10% of gaps are bunched in the first kilometre and 17% by the 14th. Overall, 16% are bunched; buses arriving purely at random would give about 15%.</li>
+      <li><b>Traffic matters.</b> Over the next 2 km, an ordinary gap turns into bunching 4% to 5% of the time on clear roads, and 10% to 11% of the time where the trip takes over twice as long.</li>
+      <li><b>Crowded late buses are unproven here.</b> In the textbook account a late bus finds more people waiting, spends longer at stops and falls further behind (Newell and Potts; Daganzo). We found no sign that short gaps keep shrinking, but there are no passenger counts to test it properly.</li></ul>`,
+    assumptions: `<ul><li>The planned gap is the average gap in timetable v32 within an hour either side. The timetable is the same on all days.</li><li>A bus moves at an even speed between two saved positions.</li><li>If a bus gets a new trip number part way along a route and carries on within 20 minutes, it is the same run.</li><li>The first and last 500 m of a route are left out, as buses wait there together by design.</li><li>Up and Down are separate routes, and each route is measured on its main line.</li></ul>`,
     limitations: `<ul><li>Positions are about 2 minutes apart. When known positions were hidden and re-estimated across a hole of this length, half were within 10 seconds and nine in ten within about 33 seconds. Very short gaps are therefore rough, above all on routes planned every 6 minutes or less.</li>
-      <li>About six in ten trips in the feed could be placed on a route. A missing bus hides its bunching, so the counts are likely to be low.</li>
-      <li>Different routes that run together on one road are not counted; for passengers who can use either, that is not bunching of their route.</li>
+      <li>Not every bus can be tracked or placed on a route. A missing bus hides its bunching, and can also make the gap beside it look longer.</li>
+      <li>Different routes that run together on one road are not counted, even where passengers can use either.</li>
       <li>Four days only, with one of each kind: not yet a pattern. Friday 18 Dec is left out, as 22% of its snapshots are missing.</li>
-      <li>The maps show where bunching happened, not who or what caused it.</li></ul>`,
+      <li>The reasons are tested across the city. The map cannot say what caused any one incident.</li></ul>`,
     sources: `<ul><li>Bus positions: Transport Stack GTFS-Realtime feed of Delhi buses (DTC and cluster), GNCTD, saved every 2 minutes. Only results along each route are published here, not the positions themselves.</li><li>Planned gaps and route lines: Transport Stack bus GTFS (v32).</li>
-      <li>Rule and theory: <a href="https://www.researchgate.net/publication/265595729_An_Incremental_Probabilistic_Model_to_Predict_Bus_Bunching_in_Real-Time" target="_blank" rel="noopener">Moreira-Matias and others (2014)</a>; <a href="https://core.ac.uk/download/84827068.pdf" target="_blank" rel="noopener">Feng and Figliozzi, Portland bus data</a>; Newell and Potts (1964); <a href="https://ideas.repec.org/a/eee/transb/v43y2009i10p913-921.html" target="_blank" rel="noopener">Daganzo (2009)</a>; <a href="https://www.ocf.berkeley.edu/~xuanyg/doc/Xuan_Argote_Daganzo_2011_TR-B.pdf" target="_blank" rel="noopener">Xuan, Argote and Daganzo (2011)</a>.</li>
+      <li>Rule and theory: <a href="https://www.researchgate.net/publication/265595729_An_Incremental_Probabilistic_Model_to_Predict_Bus_Bunching_in_Real-Time" target="_blank" rel="noopener">Moreira-Matias and others (2014)</a>; <a href="https://comptroller.nyc.gov/reports/life-in-the-slow-lane" target="_blank" rel="noopener">New York City Comptroller, Life in the Slow Lane</a>; <a href="https://core.ac.uk/download/84827068.pdf" target="_blank" rel="noopener">Feng and Figliozzi, Portland bus data</a>; Newell and Potts (1964); <a href="https://ideas.repec.org/a/eee/transb/v43y2009i10p913-921.html" target="_blank" rel="noopener">Daganzo (2009)</a>; <a href="https://www.ocf.berkeley.edu/~xuanyg/doc/Xuan_Argote_Daganzo_2011_TR-B.pdf" target="_blank" rel="noopener">Xuan, Argote and Daganzo (2011)</a>.</li>
+      <li>Bunching in Delhi: <a href="https://trid.trb.org/View/2113384" target="_blank" rel="noopener">a study of route 78 Down</a>, where regulated dispatch and slack time at trouble spots reduced it.</li>
       <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul><p class="note">Prepared December 2026.</p>`,
 
     onCardClose() { if (S.playing) pause(); },
     onClear() { if (S.phase === "intro") cardIntro(); else { S.sel = null; cardRun(); drawMap(true); } },
-    onShow(m) {
-      if (!S.seen) { S.seen = 1; m.fitBounds([[76.98, 28.42], [77.38, 28.84]], { padding: innerWidth < 900 ? 20 : { top: 56, left: 50, right: 450, bottom: 40 }, duration: 0 }); }
+    onShow() {
       if (S.phase === "run" && S.D) { if (S.sel != null) S.sel = null; cardRun(); drawMap(true); } else cardIntro();
     },
 

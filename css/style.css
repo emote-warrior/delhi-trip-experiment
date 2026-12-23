@@ -419,7 +419,7 @@ body[data-tab="rhythm"] .rh-key { display: flex; }
 
 /* Bus bunching */
 body[data-tab="bunching"] #card-close { display: none; }
-.bn-dia { width: 100%; max-height: 104px; height: auto; display: block; margin-bottom: var(--s2); }
+.bn-dia { width: 100%; max-height: 124px; height: auto; display: block; margin-bottom: var(--s2); }
 #bn-time { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .sm-slider.bn-slider { display: block; width: calc(100% - 24px); margin: var(--s1) 0 var(--s2) 26px; }
 .bn-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s2); }
@@ -440,3 +440,13 @@ body[data-tab="bunching"] #card-close { display: none; }
 .bn-sw i { border-radius: 50%; }
 .bn-ramp { height: 10px; border-radius: 3px; background: linear-gradient(90deg, #fbd9c5, #f3a27c, #e0662f, #8a2f0b); }
 .map-tools .sm-seg { margin: 0; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.bn-terms dt { font-weight: 700; margin-top: var(--s2); } .bn-terms dd { margin: 2px 0 0; }
+.lg-items .it-block { grid-column: 1 / -1; margin: 2px 0 var(--s2); padding: var(--s1) var(--s2); background: #fff; border-left: 3px solid var(--accent); font-size: 0.75rem; color: var(--ink-2); }
+
+/* MCD boundary: key under every legend */
+.mcd-key { border-top: 1px solid var(--rule); margin-top: var(--s2); padding-top: var(--s2); }
+.mcd-key i { width: 26px; height: 0; border-top: 2px solid #4a4f55; align-self: center; } .mcd-key i.in { border-top: 1.5px dashed #4a4f55; }
+
+/* Metro ECG: opening card */
+body[data-tab="rhythm"] .rh-dock[hidden], body[data-tab="rhythm"] .rh-key[hidden] { display: none; }
+.rh-intro svg { display: block; width: 236px; max-width: 100%; margin: 0 auto var(--s2); }
