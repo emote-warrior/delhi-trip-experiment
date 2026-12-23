@@ -338,3 +338,60 @@ body[data-tab="actual"] #card-close { display: none; }
 .sm-slide-note { margin: 0 0 var(--s2); }
 #sm-time2 { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sm-desc { padding-right: 84px; }
+
+/* Metro breathing: a fixed panel under the map holds the clock, speed, EKG and ridership; nothing in it or on the card changes height */
+.rh-dock { display: none; }
+body[data-tab="rhythm"] .rh-dock { display: grid; }
+body[data-tab="rhythm"] #card-close { display: none; }
+.rh-dock { position: absolute; left: var(--s4); right: 452px; bottom: 28px; height: 236px; z-index: 3; grid-template-columns: 168px minmax(0, 1fr); gap: var(--s4);
+  background: #fff; border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: var(--s3) var(--s4); }
+.rh-left > *, .rh-right > * { overflow: hidden; white-space: nowrap; }
+.rh-date { height: 20px; font-size: 0.875rem; color: var(--ink-2); text-overflow: ellipsis; }
+.rh-clock { height: 40px; font-size: 2rem; line-height: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rh-left .sm-play { width: 100%; height: 40px; padding: 0; margin: var(--s2) 0; }
+.rh-lab { display: block; height: 20px; font-size: 0.8125rem; font-weight: 700; color: var(--ink-2); }
+.rh-left input { width: 100%; height: 20px; margin: 0; accent-color: var(--accent); }
+.rh-ends { display: flex; justify-content: space-between; height: 16px; font-size: 0.75rem; color: var(--ink-2); }
+.rh-lab2 { height: 32px; font-size: 0.75rem; line-height: 16px; white-space: normal !important; }
+.rh-head { display: flex; align-items: center; gap: var(--s1); height: 24px; font-size: 0.8125rem; }
+.rh-head b { overflow: hidden; text-overflow: ellipsis; }
+.rh-i { flex: none; width: 20px; height: 20px; padding: 0; border: 1px solid #6b7177; border-radius: 50%; background: #fff; color: var(--ink-2); font: italic 700 12px Georgia, serif; cursor: pointer; }
+.rh-i:hover, .rh-i[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* explanations open over the list, not above it, so nothing moves */
+body[data-tab="rhythm"] #card-body .it-block { position: absolute; z-index: 4; left: var(--s4); right: var(--s4); background: #fff; border: 1px solid #9aa0a6; border-radius: 6px; padding: var(--s3); box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+body[data-tab="rhythm"] #card-body h2 { height: 32px; line-height: 32px; margin: 0 0 var(--s2); }
+@media (min-width: 901px) { body[data-tab="rhythm"] .card-tools-box { top: -14px; } }
+body[data-tab="rhythm"] #map-clear { display: none; }
+.rh-head span { margin-left: auto; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; font-size: 0.75rem; }
+#rh-ekg { display: block; width: 100%; height: 96px; }
+#rh-over { display: block; width: 100%; height: 58px; cursor: ew-resize; touch-action: none; }
+#rh-over:focus-visible { outline: 2px solid var(--accent); }
+.rh-info { position: absolute; left: 0; bottom: calc(100% + 8px); width: 440px; max-width: 100%; max-height: min(480px, 52vh); overflow-y: auto; background: #fff; border: 1px solid #9aa0a6; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.2); padding: var(--s3) var(--s4); font-size: 0.875rem; }
+.rh-info h3 { margin: 0 0 var(--s2); font-size: 1rem; }
+.rh-info svg { width: 100%; display: block; }
+.rh-info p, .rh-info ol { margin: var(--s2) 0 0; } .rh-info ol { padding-left: var(--s5); }
+.rh-x { float: right; width: 32px; height: 32px; border: 0; background: none; font-size: 1.25rem; cursor: pointer; }
+.rh-seg { display: flex; flex-wrap: nowrap; box-shadow: none; }
+.rh-seg button { flex: 1 1 auto; padding: 6px 4px; min-height: 34px; white-space: nowrap; }
+.rh-ctl { display: flex; align-items: center; gap: var(--s2); height: 36px; margin: var(--s2) 0 var(--s1); font-size: 0.9375rem; }
+.rh-ctl select, .rh-ctl input { flex: 1; min-width: 0; height: 36px; font-size: 0.9375rem; border: 1px solid #9aa0a6; border-radius: 6px; background: #fff; padding: 0 var(--s2); }
+.rh-ctl .rh-seg { flex: 1.2; } .rh-line { font-weight: 700; }
+.card .rh-sub { height: 20px; margin: 0 0 var(--s2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rh-st { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); height: 44px; margin-top: var(--s3); }
+.rh-st > div { min-width: 0; } .rh-st .card-back { flex: none; }
+.rh-name, .rh-st .note { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rh-name { font-size: 1.0625rem; }
+.rh-now { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); height: 48px; margin-top: var(--s1); font-variant-numeric: tabular-nums; }
+.rh-now span { display: block; font-size: 0.8125rem; color: var(--ink-2); } .rh-now span i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.rh-now b { white-space: nowrap; }
+.rh-list { list-style: none; margin: 0; padding: 0; }
+.rh-list button { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s2); align-items: center; width: 100%; height: 26px; border: 0; background: none; padding: 0 var(--s1); text-align: left; font-size: 0.8125rem; cursor: pointer; border-radius: 4px; }
+.rh-list button:hover, .rh-list button.on { background: var(--accent-soft); }
+.rh-list span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rh-list em i { display: block; height: 7px; margin: 2px 0; border-radius: 2px; min-width: 1px; }
+@container mapwrap (max-width: 860px) { body[data-tab="rhythm"] .rh-dock { right: var(--s4); } body[data-tab="rhythm"] .card { max-height: calc(100% - 300px); } }
+@media (min-width: 901px) { .map-wrap { container: mapwrap / size; } }
+@media (max-width: 900px) {
+  .rh-dock { position: relative; z-index: 7; left: auto; right: auto; bottom: auto; height: auto; margin: var(--s2); grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+  .rh-info { bottom: auto; top: 100%; margin-top: -120px; z-index: 5; max-height: none; }
+}

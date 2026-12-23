@@ -10,3 +10,4 @@ The basemap (OpenFreeMap) and the font (IBM Plex Sans) load from the internet; w
 - `lib/`: MapLibre GL JS 5.24.2 (BSD licence, see `lib/maplibre-LICENSE.txt`)
 
 - `js/tab_actual.js` and `data/sim/`: Schedule against actual, a simulation of Fri 18, Sat 19 and Sun 20 Dec 2026 against the timetable (data loaded when a day is picked).
+- `js/tab_rhythm.js` and `data/rhythm/`: Metro breathing, station entries and exits from Jan 2021 to Feb 2025 (built by `scripts/dashboard/18_metro_breathing.py`; hourly files load when a period needs them).
