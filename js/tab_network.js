@@ -289,7 +289,7 @@
       <li>"Buses a day" counts every departure at a stop in one timetable day.</li></ul>`,
     assumptions: `<ul><li>One timetable day stands for a normal weekday, and every trip in it runs.</li>
       <li>No train counts are assumed for stretches missing from the timetables.</li></ul>`,
-    limitations: `<ul><li>This is the timetable, not what actually ran. The Schedule against actual section will compare the two (coming soon).</li>
+    limitations: `<ul><li>This is the timetable, not what actually ran. <a href="#actual">Bus schedule vs reality</a> compares the two.</li>
       <li>The bus timetable gives almost every route the same speed at all hours, so trip times are rough.</li>
       <li>The IPT survey covers areas around some metro stations only.</li>
       <li>Gates are shown for 159 of 240 metro stations; the rest could not be located.</li></ul>`,

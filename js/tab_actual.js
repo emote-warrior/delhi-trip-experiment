@@ -1,4 +1,4 @@
-/* Section: Schedule against actual. A day of buses run in the browser against their timetable.
+/* Section: Bus schedule vs reality. A day of buses run in the browser against their timetable.
    Data: data/sim/sim_<day>.js, loaded when a day is picked (built by scripts/dashboard/15_sim_decode.py,
    16_sim_trips.py and 17_sim_pack.py from the 2-minute GTFS-Realtime snapshots and the Transport Stack bus timetable v32).
    Ten trips are drawn at a time; the column chart counts every usable trip in the city. */
@@ -507,6 +507,9 @@
     manual(on) { S.manual = on; if (on && S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; } },
     step(sec) { if (!S.playing) return; setTime(Math.min(T1, S.t + sec * BASE * S.speed)); if (S.t >= T1) pause(); },
     get t() { return S.t; },
+    state: (i) => stateOf(S.data.trips[i], S.t),
+    trips: () => S.data.trips,
+    part: (i, f0, f1) => part(S.data.trips[i].sh, f0, f1),
   };
   DASH.register(TAB);
 })();

@@ -1,7 +1,7 @@
-/* Section: Metro EKG. Every station swells and shrinks with the people going in and coming out.
+/* Section: Metro ECG. Every station swells and shrinks with the people going in and coming out.
    Data: data/rhythm/core.js (average week, monthly trips, daily counts) and data/rhythm/h_<month>.js (hourly counts),
    loaded when first needed (built by scripts/dashboard/18_metro_breathing.py).
-   One "step" is an hour, a day or a month, depending on the length of the period; each step is one beat of the EKG. */
+   One "step" is an hour, a day or a month, depending on the length of the period; each step is one beat of the ECG. */
 (function () {
   "use strict";
   const { esc } = DASH;
@@ -161,7 +161,7 @@
     map.getSource("rh_names").setData({ type: "FeatureCollection", features: S.P.rank.map((i, k) => ({ type: "Feature", properties: { n: C.st[i][0], k: i === S.sel ? -1 : k, z: k < 14 || i === S.sel ? 0 : k < 60 ? 11 : 12.5 }, geometry: { type: "Point", coordinates: [C.st[i][1], C.st[i][2]] } })) });
   }
 
-  /* ---------------- EKG: one beat per step ----------------
+  /* ---------------- ECG: one beat per step ----------------
      P wave = people going in, spike = everyone using the station, T wave = people coming out. */
   const bump = (f, c, w) => Math.exp(-(((f - c) / w) ** 2));
   function beat(f, i, o, r) {
@@ -216,8 +216,8 @@
     ticks(g, w, 48, 0, P.n, 0);
   }
 
-  /* ---------------- fixed panel under the map: clock, controls, EKG, ridership ---------------- */
-  const EKG_INFO = () => `<button type="button" class="rh-x" data-act="info" aria-label="Close">×</button><h3>How the EKG is drawn</h3>
+  /* ---------------- fixed panel under the map: clock, controls, ECG, ridership ---------------- */
+  const ECG_INFO = () => `<button type="button" class="rh-x" data-act="info" aria-label="Close">×</button><h3>How the ECG is drawn</h3>
     <div class="rh-two"><svg viewBox="0 0 340 152" role="img" aria-label="One beat: a small first wave for people going in, a tall spike for everyone, a round last wave for people coming out">
       <path d="M8 104 H332" stroke="#d9dcdf"/><path d="${Array.from({ length: 163 }, (_, k) => `${k ? "L" : "M"}${8 + k * 2} ${(104 - 82 * beat(k / 162, 1, 1, 1)).toFixed(1)}`).join(" ")}" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round"/>
       <g font-size="17" fill="#1b1d1f" text-anchor="middle"><text x="60" y="68">1. In</text><text x="206" y="26">2. Everyone</text><text x="235" y="62">3. Out</text></g>
@@ -227,19 +227,19 @@
     <p>Heights are against the busiest ${S.P.unit} of this period, so compare beats within one strip only.</p>`;
   function dock() {
     let d = $("rh-dock"); if (d) return d;
-    d = document.createElement("section"); d.id = "rh-dock"; d.className = "rh-dock"; d.setAttribute("aria-label", "Time, speed and EKG");
+    d = document.createElement("section"); d.id = "rh-dock"; d.className = "rh-dock"; d.setAttribute("aria-label", "Time, speed and ECG");
     d.innerHTML = `<div class="rh-left"><div class="rh-date" id="rh-date"></div><div class="rh-clock" id="rh-clock"></div>
         <button type="button" class="sm-play" id="rh-play" data-act="play">Play ▶</button>
         <label class="rh-lab" for="rh-speed">Breathing speed</label><div class="rh-lab2" id="rh-rate"></div><input type="range" id="rh-speed" min="0" max="100" step="1">
         <div class="rh-ends"><span>Slow</span><span>Human pace</span></div></div>
-      <div class="rh-right"><div class="rh-head"><b id="rh-who"></b><button type="button" class="rh-i" data-rh="info" aria-expanded="false" aria-label="How the EKG is drawn" title="How the EKG is drawn">i</button><em id="rh-beat"></em><span id="rh-note"></span></div>
-        <canvas id="rh-ekg" role="img" aria-label="EKG of ridership"></canvas>
+      <div class="rh-right"><div class="rh-head"><b id="rh-who"></b><button type="button" class="rh-i" data-rh="info" aria-expanded="false" aria-label="How the ECG is drawn" title="How the ECG is drawn">i</button><em id="rh-beat"></em><span id="rh-note"></span></div>
+        <canvas id="rh-ekg" role="img" aria-label="ECG of ridership"></canvas>
         <div class="rh-head"><b>People, whole period</b><span>Drag to move through time</span></div>
         <canvas id="rh-over" role="slider" tabindex="0" aria-label="Position in the period"></canvas></div>
       <div class="rh-info" id="rh-info" hidden></div>`;
     const wrap = document.querySelector(".map-wrap"), key = document.createElement("div"); key.id = "rh-key"; key.className = "rh-key";
     wrap.insertBefore(key, $("card")); wrap.insertBefore(d, $("card"));
-    d.addEventListener("click", (e) => { const b = e.target.closest("[data-act],[data-rh]"); if (!b) return; if (b.dataset.act === "play") S.playing ? pause() : play(); else { const q = $("rh-info"); q.hidden = !q.hidden; document.querySelector(".rh-i").setAttribute("aria-expanded", String(!q.hidden)); if (!q.hidden) q.innerHTML = EKG_INFO(); } });
+    d.addEventListener("click", (e) => { const b = e.target.closest("[data-act],[data-rh]"); if (!b) return; if (b.dataset.act === "play") S.playing ? pause() : play(); else { const q = $("rh-info"); q.hidden = !q.hidden; document.querySelector(".rh-i").setAttribute("aria-expanded", String(!q.hidden)); if (!q.hidden) q.innerHTML = ECG_INFO(); } });
     // 1 to 16 breaths a minute, an adult at rest being about 12 to 20
     const sp = $("rh-speed"); sp.value = (Math.log(S.bpm) / Math.log(16)) * 100;
     sp.addEventListener("input", () => { S.bpm = 16 ** (sp.value / 100); rate(); });
@@ -287,7 +287,7 @@
   function card() {
     mapKey();
     const [ctl, breathes, sub] = picker(), i = S.sel, name = i < 0 ? "All stations" : C.st[i][0];
-    DASH.showCard(`<h2>Metro EKG</h2>
+    DASH.showCard(`<h2>Metro ECG (ridership)</h2>
       ${seg("kind", [["avg", "Average"], ["month", "A month"], ["year", "A year"], ["all", "All data"], ["dates", "Custom"]], S.kind, "Period")}
       <div class="rh-ctl">${ctl}</div><p class="rh-sub"><b>${breathes}</b><span id="rh-sub">${sub}</span></p>
       ${seg("show", [["both", "In and out"], ["in", "Going in"], ["out", "Coming out"]], S.show, "People to show")}
@@ -302,7 +302,7 @@
     set("rh-date", P.date(s)); set("rh-clock", P.clock(s)); set("rh-in", `${big(v(0))} ${per}`); set("rh-out", `${big(v(1))} ${per}`);
     const m = P.mon ? P.mon(s) : -1;
     set("rh-note", P.avg ? "Average" : P.shut && P.shut(s) ? "Metro closed, second Covid wave" : (P.unit === "month" || P.unit === "day") && NOTE[m] ? NOTE[m] : P.unit === "month" ? "Recorded trips" : P.est(s) ? "Estimated from the monthly total" : "Counted");
-    set("rh-who", `EKG: ${S.sel < 0 ? "all stations" : C.st[S.sel][0]}`);
+    set("rh-who", `ECG: ${S.sel < 0 ? "all stations" : C.st[S.sel][0]}`);
     if (!P.top) { P.top = 1; for (const q of P.rank.slice(0, 8)) for (let k = 0; k < 2; k++) for (let j = 0; j < P.n; j++) P.top = Math.max(P.top, P.a[k][j * N + q]); }
     document.querySelectorAll(".rh-list button").forEach((b) => { const q = +b.dataset.pick, bars = b.querySelectorAll("em i"); [0, 1].forEach((k) => { bars[k].style.width = `${(100 * P.a[k][s * N + q]) / P.top}%`; }); });
     const o = $("rh-over"); o.setAttribute("aria-valuemin", 0); o.setAttribute("aria-valuemax", P.n - 1); o.setAttribute("aria-valuenow", s); o.setAttribute("aria-valuetext", `${P.date(s)}, ${P.clock(s)}`);
@@ -354,7 +354,7 @@
     legendHtml: () => `<div class="lg-group"><div class="lg-head"><span class="lg-name" style="font-weight:700">Stations</span><span></span><button type="button" class="lg-exp" aria-expanded="true" aria-label="Show or hide the key">▾</button></div>
       <div class="lg-items" style="padding-left:var(--s2)">${row(IN, "More people going in")}${row(EVEN, "In and out about equal")}${row(OUT, "More people coming out")}${row(TEAL, "Days and months: in and out together")}
       <div class="lg-note">Area of the bubble = people using the station in that hour, day or month. Small grey dots have no counts.</div></div></div>`,
-    how: `<ol><li>Pick a period on the card: an average day, week or month, one month, one year, all the data, or your own dates.</li><li>Press <b>Play</b>. Move the speed slider right to breathe faster, up to the pace of a person at rest (12 or more breaths a minute).</li><li>Click a station, or find it in the search box, to see its own numbers and EKG.</li><li>Drag along the ridership chart to move through time.</li></ol>`,
+    how: `<ol><li>Pick a period on the card: an average day, week or month, one month, one year, all the data, or your own dates.</li><li>Press <b>Play</b>. Move the speed slider right to breathe faster, up to the pace of a person at rest (12 or more breaths a minute).</li><li>Click a station, or find it in the search box, to see its own numbers and ECG.</li><li>Drag along the ridership chart to move through time.</li></ol>`,
     method: `<p>Each bubble shows the people using a station at that moment, not a running total. It swells as more go in or come out and shrinks as they thin out.</p>
       <p><b>Up to 31 days</b>, bubbles follow the hourly counts. An ordinary weekday has two breaths, the morning and the evening rush; a Sunday has one long breath. <b>Longer periods</b> take one breath a day, or one a month beyond six months, and the size of the breath is the ridership.</p>
       <p><b>Estimated hours.</b> Hourly counts exist only from Sep 2024 to Feb 2025. For earlier dates, the average week of those six months is scaled, station by station, to the trips recorded in that month. Averages are scaled the same way, to the mean of three full years.</p>`,

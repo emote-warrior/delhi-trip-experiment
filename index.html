@@ -17,12 +17,18 @@
   <div class="nav-wrap">
     <nav class="tabs" role="tablist" aria-label="Analysis sections">
       <button role="tab" class="tab tab-home" data-tab="network" aria-selected="true">Network map</button>
-      <span class="tabs-label">Analysis</span>
-      <button role="tab" class="tab" data-tab="coverage" aria-selected="false" disabled title="In preparation">Coverage and last mile</button>
-      <button role="tab" class="tab" data-tab="gates" aria-selected="false" disabled title="In preparation">Metro gate access</button>
-      <button role="tab" class="tab" data-tab="journeys" aria-selected="false" disabled title="In preparation">Neighbourhood to neighbourhood</button>
-      <button role="tab" class="tab" data-tab="actual" aria-selected="false" disabled title="In preparation">Schedule against actual</button>
-      <button role="tab" class="tab" data-tab="rhythm" aria-selected="false" disabled title="In preparation">Metro EKG</button>
+      <div class="tab-group" role="presentation"><span class="tabs-label">Analysis - Multi-system</span>
+        <div class="tab-row" role="presentation">
+          <button role="tab" class="tab" data-tab="coverage" aria-selected="false" disabled title="In preparation">Coverage and last mile</button>
+          <button role="tab" class="tab" data-tab="gates" aria-selected="false" disabled title="In preparation">Metro gate access</button>
+          <button role="tab" class="tab" data-tab="journeys" aria-selected="false" disabled title="In preparation">Neighbourhood to neighbourhood</button>
+        </div></div>
+      <div class="tab-group" role="presentation"><span class="tabs-label">Analysis - Modal</span>
+        <div class="tab-row" role="presentation">
+          <button role="tab" class="tab" data-tab="actual" aria-selected="false" disabled title="In preparation">Bus schedule vs reality</button>
+          <button role="tab" class="tab" data-tab="bunching" aria-selected="false" disabled title="In preparation">Bus bunching</button>
+          <button role="tab" class="tab tab-split" data-tab="rhythm" aria-selected="false" disabled title="In preparation">Metro ECG (ridership)</button>
+        </div></div>
     </nav>
   </div>
 </header>
@@ -79,6 +85,7 @@
 <script src="data/road_speeds.js"></script>
 <script src="js/tab_journeys.js"></script>
 <script src="js/tab_actual.js"></script>
+<script src="js/tab_bunching.js"></script>
 <script src="js/tab_rhythm.js"></script>
 </body>
 </html>

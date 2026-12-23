@@ -22,13 +22,17 @@ button, input, select { font-family: var(--font); }
 /* Header: the network map is the home view; analysis sections are tabs on the right */
 .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s3) var(--s6);
        padding: var(--s3) var(--s5) 0; border-bottom: 1px solid var(--rule); }
-.home { display: block; color: inherit; text-decoration: none; padding-bottom: var(--s3); }
+.home { display: block; color: inherit; text-decoration: none; padding-bottom: var(--s1); }
 .home:hover h1 { color: var(--accent); }
 h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(--s1); }
 .question { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
 .nav-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s1); }
-.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
-.tabs-label { border-left: 1px solid var(--rule); padding-left: var(--s3); margin-left: var(--s2); font-size: 0.75rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.06em; margin-right: var(--s2); }
+.tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s1); }
+.tab-group { display: flex; flex-direction: column; border-left: 1px solid var(--rule); padding-left: var(--s2); margin-left: var(--s1); }
+.tabs-label { font-size: 0.75rem; font-weight: 700; color: var(--ink-2); padding: 0 var(--s2); }
+.tab-row { display: flex; flex-wrap: wrap; }
+.tab-split { margin-left: var(--s3); position: relative; }
+.tab-split::before { content: ""; position: absolute; left: calc(-1 * var(--s2)); top: 25%; height: 50%; border-left: 1px solid #9aa0a6; }
 .tab { font-size: 0.875rem; font-weight: 700; color: var(--ink-2); background: none; border: 1px solid transparent; border-bottom: 0;
        border-radius: 6px 6px 0 0; padding: var(--s2) var(--s3); cursor: pointer; margin-bottom: -1px; }
 .tab[aria-selected="true"] { color: var(--accent); background: var(--paper); border-color: var(--rule); box-shadow: inset 0 3px 0 var(--accent); }
@@ -199,6 +203,7 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
   .panel-hint { display: none; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; }
   .tab { white-space: nowrap; }
+  .tab-group { flex: none; } .tab-row { flex-wrap: nowrap; }
   .nav-wrap { align-items: stretch; width: 100%; }
   .top { padding: var(--s3) var(--s4) 0; }
   h1 { font-size: 1.25rem; }
@@ -290,7 +295,7 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 .jr-fbar i { display: block; min-width: 1px; }
 .jr-key span i + i { margin-left: -2px; }
 
-/* Schedule against actual: the simulation card */
+/* Bus schedule vs reality: the simulation card */
 body[data-tab="actual"] #card-close { display: none; }
 .sm-run, .sm-play, .sm-ask button { border: 0; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9375rem; padding: var(--s2) var(--s4); cursor: pointer; }
 .sm-run { display: block; width: 100%; margin-top: var(--s3); font-size: 1rem; padding: var(--s3); }
@@ -339,7 +344,7 @@ body[data-tab="actual"] #card-close { display: none; }
 #sm-time2 { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sm-desc { padding-right: 84px; }
 
-/* Metro EKG: a fixed panel under the map holds the clock, speed, EKG and ridership; nothing in it or on the card changes height */
+/* Metro ECG (ridership): a fixed panel under the map holds the clock, speed, ECG and ridership; nothing in it or on the card changes height */
 .rh-dock { display: none; }
 body[data-tab="rhythm"] .rh-dock { display: grid; }
 body[data-tab="rhythm"] #card-close { display: none; }
@@ -411,3 +416,27 @@ body[data-tab="rhythm"] .rh-key { display: flex; }
   .rh-two { grid-template-columns: minmax(0, 1fr); }
   .rh-info { bottom: auto; top: 100%; margin-top: -120px; z-index: 5; max-height: none; }
 }
+
+/* Bus bunching */
+body[data-tab="bunching"] #card-close { display: none; }
+.bn-dia { width: 100%; max-height: 104px; height: auto; display: block; margin-bottom: var(--s2); }
+#bn-time { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sm-slider.bn-slider { display: block; width: calc(100% - 24px); margin: var(--s1) 0 var(--s2) 26px; }
+.bn-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s2); }
+.bn-head .sm-h, .bn-head .sm-seg { margin: 0; }
+.bn-head .seg button { padding: 4px 8px; font-size: 0.75rem; }
+.bn-plot { position: relative; margin-top: var(--s1); }
+.bn-plot canvas { width: 100%; height: 172px; display: block; cursor: pointer; }
+.bn-str { width: 100%; height: 230px; display: block; }
+.bn-str[hidden] { display: none; }
+.bn-tip { position: absolute; bottom: calc(100% - 6px); transform: translateX(-50%); width: max-content; max-width: 240px; background: #1b1d1f; color: #fff; font-size: 0.75rem; line-height: 1.4; padding: 6px 8px; border-radius: 4px; pointer-events: none; z-index: 5; }
+.bn-keyline { margin: var(--s1) 0 0; }
+.bn-k { display: inline-flex; align-items: center; margin-right: var(--s3); }
+.bn-k i { width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; }
+.bn-list button { grid-template-columns: 84px 1fr auto; }
+.bn-table summary { cursor: pointer; font-size: 0.8125rem; font-weight: 700; color: var(--accent); margin: var(--s3) 0 var(--s2); }
+.bn-table th:not(:first-child), .bn-table td:not(:first-child) { text-align: right; font-weight: 400; }
+.bn-sw { display: flex; justify-content: center; align-items: center; width: 32px; }
+.bn-sw i { border-radius: 50%; }
+.bn-ramp { height: 10px; border-radius: 3px; background: linear-gradient(90deg, #fbd9c5, #f3a27c, #e0662f, #8a2f0b); }
+.map-tools .sm-seg { margin: 0; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
