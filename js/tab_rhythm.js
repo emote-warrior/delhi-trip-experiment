@@ -1,4 +1,4 @@
-/* Section: Metro breathing. Every station swells and shrinks with the people going in and coming out.
+/* Section: Metro EKG. Every station swells and shrinks with the people going in and coming out.
    Data: data/rhythm/core.js (average week, monthly trips, daily counts) and data/rhythm/h_<month>.js (hourly counts),
    loaded when first needed (built by scripts/dashboard/18_metro_breathing.py).
    One "step" is an hour, a day or a month, depending on the length of the period; each step is one beat of the EKG. */
@@ -23,7 +23,7 @@
   const dmy = (t, wd) => { const d = new Date(t); return `${wd ? DN[dowOf(t)].slice(0, 3) + " " : ""}${d.getUTCDate()} ${MN[d.getUTCMonth()].slice(0, 3)} ${d.getUTCFullYear()}`; };
   const hour = (h) => { h = ((h % 24) + 24) % 24; return `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`; };
 
-  const S = { kind: "avg", avg: "day", avgDay: "wk", avgMon: 10, month: 46, from: utc(2024, 11, 2), to: utc(2024, 11, 8), show: "both", bpm: 8, sel: -1, p: 0, playing: false, last: 0, raf: 0, P: null, note: "" };
+  const S = { kind: "avg", avg: "day", avgDay: "wk", avgMon: 10, month: 46, year: 2024, from: utc(2024, 11, 2), to: utc(2024, 11, 8), show: "both", bpm: 8, sel: -1, p: 0, playing: false, last: 0, raf: 0, P: null, note: "" };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let C = null, N = 0, map = null, ready = null;
 
@@ -75,15 +75,19 @@
     } else {
       let a = FIRST, b = LAST;
       if (S.kind === "month") { a = mStart(S.month); b = mStart(S.month + 1) - DAY; }
+      if (S.kind === "year") { a = utc(S.year, 0, 1); b = Math.min(LAST, utc(S.year, 11, 31)); }
       if (S.kind === "dates") { a = S.from; b = S.to; }
       const n = Math.round((b - a) / DAY) + 1;
-      out = S.kind === "all" || n > 186 ? months(monOf(a), monOf(b)) : n > 31 ? daysOf(a, n) : await dated(a, n);
+      out = S.kind === "all" || S.kind === "year" || n > 186 ? months(monOf(a), monOf(b)) : n > 31 ? daysOf(a, n) : await dated(a, n);
     }
+    // steps in one breath: half a day (one rush hour peak), but the whole day on a Sunday, which has a single long swell
+    out.per = out.unit !== "hour" ? 1 : sunday() ? 24 : 12;
     const T = [new Float32Array(out.n), new Float32Array(out.n)], sum = new Float32Array(N);
     for (let k = 0; k < 2; k++) for (let s = 0; s < out.n; s++) { let t = 0; for (let i = 0; i < N; i++) { const v = out.a[k][s * N + i]; t += v; sum[i] += v; } T[k][s] = t; }
     out.tot = T; out.rank = Array.from(sum.keys()).sort((x, y) => sum[y] - sum[x]); out.sum = sum;
     return out;
   }
+  const sunday = () => S.kind === "avg" && S.avg === "day" && S.avgDay === "sun";
   const blank = (n) => [new Float32Array(n * N), new Float32Array(n * N)];
   function hours(list, f, name) {
     const n = list.length * 24, a = blank(n);
@@ -134,7 +138,7 @@
     const q = S.p - 0.5, s0 = Math.floor(q), f = q - s0, e = f * f * (3 - 2 * f), at = (s) => a[((s + P.n) % P.n) * N + i];
     return at(s0) * (1 - e) + at(s0 + 1) * e;
   }
-  const secPerStep = () => 60 / S.bpm / (S.P.unit === "hour" ? 12 : 1);   // two breaths in 24 hours
+  const secPerStep = () => 60 / S.bpm / S.P.per;
 
   /* ---------------- map ---------------- */
   const LINE_HEX = { Red: "#E2231A", Yellow: "#FFCB05", Blue: "#0067B1", Green: "#00A650", Violet: "#7E3F98", Pink: "#EC7FB1", Magenta: "#B0216F", Grey: "#8E9094", Gray: "#8E9094", Aqua: "#00B5AD", Rapid: "#1E88C7" };
@@ -178,10 +182,10 @@
   // left edge of the strip, in steps: it scrolls like a monitor once the period is longer than the strip
   const edge = () => (S.P.n <= S.P.win ? 0 : Math.min(S.P.n - S.P.win, Math.max(0, S.p - S.P.win * 0.7)));
   function drawEkg() {
-    const c = canvas("rh-ekg", 96); if (!c || !ser) return; const [g, w] = c, P = S.P; P.win = Math.min(P.n, Math.max(8, Math.round(w / 34))); const e = edge(), sx = w / P.win, base = 60, up = 50;
-    g.fillStyle = "#fff"; g.fillRect(0, 0, w, 78); g.strokeStyle = "#f3dcd6"; g.lineWidth = 1; g.beginPath();
-    for (let y = 6; y < 78; y += 12) { g.moveTo(0, y + 0.5); g.lineTo(w, y + 0.5); }
-    for (let s = Math.ceil(e); s <= e + P.win; s++) { const x = Math.round((s - e) * sx) + 0.5; g.moveTo(x, 0); g.lineTo(x, 78); } g.stroke();
+    const c = canvas("rh-ekg", 84); if (!c || !ser) return; const [g, w] = c, P = S.P; P.win = Math.min(P.n, Math.max(8, Math.round(w / 34))); const e = edge(), sx = w / P.win, base = 53, up = 46;
+    g.fillStyle = "#fff"; g.fillRect(0, 0, w, 68); g.strokeStyle = "#f3dcd6"; g.lineWidth = 1; g.beginPath();
+    for (let y = 5; y < 68; y += 11) { g.moveTo(0, y + 0.5); g.lineTo(w, y + 0.5); }
+    for (let s = Math.ceil(e); s <= e + P.win; s++) { const x = Math.round((s - e) * sx) + 0.5; g.moveTo(x, 0); g.lineTo(x, 68); } g.stroke();
     const trace = (x0, x1, col, lw) => {
       g.beginPath(); g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = "round";
       for (let x = x0, first = 1; x <= x1; x += 0.5) { const q = e + x / sx, s = Math.min(P.n - 1, Math.floor(q)), y = base - up * beat(q - s, ser.a[s] / ser.m, ser.b[s] / ser.m, (ser.a[s] + ser.b[s]) / ser.r); if (first) { g.moveTo(x, y); first = 0; } else g.lineTo(x, y); }
@@ -189,51 +193,52 @@
     };
     const xp = Math.min(w, Math.max(0, (S.p - e) * sx)); trace(xp, w, "#cfd3d6", 1.2); trace(0, xp, "#b3261e", 1.8);
     { const s = Math.min(P.n - 1, Math.floor(S.p)), y = base - up * beat(S.p - s, ser.a[s] / ser.m, ser.b[s] / ser.m, (ser.a[s] + ser.b[s]) / ser.r); g.fillStyle = "#b3261e"; g.beginPath(); g.arc(Math.min(w - 4, Math.max(4, xp)), y, 4, 0, 7); g.fill(); }
-    ticks(g, w, 91, e, P.win, 1);
+    ticks(g, w, 81, e, P.win, 1);
   }
   // time scale: labels sit at whole hours, days, weeks, months or years, whichever leaves room
   function ticks(g, w, y, e, span, fine) {
     const P = S.P, sx = w / span; g.font = "11px Arial"; g.fillStyle = "#4a4f55"; let last = -1e9;
-    const put = (s, t) => { const x = (s - e) * sx, tw = g.measureText(t).width; if (x < 0 || x + tw / 2 > w || x < last) return; g.textAlign = x < tw / 2 ? "left" : "center"; g.fillText(t, x, y); last = x + tw + 10; g.fillRect(Math.round(x), y - 13, 1, 3); };
+    const put = (s, t) => { if (!t) return; const x = (s - e) * sx, tw = g.measureText(t).width; if (x < 0 || x + tw / 2 > w || x < last) return; g.textAlign = x < tw / 2 ? "left" : "center"; g.fillText(t, x, y); last = x + tw + 10; g.fillRect(Math.round(x), y - 13, 1, 3); };
     for (let s = Math.ceil(e); s <= e + span && s < P.n; s++) {
       if (P.unit === "hour") { if (fine) { if ((s % 24) % 4 === 0) put(s, s % 24 === 0 && P.nDays > 1 ? P.dayName(s / 24).replace(/ \d{4}$/, "").replace(/, week.*/, "").slice(0, 10) : P.clock(s)); } else if (P.nDays === 1 ? (s % 24) % 4 === 0 : s % 24 === 0) put(s, P.nDays === 1 ? P.clock(s) : P.nDays <= 7 ? P.dayName(s / 24).slice(0, 3) : S.kind === "avg" ? (s % 168 === 0 ? `Week ${s / 168 + 1}` : "") : P.dayName(s / 24).slice(4, 10)); }
       else if (P.unit === "day") { const d = new Date(P.at(s)).getUTCDate(); if (fine ? dowOf(P.at(s)) === 0 : d === 1) put(s, fine ? P.date(s).slice(0, -5) : MN[new Date(P.at(s)).getUTCMonth()].slice(0, 3)); }
-      else { const m = (s + P.m0) % 12; if (fine ? m % 3 === 0 : m === 0) put(s, m === 0 ? P.clock(s) : MN[m].slice(0, 3)); }
+      else { const m = (s + P.m0) % 12; if (P.n <= 12 || (fine ? m % 3 === 0 : m === 0)) put(s, m === 0 && P.n > 12 ? P.clock(s) : MN[m].slice(0, 3)); }
     }
   }
   let ov = null;
   function drawOver() {
-    const c = canvas("rh-over", 58); if (!c || !ser) return; const [g, w] = c, P = S.P, sx = w / P.n;
-    g.fillStyle = "#e3eef0"; g.strokeStyle = TEAL; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 42);
-    for (let s = 0; s < P.n; s++) { const y = 42 - (36 * (ser.a[s] + ser.b[s])) / ser.r; g.lineTo(s * sx, y); g.lineTo((s + 1) * sx, y); }
-    g.lineTo(w, 42); g.fill(); g.stroke();
-    if (P.n > P.win) { g.strokeStyle = "#6b7177"; g.lineWidth = 1; g.strokeRect(edge() * sx + 0.5, 2.5, P.win * sx - 1, 40); }
-    const x = Math.min(w - 2, Math.max(2, S.p * sx)); g.fillStyle = "#1b1d1f"; g.fillRect(x - 1, 0, 2, 44); g.beginPath(); g.arc(x, 42, 5, 0, 7); g.fill();
-    ticks(g, w, 56, 0, P.n, 0);
+    const c = canvas("rh-over", 50); if (!c || !ser) return; const [g, w] = c, P = S.P, sx = w / P.n;
+    g.fillStyle = "#e3eef0"; g.strokeStyle = TEAL; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 34);
+    for (let s = 0; s < P.n; s++) { const y = 34 - (30 * (ser.a[s] + ser.b[s])) / ser.r; g.lineTo(s * sx, y); g.lineTo((s + 1) * sx, y); }
+    g.lineTo(w, 34); g.fill(); g.stroke();
+    if (P.n > P.win) { g.strokeStyle = "#6b7177"; g.lineWidth = 1; g.strokeRect(edge() * sx + 0.5, 2.5, P.win * sx - 1, 32); }
+    const x = Math.min(w - 2, Math.max(2, S.p * sx)); g.fillStyle = "#1b1d1f"; g.fillRect(x - 1, 0, 2, 36); g.beginPath(); g.arc(x, 34, 5, 0, 7); g.fill();
+    ticks(g, w, 48, 0, P.n, 0);
   }
 
   /* ---------------- fixed panel under the map: clock, controls, EKG, ridership ---------------- */
   const EKG_INFO = () => `<button type="button" class="rh-x" data-act="info" aria-label="Close">×</button><h3>How the EKG is drawn</h3>
-    <svg viewBox="0 0 340 150" role="img" aria-label="One beat: a small first wave for people going in, a tall spike for everyone, a round last wave for people coming out">
+    <div class="rh-two"><svg viewBox="0 0 340 152" role="img" aria-label="One beat: a small first wave for people going in, a tall spike for everyone, a round last wave for people coming out">
       <path d="M8 104 H332" stroke="#d9dcdf"/><path d="${Array.from({ length: 163 }, (_, k) => `${k ? "L" : "M"}${8 + k * 2} ${(104 - 82 * beat(k / 162, 1, 1, 1)).toFixed(1)}`).join(" ")}" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-linejoin="round"/>
-      <g font-size="13" fill="#1b1d1f" text-anchor="middle"><text x="60" y="68">1. In</text><text x="198" y="24">2. Everyone</text><text x="235" y="62">3. Out</text></g>
-      <path d="M8 124 v6 H332 v-6" fill="none" stroke="#4a4f55"/><text x="170" y="146" font-size="13" text-anchor="middle" fill="#4a4f55">One beat = one ${S.P.unit}</text></svg>
-    <ol><li><b>First wave:</b> people going into the metro.</li><li><b>Spike:</b> in and out together, so a busier ${S.P.unit} has a taller spike.</li><li><b>Last wave:</b> people coming out.</li></ol>
-    <p>A morning beat at a home station has a big first wave; at an office station, a big last wave. A flat line means the metro is closed. The small dips beside the spike are only there for the shape.</p>
+      <g font-size="17" fill="#1b1d1f" text-anchor="middle"><text x="60" y="68">1. In</text><text x="206" y="26">2. Everyone</text><text x="235" y="62">3. Out</text></g>
+      <path d="M8 124 v6 H332 v-6" fill="none" stroke="#4a4f55"/><text x="170" y="146" font-size="17" text-anchor="middle" fill="#4a4f55">One beat = one ${S.P.unit}</text></svg>
+    <div><ol><li><b>First wave:</b> people going into the metro.</li><li><b>Spike:</b> in and out together, so a busier ${S.P.unit} has a taller spike.</li><li><b>Last wave:</b> people coming out.</li></ol></div></div>
+    <p>A morning beat at a home station has a big first wave; at an office station, a big last wave. A flat line means the metro is closed. The small dips are only for the shape.</p>
     <p>Heights are against the busiest ${S.P.unit} of this period, so compare beats within one strip only.</p>`;
   function dock() {
     let d = $("rh-dock"); if (d) return d;
     d = document.createElement("section"); d.id = "rh-dock"; d.className = "rh-dock"; d.setAttribute("aria-label", "Time, speed and EKG");
     d.innerHTML = `<div class="rh-left"><div class="rh-date" id="rh-date"></div><div class="rh-clock" id="rh-clock"></div>
         <button type="button" class="sm-play" id="rh-play" data-act="play">Play ▶</button>
-        <label class="rh-lab" for="rh-speed">Breathing speed</label><input type="range" id="rh-speed" min="0" max="100" step="1">
-        <div class="rh-ends"><span>Slow</span><span>Human</span></div><div class="rh-lab2" id="rh-rate"></div></div>
-      <div class="rh-right"><div class="rh-head"><b id="rh-who"></b><button type="button" class="rh-i" data-rh="info" aria-expanded="false" aria-label="How the EKG is drawn" title="How the EKG is drawn">i</button><span id="rh-note"></span></div>
+        <label class="rh-lab" for="rh-speed">Breathing speed</label><div class="rh-lab2" id="rh-rate"></div><input type="range" id="rh-speed" min="0" max="100" step="1">
+        <div class="rh-ends"><span>Slow</span><span>Human pace</span></div></div>
+      <div class="rh-right"><div class="rh-head"><b id="rh-who"></b><button type="button" class="rh-i" data-rh="info" aria-expanded="false" aria-label="How the EKG is drawn" title="How the EKG is drawn">i</button><em id="rh-beat"></em><span id="rh-note"></span></div>
         <canvas id="rh-ekg" role="img" aria-label="EKG of ridership"></canvas>
-        <div class="rh-head"><b>Ridership</b><span>Drag to move through time</span></div>
+        <div class="rh-head"><b>People, whole period</b><span>Drag to move through time</span></div>
         <canvas id="rh-over" role="slider" tabindex="0" aria-label="Position in the period"></canvas></div>
       <div class="rh-info" id="rh-info" hidden></div>`;
-    document.querySelector(".map-wrap").insertBefore(d, $("card"));
+    const wrap = document.querySelector(".map-wrap"), key = document.createElement("div"); key.id = "rh-key"; key.className = "rh-key";
+    wrap.insertBefore(key, $("card")); wrap.insertBefore(d, $("card"));
     d.addEventListener("click", (e) => { const b = e.target.closest("[data-act],[data-rh]"); if (!b) return; if (b.dataset.act === "play") S.playing ? pause() : play(); else { const q = $("rh-info"); q.hidden = !q.hidden; document.querySelector(".rh-i").setAttribute("aria-expanded", String(!q.hidden)); if (!q.hidden) q.innerHTML = EKG_INFO(); } });
     // 1 to 16 breaths a minute, an adult at rest being about 12 to 20
     const sp = $("rh-speed"); sp.value = (Math.log(S.bpm) / Math.log(16)) * 100;
@@ -244,35 +249,51 @@
     new ResizeObserver(() => { if (S.P && DASH.current === "rhythm") paint(1); }).observe(d);
     return d;
   }
+  // the colours, always in view on the map
+  function mapKey() {
+    const dot = (c, t) => `<span><i style="background:${c}"></i>${t}</span>`;
+    $("rh-key").innerHTML = `<b>Bigger = more people</b>` + (S.show === "in" ? dot(IN, "Going in") : S.show === "out" ? dot(OUT, "Coming out") : S.P.unit === "hour" ? dot(IN, "More going in") + dot(EVEN, "Equal") + dot(OUT, "More coming out") : dot(TEAL, "In and out together"));
+    $("rh-beat").textContent = `1 beat = 1 ${S.P.unit}`;
+  }
   function rate() {
     const s = 60 / S.bpm, b = Math.round(S.bpm);
-    $("rh-rate").textContent = `${b} breath${b === 1 ? "" : "s"} a minute${b >= 12 ? ", like a person at rest" : ""}`;
+    $("rh-rate").textContent = `${b} breath${b === 1 ? "" : "s"} a minute`;
     $("rh-speed").setAttribute("aria-valuetext", $("rh-rate").textContent);
-    $("rh-speed").title = S.P && S.P.unit === "hour" ? `One day in ${Math.round(2 * s)} seconds` : `One ${S.P ? S.P.unit : "step"} in ${Math.round(s)} seconds`;
+    $("rh-speed").title = S.P && S.P.unit === "hour" ? `One day in ${Math.round((24 / S.P.per) * s)} seconds` : `One ${S.P ? S.P.unit : "step"} in ${Math.round(s)} seconds`;
   }
 
   /* ---------------- card: every part has a fixed place and height ---------------- */
   const opt = (v, t, on) => `<option value="${v}"${on ? " selected" : ""}>${t}</option>`;
   const seg = (name, list, on, lab) => `<div class="seg rh-seg" role="group" aria-label="${lab}">${list.map(([v, t]) => `<button type="button" data-${name}="${v}" aria-pressed="${v === on}">${t}</button>`).join("")}</div>`;
-  const CLEAR = "Mar 2022 to Feb 2025, Covid months left out";
+  const MONTHLY = "One breath a month, from trips recorded each month.", RUSH = "One breath is half a day: morning or evening rush.";
+  // the controls of the period, what one breath is, and where the numbers come from
   function picker() {
-    if (S.kind === "all") return [`<div class="rh-line">Jan 2021 to Feb 2025</div>`, "One breath a month, from trips recorded each month."];
-    if (S.kind === "month") return [`<select id="rh-month" aria-label="Month">${Array.from({ length: 50 }, (_, m) => opt(m, `${MN[m % 12]} ${2021 + Math.floor(m / 12)}`, m === S.month)).join("")}</select>`, S.month >= 44 ? "Counted hour by hour." : "Monthly total is real, the hours are estimated."];
-    if (S.kind === "dates") { const n = Math.round((S.to - S.from) / DAY) + 1, u = n > 186 ? "whole months, one breath a month" : n > 31 ? "one breath a day" : "hour by hour"; return [`<input type="date" id="rh-from" aria-label="From" min="2021-01-01" max="2025-02-28" value="${iso(S.from)}"><span>to</span><input type="date" id="rh-to" aria-label="To" min="2021-01-01" max="2025-02-28" value="${iso(S.to)}">`, `${n} day${n > 1 ? "s" : ""}, ${u}. ${S.from < COUNTED && n <= 186 ? "Before Sep 2024, estimated." : ""}`]; }
+    if (S.kind === "all") return [`<div class="rh-line">Jan 2021 to Feb 2025</div>`, MONTHLY, "50 months, including the Covid closure of May 2021."];
+    if (S.kind === "month") return [`<select id="rh-month" aria-label="Month">${Array.from({ length: 50 }, (_, m) => opt(m, `${MN[m % 12]} ${2021 + Math.floor(m / 12)}`, m === S.month)).join("")}</select>`, RUSH, S.month >= 44 ? "Counted hour by hour." : "The monthly total is recorded, the hours are estimated."];
+    if (S.kind === "year") return [`<select id="rh-year" aria-label="Year">${[2021, 2022, 2023, 2024, 2025].map((y) => opt(y, y === 2025 ? "2025 (January and February only)" : y, y === S.year)).join("")}</select>`, MONTHLY,
+      { 2021: "Covid limits all year, metro closed 10 May to 6 June.", 2022: "Covid limits until 28 February.", 2025: "The data ends in February 2025." }[S.year] || "Twelve months, January to December."];
+    if (S.kind === "dates") {
+      const n = Math.round((S.to - S.from) / DAY) + 1, days = `${n} day${n > 1 ? "s" : ""}`, guess = S.from < COUNTED;
+      return [`<input type="date" id="rh-from" aria-label="From" min="2021-01-01" max="2025-02-28" value="${iso(S.from)}"><span>to</span><input type="date" id="rh-to" aria-label="To" min="2021-01-01" max="2025-02-28" value="${iso(S.to)}">`,
+        n > 186 ? MONTHLY : n > 31 ? "One breath a day, from the total of each day." : RUSH,
+        n > 186 ? "Longer than six months, so shown in whole months." : guess ? `${days}. ${n > 31 ? "Days" : "Hours"} before Sep 2024 are estimated.` : `${days}, counted ${n > 31 ? "day by day" : "hour by hour"}.`];
+    }
     return [seg("avg", [["day", "Day"], ["week", "Week"], ["month", "Month"]], S.avg, "Average of") +
       (S.avg === "day" ? `<select id="rh-aday" aria-label="Kind of day">${opt("wk", "Weekday", S.avgDay === "wk")}${opt("sat", "Saturday", S.avgDay === "sat")}${opt("sun", "Sunday", S.avgDay === "sun")}</select>` : S.avg === "month" ? `<select id="rh-amon" aria-label="Month to average">${MN.map((m, k) => opt(k, m, k === S.avgMon)).join("")}</select>` : ""),
-      S.avg === "month" ? `Every ${MN[S.avgMon]}, ${CLEAR}.` : `${CLEAR}.`];
+      sunday() ? "One breath is a whole day, as Sundays have no rush hours." : RUSH,
+      S.avg === "month" ? `Every ${MN[S.avgMon]} from Mar 2022 to Feb 2025, after Covid limits.` : "Mar 2022 to Feb 2025, after Covid limits ended."];
   }
   const lineChips = (i) => C.st[i][3].split(/[/,]/).map((l) => l.trim()).filter((l) => l && l !== "AIRPORT").map((l) => l[0] + l.slice(1).toLowerCase()).join(", ");
   function card() {
-    const [ctl, sub] = picker(), i = S.sel, name = i < 0 ? "All stations" : C.st[i][0];
-    DASH.showCard(`<h2>Metro breathing</h2>
-      ${seg("kind", [["all", "Everything"], ["month", "A month"], ["dates", "Own dates"], ["avg", "Average"]], S.kind, "Period")}
-      <div class="rh-ctl">${ctl}</div><p class="note rh-sub" id="rh-sub">${sub}</p>
+    mapKey();
+    const [ctl, breathes, sub] = picker(), i = S.sel, name = i < 0 ? "All stations" : C.st[i][0];
+    DASH.showCard(`<h2>Metro EKG</h2>
+      ${seg("kind", [["avg", "Average"], ["month", "A month"], ["year", "A year"], ["all", "All data"], ["dates", "Custom"]], S.kind, "Period")}
+      <div class="rh-ctl">${ctl}</div><p class="rh-sub"><b>${breathes}</b><span id="rh-sub">${sub}</span></p>
       ${seg("show", [["both", "In and out"], ["in", "Going in"], ["out", "Coming out"]], S.show, "People to show")}
       <div class="rh-st"><div><b class="rh-name" title="${esc(name)}">${esc(name)}</b><span class="note">${i < 0 ? "237 stations" : esc(lineChips(i)) + " Line"}</span></div><button type="button" class="card-back" data-pick="-1"${i < 0 ? " style=\"visibility:hidden\"" : ""}>‹ All stations</button></div>
       <div class="rh-now"><div><span><i style="background:${IN}"></i>Going in</span><b id="rh-in"></b></div><div><span><i style="background:${OUT}"></i>Coming out</span><b id="rh-out"></b></div></div>
-      <h3 class="sm-h">Busiest stations of this period${DASH.ib("The eight stations with the most people over the whole period. They stay in the same order while it plays, so you can compare them. Bars show people now, on one scale.")}</h3>
+      <h3 class="sm-h">Busiest stations, people now${DASH.ib("The stations with the most people over the whole period. They keep the same order while it plays, so you can compare them. Blue bars are people going in now, orange bars are people coming out.")}</h3>
       <ul class="rh-list">${S.P.rank.slice(0, 8).map((q) => `<li><button type="button" data-pick="${q}"${q === i ? ' class="on"' : ""}><span title="${esc(C.st[q][0])}">${esc(C.st[q][0])}</span><em><i style="background:${IN}"></i><i style="background:${OUT}"></i></em></button></li>`).join("")}</ul>`);
   }
   function paintCard() {
@@ -316,7 +337,7 @@
   }
   function onChange(e) {
     if (DASH.current !== "rhythm") return; const t = e.target, v = t.value;
-    if (t.id === "rh-month") S.month = +v; else if (t.id === "rh-aday") S.avgDay = v; else if (t.id === "rh-amon") S.avgMon = +v;
+    if (t.id === "rh-month") S.month = +v; else if (t.id === "rh-year") S.year = +v; else if (t.id === "rh-aday") S.avgDay = v; else if (t.id === "rh-amon") S.avgMon = +v;
     else if (t.id === "rh-from" || t.id === "rh-to") {
       const q = parse(v); if (!(q >= FIRST && q <= LAST)) { $("rh-sub").textContent = "Pick dates from 1 Jan 2021 to 28 Feb 2025."; return; }
       if (t.id === "rh-from") { S.from = q; if (S.to < q) S.to = Math.min(LAST, q + 6 * DAY); } else { S.to = q; if (S.from > q) S.from = Math.max(FIRST, q - 6 * DAY); }
@@ -328,14 +349,14 @@
   const row = (c, t) => `<div class="lg-row" style="grid-template-columns:32px 1fr;cursor:default"><span class="sw sw-dot" style="background:${c}"></span><span>${t}</span></div>`;
   DASH.register({
     id: "rhythm",
-    question: "How do Delhi's metro stations breathe, hour by hour and year by year?",
+    question: "How busy is each Delhi metro station, hour by hour and year by year?",
     searchLabel: "Find a metro station", searchHint: "Type a station, for example Rajiv Chowk",
     legendHtml: () => `<div class="lg-group"><div class="lg-head"><span class="lg-name" style="font-weight:700">Stations</span><span></span><button type="button" class="lg-exp" aria-expanded="true" aria-label="Show or hide the key">▾</button></div>
       <div class="lg-items" style="padding-left:var(--s2)">${row(IN, "More people going in")}${row(EVEN, "In and out about equal")}${row(OUT, "More people coming out")}${row(TEAL, "Days and months: in and out together")}
       <div class="lg-note">Area of the bubble = people using the station in that hour, day or month. Small grey dots have no counts.</div></div></div>`,
-    how: `<ol><li>Pick a period on the card: everything, one month, your own dates, or an average day, week or month.</li><li>Press <b>Play</b>. Move the speed slider right to breathe faster, up to the pace of a person at rest.</li><li>Click a station, or find it in the search box, to see its own numbers and EKG.</li><li>Drag along the ridership chart to move through time.</li></ol>`,
+    how: `<ol><li>Pick a period on the card: an average day, week or month, one month, one year, all the data, or your own dates.</li><li>Press <b>Play</b>. Move the speed slider right to breathe faster, up to the pace of a person at rest (12 or more breaths a minute).</li><li>Click a station, or find it in the search box, to see its own numbers and EKG.</li><li>Drag along the ridership chart to move through time.</li></ol>`,
     method: `<p>Each bubble shows the people using a station at that moment, not a running total. It swells as more go in or come out and shrinks as they thin out.</p>
-      <p><b>Up to 31 days</b>, bubbles follow the hourly counts. An ordinary weekday has two breaths: the morning and the evening peak. <b>Longer periods</b> take one breath a day, or one a month beyond six months, and the size of the breath is the ridership.</p>
+      <p><b>Up to 31 days</b>, bubbles follow the hourly counts. An ordinary weekday has two breaths, the morning and the evening rush; a Sunday has one long breath. <b>Longer periods</b> take one breath a day, or one a month beyond six months, and the size of the breath is the ridership.</p>
       <p><b>Estimated hours.</b> Hourly counts exist only from Sep 2024 to Feb 2025. For earlier dates, the average week of those six months is scaled, station by station, to the trips recorded in that month. Averages are scaled the same way, to the mean of three full years.</p>`,
     assumptions: `<ul><li>The shape of a station's day has not changed since 2021; only its level has.</li><li>Averages use Mar 2022 to Feb 2025. Jan 2021 to Feb 2022 is left out, as the metro ran under Covid limits or was closed.</li><li>Thirteen unusual days, such as Diwali, public holidays and the Delhi election, are left out of the average week.</li><li>An average month is four average weeks at that month's level.</li></ul>`,
     limitations: `<ul><li>Rebuilt for Sep and Nov 2024, the estimated hours were 10% to 13% away from the real counts, station by station. Expect more for 2021 and 2022, and holidays before Sep 2024 are not visible.</li>
@@ -345,7 +366,7 @@
     onClear() { if (S.P) select(-1); },
     async onShow(m) {
       dock().hidden = false; await ready; if (DASH.current !== "rhythm") return;
-      if (!S.seen) { S.seen = 1; const phone = innerWidth < 900; m.fitBounds([[76.98, 28.4], [77.42, 28.75]], { padding: phone ? 20 : { top: 20, left: 60, right: 450, bottom: 250 }, duration: 0 }); }
+      if (!S.seen) { S.seen = 1; const phone = innerWidth < 900; m.fitBounds([[76.98, 28.4], [77.42, 28.75]], { padding: phone ? 20 : { top: 56, left: 50, right: 450, bottom: 224 }, duration: 0 }); }
       DASH.setSearch(C.st.map((s, i) => ({ group: "Metro stations", label: s[0], sub: lineChips(i) + " Line", go: () => { select(i); m.flyTo({ center: [s[1], s[2]], zoom: Math.max(m.getZoom(), 11.5), offset: innerWidth < 900 ? [0, 0] : [-200, -100], duration: 600 }); } })));
       load(true);
     },
