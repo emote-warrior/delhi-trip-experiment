@@ -92,6 +92,9 @@
       const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
       saved.forEach((id) => { const b = $(id); if (b) panel.appendChild(b); });
     } catch (e) { /* storage off: default order */ }
+    // the note on moving sections sits under them, and at the top while any section is open
+    const hint = $("panel-hint"), placeHint = () => { if (boxes().some((b) => b.open)) $("search").before(hint); else panel.append(hint); };
+    boxes().forEach((b) => b.addEventListener("toggle", placeHint)); placeHint();
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(boxes().map((b) => b.id))); } catch (e) { /* ignore */ } };
     const drawRail = () => {
       rail.innerHTML = `<button type="button" data-go="search" title="Find" aria-label="Find"><svg viewBox="0 0 24 24">${SVG.search}</svg></button>` +
@@ -241,6 +244,30 @@
     if (nav.stack.length) b.title = "Back to " + nav.stack[nav.stack.length - 1].label;
   }
 
+  /* ---------------- hover notes ----------------
+     DASH.tip(text) gives a button a note that appears on hover or keyboard focus. */
+  const tip = (text) => (text ? ` data-tip="${esc(text)}"` : "");
+  function bindTips() {
+    const box = document.createElement("div"); box.className = "tipbox"; box.id = "tipbox"; box.setAttribute("role", "tooltip"); box.hidden = true; document.body.appendChild(box);
+    let on = null, wait = 0;
+    const hide = () => { clearTimeout(wait); if (on) on.removeAttribute("aria-describedby"); on = null; box.hidden = true; };
+    const show = (el) => {
+      if (el === on) return; hide(); on = el;
+      wait = setTimeout(() => {
+        if (!el.isConnected) return;
+        box.textContent = el.dataset.tip; box.hidden = false; el.setAttribute("aria-describedby", "tipbox");
+        const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(), below = a.bottom + 6 + b.height < window.innerHeight;
+        box.style.left = Math.max(8, Math.min(window.innerWidth - b.width - 8, a.left + a.width / 2 - b.width / 2)) + "px";
+        box.style.top = (below ? a.bottom + 6 : a.top - b.height - 6) + "px";
+      }, 250);
+    };
+    document.addEventListener("pointerover", (e) => { if (e.pointerType === "touch") return; const el = e.target.closest && e.target.closest("[data-tip]"); if (el) show(el); else if (on) hide(); });
+    document.addEventListener("focusin", (e) => { if (e.target.matches("[data-tip]:focus-visible")) show(e.target); });
+    document.addEventListener("focusout", hide); document.addEventListener("pointerdown", hide);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    document.addEventListener("scroll", hide, true); document.documentElement.addEventListener("pointerleave", hide);
+  }
+
   /* ---------------- days of data ----------------
      data/days.js lists the days each day-by-day section has. The seven days up to the latest one are buttons;
      anything earlier is picked under Older. A pick calls the section's onDay("YYYY-MM-DD"). */
@@ -265,7 +292,7 @@
     },
     bar(kind, cur) {
       const week = days.week(kind), old = cur != null && !week.includes(cur);
-      return `<div class="seg day-seg" role="group" aria-label="Day">${week.map((d) => `<button type="button" data-date="${d}" aria-pressed="${d === cur}" title="${days.full(d)}">${days.short(d)}<small>${fmt(d, { weekday: "short" })}</small></button>`).join("")}<button type="button" data-older aria-pressed="${old}" aria-expanded="${old}">Older<small>days</small></button></div>
+      return `<div class="seg day-seg" role="group" aria-label="Day">${week.map((d) => `<button type="button" data-date="${d}" aria-pressed="${d === cur}"${tip(days.full(d))}>${days.short(d)}<small>${fmt(d, { weekday: "short" })}</small></button>`).join("")}<button type="button" data-older aria-pressed="${old}" aria-expanded="${old}"${tip("Pick a day from before the last week")}>Older<small>days</small></button></div>
         <div class="day-older"${old ? "" : " hidden"}>${days.older(kind, cur)}</div>`;
     },
   };
@@ -280,7 +307,7 @@
   }
 
   const DASH = {
-    esc, time, num, map: null, legend, dl, ib, INFO, days,
+    esc, time, num, map: null, legend, dl, ib, INFO, days, tip,
     // From a card, open a card for one of its parts (a route of a stop, a sub-locality of a locality).
     // parent re-draws the card we came from; Back returns to it with the map selection it had.
     sub(parent, child) {
@@ -381,7 +408,7 @@
       if (!tab || DASH.current === id) return;
       const old = tabs[DASH.current];
       if (old) {
-        DASH.hideCard();
+        DASH.hideCard(); if (old.onLeave) old.onLeave();   // a simulation goes back to its opening card
         old._vis = {};
         old._layers.forEach((l) => { if (map.getLayer(l)) { old._vis[l] = map.getLayoutProperty(l, "visibility") || "visible"; map.setLayoutProperty(l, "visibility", "none"); } });
       }
@@ -488,7 +515,7 @@
       $("card-min").textContent = on ? "+" : "–"; $("card-min").setAttribute("aria-expanded", String(!on));
       $("card-min").setAttribute("aria-label", on ? "Open the card" : "Fold the card"); rehome();
     });
-    bindDays();
+    bindDays(); bindTips();
     $("map-clear").addEventListener("click", DASH.clear);
     $("card-back").addEventListener("click", DASH.back);
     $("card").addEventListener("scroll", () => $("card").classList.toggle("scrolled", $("card").scrollTop > 4), { passive: true });

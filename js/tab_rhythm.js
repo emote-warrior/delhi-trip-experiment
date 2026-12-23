@@ -265,7 +265,7 @@
 
   /* ---------------- card: every part has a fixed place and height ---------------- */
   const opt = (v, t, on) => `<option value="${v}"${on ? " selected" : ""}>${t}</option>`;
-  const seg = (name, list, on, lab) => `<div class="seg rh-seg" role="group" aria-label="${lab}">${list.map(([v, t]) => `<button type="button" data-${name}="${v}" aria-pressed="${v === on}">${t}</button>`).join("")}</div>`;
+  const seg = (name, list, on, lab) => `<div class="seg rh-seg" role="group" aria-label="${lab}">${list.map(([v, t, note]) => `<button type="button" data-${name}="${v}" aria-pressed="${v === on}"${DASH.tip(note)}>${t}</button>`).join("")}</div>`;
   const MONTHLY = "One breath a month, from trips recorded each month.", RUSH = "One breath is half a day: morning or evening rush.";
   // the controls of the period, what one breath is, and where the numbers come from
   function picker() {
@@ -279,7 +279,7 @@
         n > 186 ? MONTHLY : n > 31 ? "One breath a day, from the total of each day." : RUSH,
         n > 186 ? "Longer than six months, so shown in whole months." : guess ? `${days}. ${n > 31 ? "Days" : "Hours"} before Sep 2024 are estimated.` : `${days}, counted ${n > 31 ? "day by day" : "hour by hour"}.`];
     }
-    return [seg("avg", [["day", "Day"], ["week", "Week"], ["month", "Month"]], S.avg, "Average of") +
+    return [seg("avg", [["day", "Day", "One average day: a weekday, Saturday or Sunday."], ["week", "Week", "An average week, Monday to Sunday."], ["month", "Month", "Four average weeks at the level of the month you pick."]], S.avg, "Average of") +
       (S.avg === "day" ? `<select id="rh-aday" aria-label="Kind of day">${opt("wk", "Weekday", S.avgDay === "wk")}${opt("sat", "Saturday", S.avgDay === "sat")}${opt("sun", "Sunday", S.avgDay === "sun")}</select>` : S.avg === "month" ? `<select id="rh-amon" aria-label="Month to average">${MN.map((m, k) => opt(k, m, k === S.avgMon)).join("")}</select>` : ""),
       sunday() ? "One breath is a whole day, as Sundays have no rush hours." : RUSH,
       S.avg === "month" ? `Every ${MN[S.avgMon]} from Mar 2022 to Feb 2025, after Covid limits.` : "Mar 2022 to Feb 2025, after Covid limits ended."];
@@ -289,9 +289,9 @@
     mapKey();
     const [ctl, breathes, sub] = picker(), i = S.sel, name = i < 0 ? "All stations" : C.st[i][0];
     DASH.showCard(`<h2>Metro ECG (ridership)</h2>
-      ${seg("kind", [["avg", "Average"], ["month", "A month"], ["year", "A year"], ["all", "All data"], ["dates", "Custom"]], S.kind, "Period")}
+      ${seg("kind", [["avg", "Average", "A typical day, week or month, from Mar 2022 to Feb 2025."], ["month", "A month", "One month, hour by hour."], ["year", "A year", "One year, month by month."], ["all", "All data", "Jan 2021 to Feb 2025, month by month."], ["dates", "Custom", "Your own dates between Jan 2021 and Feb 2025."]], S.kind, "Period")}
       <div class="rh-ctl">${ctl}</div><p class="rh-sub"><b>${breathes}</b><span id="rh-sub">${sub}</span></p>
-      ${seg("show", [["both", "In and out"], ["in", "Going in"], ["out", "Coming out"]], S.show, "People to show")}
+      ${seg("show", [["both", "In and out", "Everyone using the station. The colour shows which way more of them are going."], ["in", "Going in", "Only people entering the metro."], ["out", "Coming out", "Only people leaving the metro."]], S.show, "People to show")}
       <div class="rh-st"><div><b class="rh-name" title="${esc(name)}">${esc(name)}</b><span class="note">${i < 0 ? "237 stations" : esc(lineChips(i)) + " Line"}</span></div><button type="button" class="card-back" data-pick="-1"${i < 0 ? " style=\"visibility:hidden\"" : ""}>‹ All stations</button></div>
       <div class="rh-now"><div><span><i style="background:${IN}"></i>Going in</span><b id="rh-in"></b></div><div><span><i style="background:${OUT}"></i>Coming out</span><b id="rh-out"></b></div></div>
       <h3 class="sm-h">Busiest stations, people now${DASH.ib("The stations with the most people over the whole period. They keep the same order while it plays, so you can compare them. Blue bars are people going in now, orange bars are people coming out.")}</h3>
@@ -378,10 +378,14 @@
     onCardClose() { pause(); },
     onClear() { if (S.ran) select(-1); else cardIntro(); },
     async onShow(m) {
-      if (S.ran) waiting(false); else cardIntro();
+      cardIntro();
       await ready; if (DASH.current !== "rhythm") return;
       DASH.setSearch(C.st.map((s, i) => ({ group: "Metro stations", label: s[0], sub: lineChips(i) + " Line", go: async () => { if (!S.ran) await run(); select(i); m.flyTo({ center: [s[1], s[2]], zoom: Math.max(m.getZoom(), 11.5), offset: innerWidth < 900 ? [0, 0] : [-200, -100], duration: 600 }); } })));
-      if (S.ran) { await load(); DASH.resetView(0); }
+    },
+    onLeave() {
+      pause(); job++;                                    // a period still loading is dropped
+      Object.assign(S, { kind: "avg", avg: "day", avgDay: "wk", show: "both", sel: -1, p: 0, P: null });
+      waiting(true); $("rh-info").hidden = true; for (const s of ["rh_st", "rh_names"]) map.getSource(s).setData(EMPTY);
     },
     init(m) {
       map = m; const z = (r) => ["interpolate", ["exponential", 1.4], ["zoom"], 8, ["*", 0.55, r], 10, r, 14, ["*", 3, r]];

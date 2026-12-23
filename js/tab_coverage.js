@@ -15,11 +15,11 @@
     { lbl: "Over 2 km", hex: "#a03a48", mode: "Auto, Gramin Sewa or cab (e-rickshaw up to 5 km)" },
   ];
   const SETS = {
-    bus: { btn: "Bus", lbl: "Bus stops", short: "a bus stop" },
-    metro: { btn: "Metro", lbl: "Metro stations (gates where known)", short: "a metro gate or station" },
-    nb: { btn: "Namo Bharat", lbl: "Namo Bharat stations", short: "a Namo Bharat station" },
-    linkrail: { btn: "Bus links to metro + Namo Bharat", lbl: "Bus stops on routes that reach metro or Namo Bharat, and the stations", short: "a bus stop with a link to rail, or a station" },
-    linknb: { btn: "Bus links to Namo Bharat", lbl: "Bus stops on routes that reach Namo Bharat, and its stations", short: "a bus stop with a link to Namo Bharat, or its station" },
+    bus: { btn: "Bus", tip: "Walking distance to the nearest bus stop.", lbl: "Bus stops", short: "a bus stop" },
+    metro: { btn: "Metro", tip: "Walking distance to the nearest metro gate, or to the station where no gate is known.", lbl: "Metro stations (gates where known)", short: "a metro gate or station" },
+    nb: { btn: "Namo Bharat", tip: "Walking distance to the nearest Namo Bharat station.", lbl: "Namo Bharat stations", short: "a Namo Bharat station" },
+    linkrail: { btn: "Bus links to metro + Namo Bharat", tip: "Counts only bus stops on routes that also stop within 400 m of a metro or Namo Bharat station, and the stations themselves.", lbl: "Bus stops on routes that reach metro or Namo Bharat, and the stations", short: "a bus stop with a link to rail, or a station" },
+    linknb: { btn: "Bus links to Namo Bharat", tip: "Counts only bus stops on routes that also stop within 400 m of a Namo Bharat station, and those stations.", lbl: "Bus stops on routes that reach Namo Bharat, and its stations", short: "a bus stop with a link to Namo Bharat, or its station" },
   };
   let set = "bus";
   let selected = null; // { kind: "loc" | "sub", id }
@@ -141,7 +141,7 @@
         { l: "stops", label: "Bus stops (zoom in)", sw: `<span class="sw sw-dot" style="background:#37414b"></span>` },
         { l: "rail", label: "Metro and Namo Bharat stations, metro gates", sw: `<span class="sw sw-ic">${window.ICONS ? ICONS.tag("metro", 18) : ""}</span>` }] },
     ])}`;
-  const toolsHtml = () => `<div class="seg" role="group" aria-label="Walk to">${Object.entries(SETS).map(([k, v]) => `<button type="button" data-set="${k}" aria-pressed="${k === set}">${esc(v.btn)}</button>`).join("")}</div>`;
+  const toolsHtml = () => `<div class="seg" role="group" aria-label="Walk to">${Object.entries(SETS).map(([k, v]) => `<button type="button" data-set="${k}" aria-pressed="${k === set}"${DASH.tip(v.tip)}>${esc(v.btn)}</button>`).join("")}</div>`;
 
   const TAB = {
     id: "coverage",

@@ -235,7 +235,7 @@
       <input type="range" id="sm-slider" class="sm-slider" min="${T0}" max="${T1}" step="1" value="${Math.round(S.t)}" aria-label="Time of day">
       <div class="sm-ticks" aria-hidden="true"><span>5 am</span><span>9 am</span><span>1 pm</span><span>5 pm</span><span>9 pm</span><span>12 am</span></div>
       <p class="note small sm-slide-note">Drag the slider to move through the day, forward or back: the buses and the chart follow your hand. Let go and press Continue.</p>
-      <div class="sm-speed"><div class="seg" role="group" aria-label="Speed">${SPEEDS.map((s) => `<button type="button" data-speed="${s}" aria-pressed="${s === S.speed}" title="${s}× speed">${s}×<small>${s * BASE} min/s</small></button>`).join("")}</div>
+      <div class="sm-speed"><div class="seg" role="group" aria-label="Speed">${SPEEDS.map((s) => `<button type="button" data-speed="${s}" aria-pressed="${s === S.speed}"${DASH.tip(`One second is ${s * BASE} minutes of the day`)}>${s}×<small>${s * BASE} min/s</small></button>`).join("")}</div>
         <span class="note" id="sm-rate"></span></div>
       <p class="note sm-tip" id="sm-tip"></p>
       <h3 class="sm-h">Delay at the end of each trip</h3>
@@ -332,10 +332,11 @@
   function pause() {
     S.playing = false; if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; updateCard();
   }
+  let asked = 0;
   async function startDay(key) {
-    S.day = key; S.phase = "run";
-    try { S.data = await load(key); }
-    catch (e) { DASH.showCard(`<h2>Could not load the data</h2><p>${esc(e.message)}</p>`); return; }
+    const me = ++asked; let D; S.day = key; S.phase = "run";
+    try { D = await load(key); if (me !== asked) return; S.data = D; }
+    catch (e) { if (me !== asked) return; DASH.showCard(`<h2>Could not load the data</h2><p>${esc(e.message)}</p>`); return; }
     H.key = null; S.sel = null;
     DASH.setSearch(searchItems());
     cardRun(); setTime(S.t); play();
@@ -408,9 +409,11 @@
       else if (S.phase === "pick") cardPick();
       else cardRun();
     },
-    onShow() {
-      if (S.phase === "run" && S.data) { cardRun(); setTime(S.t); }
-      else if (S.phase === "pick") cardPick(); else cardIntro();
+    onShow() { cardIntro(); },
+    onLeave() {
+      if (S.playing) pause(); asked++; H.key = null;     // a day still loading is dropped
+      Object.assign(S, { phase: "intro", day: null, data: null, t: T0, sel: null, ask: null, started: false });
+      ["sm_lines", "sm_heads", "sm_sel_lines", "sm_sel_heads"].forEach((s) => DASH.map.getSource(s).setData(EMPTY)); DASH.setSearch([]);
     },
 
     init(map) {

@@ -12,11 +12,20 @@
   const ROAD = "#eb6834", EARLY = "#2a78d6", INK = "#1b1d1f";   // bunched on route / started bunched
   const COL = [ROAD, EARLY];
   const KIND = ["Bunched on route", "Started bunched"];
-  const RULE = { quarter: "Under a quarter of the planned gap", two: "Under 2 minutes" };
+  const RULE = { quarter: "Quarter schedule apart", two: "Flat 2 min apart" };
   // plain words for the four labels: shown by their (i) buttons and listed under How to use
   const RULE_TERM = {
     quarter: "Two buses of one route pass the same point closer together than a quarter of the gap that the timetable plans at that hour. If a bus is planned every 12 minutes, they are under 3 minutes apart; if every 20 minutes, under 5.",
     two: "Two buses of one route pass the same point less than 2 minutes apart, whatever gap the timetable plans. It is simpler and treats all routes alike. It is also close to the 2 minutes between saved positions, so it is the rougher of the two.",
+  };
+  // shorter notes for the buttons, shown on hover
+  const TIP = {
+    now: "Dots for the pairs of buses that are bunched at the time on the clock.",
+    sum: "All incidents from 5 am up to the time on the clock. Darker: more of them near that place.",
+    quarter: "Two buses of one route pass less than a quarter of the scheduled gap apart. If a bus is due every 12 minutes, that is under 3 minutes.",
+    two: "Two buses of one route pass less than 2 minutes apart, whatever the schedule says.",
+    n: "Number of new incidents in each quarter of an hour.",
+    share: "Out of all gaps between buses in that quarter of an hour, the share that is bunched. Allows for how many buses are running.",
   };
   const KIND_TERM = [
     "When we first see both buses they are properly apart, and the gap closes as they travel: the one in front is held up, the one behind has a clearer run, or both.",
@@ -207,16 +216,16 @@
       ${DIAGRAM}${SRC}
       <button type="button" class="sm-run" data-act="run">Run simulation</button>`);
   }
-  const seg = (attr, list, cur, label) => `<div class="seg sm-seg" role="group" aria-label="${label}">${list.map(([k, t]) => `<button type="button" data-${attr}="${k}" aria-pressed="${String(k) === String(cur)}">${t}</button>`).join("")}</div>`;
+  const seg = (attr, list, cur, label) => `<div class="seg sm-seg" role="group" aria-label="${label}">${list.map(([k, t]) => `<button type="button" data-${attr}="${k}" aria-pressed="${String(k) === String(cur)}"${DASH.tip(TIP[k])}>${t}</button>`).join("")}</div>`;
   const controls = () => `${DASH.days.bar("bunching", S.day)}
       <div class="sm-clock"><span id="bn-time">${clock(S.t)}</span><span class="sm-dayname">${esc(DASH.days.full(S.day))}</span><button type="button" class="sm-play" id="bn-play" data-act="play"></button></div>
       <input type="range" id="bn-slider" class="sm-slider bn-slider" min="${T0}" max="${T1}" step="1" value="${Math.round(S.t)}" aria-label="Time of day">
-      <div class="sm-speed"><div class="seg" role="group" aria-label="Speed">${SPEEDS.map((s) => `<button type="button" data-speed="${s}" aria-pressed="${s === S.speed}" title="${s}× speed">${s}×<small>${s * BASE} min/s</small></button>`).join("")}</div></div>`;
+      <div class="sm-speed"><div class="seg" role="group" aria-label="Speed">${SPEEDS.map((s) => `<button type="button" data-speed="${s}" aria-pressed="${s === S.speed}"${DASH.tip(`One second is ${s * BASE} minutes of the day`)}>${s}×<small>${s * BASE} min/s</small></button>`).join("")}</div></div>`;
   function cardRun() {
     S.sel = null; S.phase = "run";
     DASH.showCard(`<h2>Bus bunching</h2>${controls()}
       <div class="bn-head"><h3 class="sm-h">Across Delhi, every 15 minutes</h3>${seg("metric", [["n", "Incidents"], ["share", "Share of gaps"]], S.metric, "What the chart shows")}</div>
-      <p class="note small bn-keyline">Counted when ${RULE[S.rule].charAt(0).toLowerCase() + RULE[S.rule].slice(1)}${DASH.ib(RULE_TERM[S.rule])}</p>
+      <p class="note small bn-keyline">Rule: ${RULE[S.rule]}${DASH.ib(RULE_TERM[S.rule])}</p>
       <p class="note small bn-keyline" id="bn-key"></p>
       <div class="bn-plot"><canvas id="bn-chart" height="${CH}" role="img" aria-label="Bus bunching across Delhi by quarter hour"></canvas><div class="bn-tip" id="bn-tip" hidden></div></div>
       <p class="note sm-stats" id="bn-stats"></p>
@@ -346,8 +355,11 @@
     onDay(d) { if (d !== S.day) startDay(d, S.playing); },
     onCardClose() { if (S.playing) pause(); },
     onClear() { if (S.phase === "intro") cardIntro(); else { S.sel = null; cardRun(); drawMap(true); } },
-    onShow() {
-      if (S.phase === "run" && S.D) { if (S.sel != null) S.sel = null; cardRun(); drawMap(true); } else cardIntro();
+    onShow() { cardIntro(); },
+    onLeave() {
+      if (S.playing) pause(); asked++; heatAt = -1;      // a day still loading is dropped
+      Object.assign(S, { phase: "intro", day: DASH.days.latest("bunching"), D: null, X: null, t: T0, rule: "quarter", view: "now", metric: "n", on: [true, true], sel: null, started: false, hover: null });
+      ["bn_heat", "bn_line", "bn_buses", "bn_dots"].forEach((s) => DASH.map.getSource(s).setData(EMPTY)); DASH.setSearch([]);
     },
 
     init(map) {

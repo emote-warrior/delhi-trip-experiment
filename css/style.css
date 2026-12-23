@@ -1,6 +1,7 @@
 /* Delhi public transport dashboard: shared frame for the network map and the analysis sections.
    Arial throughout (regular, bold, italic). Type steps 12, 13, 15, 16, 20, 25 px; spacing 4, 8, 12, 16, 24, 32, 48. */
 :root {
+  --fold: #a3121f;   /* the arrow that folds the side panel, and the same arrow in the text about it */
   --ink: #1b1d1f;
   --ink-2: #4a4f55;          /* 8.3:1 on white */
   --rule: #d9dcdf;
@@ -58,9 +59,10 @@ h1 { font-size: 1.5625rem; line-height: 1.1; font-weight: 700; margin: 0 0 var(-
 .map-wrap { position: relative; min-height: 0; }
 #map { position: absolute; inset: 0; }
 .panel-toggle { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 3; width: 20px; height: 56px; padding: 0;
-  border: 1px solid #9aa0a6; border-left: 0; border-radius: 0 6px 6px 0; background: #fff; font-size: 1rem; font-weight: 700; color: var(--ink-2);
+  border: 1px solid var(--fold); border-left: 0; border-radius: 0 6px 6px 0; background: #fff; font-size: 1.5rem; line-height: 1; font-weight: 700; color: var(--fold);
   cursor: pointer; box-shadow: 1px 1px 3px rgba(0,0,0,.15); }
-.panel-toggle:hover { background: var(--accent-soft); color: var(--accent); }
+.panel-toggle:hover { background: var(--fold); color: #fff; }
+.hint-arrow { color: var(--fold); font-size: 1rem; line-height: 1; }
 
 .label { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--ink-2); margin-bottom: var(--s1); }
 .search { margin-bottom: var(--s3); position: relative; }
@@ -459,3 +461,7 @@ body[data-tab="rhythm"] .rh-dock[hidden], body[data-tab="rhythm"] .rh-key[hidden
 .day-older { margin: 0 0 var(--s2); font-size: 0.8125rem; } .day-older[hidden] { display: none; } .card .day-older p { margin: 0; }
 .day-older select { height: 32px; margin-left: var(--s2); border: 1px solid #9aa0a6; border-radius: 6px; background: #fff; padding: 0 var(--s2); font-size: 0.8125rem; }
 .sm-days { grid-template-columns: 1fr 1fr; }
+
+/* Hover notes on buttons */
+.tipbox { position: fixed; z-index: 50; max-width: 260px; background: #1b1d1f; color: #fff; font-size: 0.75rem; line-height: 1.4; padding: 6px 10px; border-radius: 4px; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.tipbox[hidden] { display: none; }

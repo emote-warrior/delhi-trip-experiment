@@ -502,10 +502,10 @@
   /* ---------------- panel ---------------- */
   const LOCS = { type: "FeatureCollection", features: COV.localities.features.map((f) => ({ type: "Feature", properties: { id: f.properties.id, n: f.properties.n, m: "" }, geometry: f.geometry })) };
   const toolsHtml = () => `
-    <div class="tool"><button class="chip" data-step="-1" aria-label="Earlier">◀</button>
+    <div class="tool"><button class="chip" data-step="-1" aria-label="Earlier"${DASH.tip("Leave 15 minutes earlier")}>◀</button>
       <input type="range" id="jr-dep" min="0" max="${X.deps.length - 1}" step="1" value="${S.di}" aria-label="Departure time">
-      <button class="chip" data-step="1" aria-label="Later">▶</button><span>Leaving <b id="jr-dep-l">${hm(X.deps[S.di])}</b></span></div>
-    <div class="pop"><button type="button" id="jr-set-btn" aria-expanded="false" aria-controls="jr-set">Settings ▾</button>
+      <button class="chip" data-step="1" aria-label="Later"${DASH.tip("Leave 15 minutes later")}>▶</button><span>Leaving <b id="jr-dep-l">${hm(X.deps[S.di])}</b></span></div>
+    <div class="pop"><button type="button" id="jr-set-btn" aria-expanded="false" aria-controls="jr-set"${DASH.tip("Free bus for women, AC or non-AC fares, own vehicles, and your income to value time.")}>Settings ▾</button>
       <div class="pop-body" id="jr-set" hidden>
         <label><input type="checkbox" id="jr-women"> Woman travelling (free bus)</label>
         <label><input type="checkbox" id="jr-ac" checked> AC bus fares (untick for non-AC)</label>

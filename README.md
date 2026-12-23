@@ -13,3 +13,5 @@ The basemap (OpenFreeMap) and the font (IBM Plex Sans) load from the internet; w
 - `js/tab_rhythm.js` and `data/rhythm/`: Metro ECG (ridership), station entries and exits from Jan 2021 to Feb 2025 (built by `scripts/dashboard/18_metro_breathing.py`; hourly files load when a period needs them).
 - `data/boundary.js`: outer boundary of the MCD area, with NDMC and Delhi Cantonment as the inner line; dissolved and simplified (25 m) from the ward layer `Delhi_Wards`. `js/frame.js` draws it on every view and centres every full view on it.
 - `js/tab_bunching.js` and `data/bunching/`: Bus bunching, incidents of 19 to 22 Dec 2026 (built by `scripts/dashboard/19_bunching_detect.py` and `20_bunching_pack.py`; `str_<day>.js` loads when a route is opened).
+
+Weekly update of the day-by-day tabs (Bus schedule vs reality, Bus bunching): `python scripts/dashboard/22_update_days.py <folder of position zips> <bus timetable folder> <this folder>` adds every new full day as `data/sim/<date>.js` and `data/bunching/<date>.js` and rewrites `data/days.js`. The last seven days show as buttons, earlier ones under Older.
