@@ -450,3 +450,12 @@ body[data-tab="bunching"] #card-close { display: none; }
 /* Metro ECG: opening card */
 body[data-tab="rhythm"] .rh-dock[hidden], body[data-tab="rhythm"] .rh-key[hidden] { display: none; }
 .rh-intro svg { display: block; width: 236px; max-width: 100%; margin: 0 auto var(--s2); }
+
+/* Day picker: the last week by date, earlier days under Older */
+.day-seg { display: flex; flex-wrap: nowrap; margin: var(--s1) 0 var(--s2); box-shadow: none; }
+.day-seg button { flex: 1 1 0; min-width: 0; padding: 4px 2px; white-space: nowrap; font-size: 0.75rem; line-height: 1.25; }
+.day-seg small { display: block; font-size: 0.6875rem; font-weight: 400; }
+.day-seg button.pending { background: #fdf0d8; color: var(--ink); box-shadow: inset 0 0 0 2px #c9952b; }
+.day-older { margin: 0 0 var(--s2); font-size: 0.8125rem; } .day-older[hidden] { display: none; } .card .day-older p { margin: 0; }
+.day-older select { height: 32px; margin-left: var(--s2); border: 1px solid #9aa0a6; border-radius: 6px; background: #fff; padding: 0 var(--s2); font-size: 0.8125rem; }
+.sm-days { grid-template-columns: 1fr 1fr; }

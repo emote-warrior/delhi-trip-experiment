@@ -241,8 +241,46 @@
     if (nav.stack.length) b.title = "Back to " + nav.stack[nav.stack.length - 1].label;
   }
 
+  /* ---------------- days of data ----------------
+     data/days.js lists the days each day-by-day section has. The seven days up to the latest one are buttons;
+     anything earlier is picked under Older. A pick calls the section's onDay("YYYY-MM-DD"). */
+  const DAY_MS = 864e5, asDate = (d) => new Date(d + "T00:00:00Z"), fmt = (d, o) => asDate(d).toLocaleDateString("en-GB", { timeZone: "UTC", ...o }).replace("Sept", "Sep").replace(",", "");
+  const days = {
+    all: (kind) => window.DAYS[kind],
+    latest: (kind) => window.DAYS[kind][window.DAYS[kind].length - 1],
+    week(kind) { const end = asDate(Object.values(window.DAYS).flat().sort().pop()); return days.all(kind).filter((d) => end - asDate(d) < 7 * DAY_MS); },
+    short: (d) => fmt(d, { day: "numeric", month: "short" }),
+    full: (d) => fmt(d, { weekday: "long", day: "numeric", month: "short", year: "numeric" }),
+    // "18 to 22 Dec 2026"
+    range(kind) {
+      const l = days.all(kind), a = l[0], b = l[l.length - 1], y = { day: "numeric", month: "short", year: "numeric" };
+      return a === b ? fmt(b, y) : `${fmt(a, a.slice(0, 7) === b.slice(0, 7) ? { day: "numeric" } : a.slice(0, 4) === b.slice(0, 4) ? { day: "numeric", month: "short" } : y)} to ${fmt(b, y)}`;
+    },
+    // earlier days, newest first, grouped by month
+    older(kind, cur) {
+      const week = days.week(kind), old = days.all(kind).filter((d) => !week.includes(d)).reverse();
+      if (!old.length) return `<p class="note small">No older days yet. Days move here once they are more than a week behind the latest one.</p>`;
+      const months = [...new Set(old.map((d) => d.slice(0, 7)))];
+      return `<label>Older day <select data-older-day><option value="">Choose a date</option>${months.map((m) => `<optgroup label="${fmt(m + "-01", { month: "long", year: "numeric" })}">${old.filter((d) => d.startsWith(m)).map((d) => `<option value="${d}"${d === cur ? " selected" : ""}>${fmt(d, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}</option>`).join("")}</optgroup>`).join("")}</select></label>`;
+    },
+    bar(kind, cur) {
+      const week = days.week(kind), old = cur != null && !week.includes(cur);
+      return `<div class="seg day-seg" role="group" aria-label="Day">${week.map((d) => `<button type="button" data-date="${d}" aria-pressed="${d === cur}" title="${days.full(d)}">${days.short(d)}<small>${fmt(d, { weekday: "short" })}</small></button>`).join("")}<button type="button" data-older aria-pressed="${old}" aria-expanded="${old}">Older<small>days</small></button></div>
+        <div class="day-older"${old ? "" : " hidden"}>${days.older(kind, cur)}</div>`;
+    },
+  };
+  function bindDays() {
+    const pickDay = (d) => { const t = tabs[DASH.current]; if (d && t && t.onDay) t.onDay(d); };
+    $("card-body").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-date], [data-older]"); if (!b) return;
+      if (b.dataset.date) { pickDay(b.dataset.date); return; }
+      const box = $("card-body").querySelector(".day-older"); box.hidden = !box.hidden; b.setAttribute("aria-expanded", String(!box.hidden));
+    });
+    $("card-body").addEventListener("change", (e) => { if (e.target.matches("[data-older-day]")) pickDay(e.target.value); });
+  }
+
   const DASH = {
-    esc, time, num, map: null, legend, dl, ib, INFO,
+    esc, time, num, map: null, legend, dl, ib, INFO, days,
     // From a card, open a card for one of its parts (a route of a stop, a sub-locality of a locality).
     // parent re-draws the card we came from; Back returns to it with the map selection it had.
     sub(parent, child) {
@@ -450,6 +488,7 @@
       $("card-min").textContent = on ? "+" : "–"; $("card-min").setAttribute("aria-expanded", String(!on));
       $("card-min").setAttribute("aria-label", on ? "Open the card" : "Fold the card"); rehome();
     });
+    bindDays();
     $("map-clear").addEventListener("click", DASH.clear);
     $("card-back").addEventListener("click", DASH.back);
     $("card").addEventListener("scroll", () => $("card").classList.toggle("scrolled", $("card").scrollTop > 4), { passive: true });

@@ -1,5 +1,5 @@
 /* Section: Bus schedule vs reality. A day of buses run in the browser against their timetable.
-   Data: data/sim/sim_<day>.js, loaded when a day is picked (built by scripts/dashboard/15_sim_decode.py,
+   Data: data/sim/<date>.js, loaded when a day is picked (built by scripts/dashboard/15_sim_decode.py,
    16_sim_trips.py and 17_sim_pack.py from the 2-minute GTFS-Realtime snapshots and the Transport Stack bus timetable v32).
    Ten trips are drawn at a time; the column chart counts every usable trip in the city. */
 (function () {
@@ -7,11 +7,6 @@
   const { esc } = DASH;
   const $ = (id) => document.getElementById(id);
 
-  const DAYS = [
-    { key: "fri", name: "Weekday", sub: "Friday 18 Dec 2026", more: "More weekdays will be added", file: "data/sim/sim_fri.js" },
-    { key: "sat", name: "Weekend (Saturday)", sub: "Saturday 19 Dec 2026", file: "data/sim/sim_sat.js" },
-    { key: "sun", name: "Weekend (Sunday)", sub: "Sunday 20 Dec 2026", file: "data/sim/sim_sun.js" },
-  ];
   const T0 = 5 * 60, T1 = 24 * 60;          // the day runs 5 am to midnight (minutes after midnight)
   const BASE = 2;                           // simulated minutes per real second at 1x
   const SPEEDS = [1, 2, 5, 10];
@@ -49,7 +44,6 @@
   const routeName = (r) => String(r).replace(/(UP|DOWN)$/i, (x) => " " + x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).trim();
   const late = (d) => (Math.round(d) === 0 ? "on time" : Math.round(d) > 0 ? `${Math.round(d)} min behind` : `${-Math.round(d)} min ahead`);
   const signed = (d) => (Math.round(d) > 0 ? "+" : "") + Math.round(d) + " min";
-  const dayOf = (k) => DAYS.find((d) => d.key === k);
 
   // point and part of a route at a share of its length
   function pointAt(sh, fr) {
@@ -75,7 +69,7 @@
     loaded[key] = new Promise((ok, fail) => {
       if (window.SIM && window.SIM[key]) { ok(prep(window.SIM[key])); return; }
       const s = document.createElement("script");
-      s.src = dayOf(key).file;
+      s.src = `data/sim/${key}.js`;
       s.onload = () => ok(prep(window.SIM[key]));
       s.onerror = () => { delete loaded[key]; fail(new Error("Could not load " + s.src)); };
       document.head.appendChild(s);
@@ -214,11 +208,11 @@
   }
 
   /* ---------------- the card ---------------- */
-  const SRC = `<p class="note small">Real buses: Transport Stack GTFS-Realtime bus positions (DTC and cluster buses), saved every 2 minutes, 18 to 20 Dec 2026. Timetable: Transport Stack bus timetable (v32), the same for every day of the week. Delay is extra time against this timetable, not proven lateness.</p>`;
+  const SRC = `<p class="note small">Real buses: Transport Stack GTFS-Realtime bus positions (DTC and cluster buses), saved every 2 minutes, ${DASH.days.range("sim")}. Timetable: Transport Stack bus timetable (v32), the same for every day of the week. Delay is extra time against this timetable, not proven lateness.</p>`;
   function cardIntro() {
     S.phase = "intro";
     DASH.showCard(`<h2>Buses against the timetable</h2>
-      <p>Watch a day of Delhi's buses run against their timetable. Ten trips at a time move on the map: the dark line is where the timetable puts the bus, the coloured line is where it really was. Every finished trip in the city adds to a delay chart. You can pause, change the speed, drag a time slider through the day, and switch between a weekday, Saturday and Sunday.</p>
+      <p>Watch a day of Delhi's buses run against their timetable. Ten trips at a time move on the map: the dark line is where the timetable puts the bus, the coloured line is where it really was. Every finished trip in the city adds to a delay chart. You can pause, change the speed, drag a time slider through the day, and switch days.</p>
       ${SRC}
       <button type="button" class="sm-run" data-act="run">Run simulation</button>`);
   }
@@ -226,16 +220,17 @@
     S.phase = "pick";
     DASH.showCard(`<h2>Which day?</h2>
       <p class="note">Pick a day to run. You can switch to another day at any time.</p>
-      <div class="sm-days">${DAYS.map((d) => `<button type="button" class="sm-day" data-day="${d.key}"><b>${esc(d.name)}</b><span>${esc(d.sub)}${d.more ? `. ${esc(d.more)}` : ""}</span></button>`).join("")}</div>
+      <div class="sm-days">${DASH.days.week("sim").reverse().map((d) => `<button type="button" class="sm-day" data-date="${d}"><b>${DASH.days.short(d)}</b><span>${DASH.days.full(d).split(" ")[0]}</span></button>`).join("")}<button type="button" class="sm-day" data-older aria-expanded="false"><b>Older</b><span>Earlier days</span></button></div>
+      <div class="day-older" hidden>${DASH.days.older("sim")}</div>
       ${SRC}`);
   }
   function cardRun() {
     S.sel = null;
-    const D = S.data, day = dayOf(S.day);
+    const D = S.data;
     DASH.showCard(`<h2>Buses against the timetable</h2>
-      <div class="seg sm-seg" role="group" aria-label="Day">${DAYS.map((d) => `<button type="button" data-switch="${d.key}" aria-pressed="${d.key === S.day}">${esc(d.name.replace("Weekend (", "").replace(")", ""))}</button>`).join("")}</div>
+      ${DASH.days.bar("sim", S.day)}
       <div class="sm-ask" id="sm-ask" hidden></div>
-      <div class="sm-clock"><span id="sm-time">${clock(S.t)}</span><span class="sm-dayname">${esc(day.sub)}</span>
+      <div class="sm-clock"><span id="sm-time">${clock(S.t)}</span><span class="sm-dayname">${esc(DASH.days.full(S.day))}</span>
         <button type="button" class="sm-play" id="sm-play" data-act="play"></button></div>
       <input type="range" id="sm-slider" class="sm-slider" min="${T0}" max="${T1}" step="1" value="${Math.round(S.t)}" aria-label="Time of day">
       <div class="sm-ticks" aria-hidden="true"><span>5 am</span><span>9 am</span><span>1 pm</span><span>5 pm</span><span>9 pm</span><span>12 am</span></div>
@@ -256,7 +251,7 @@
     S.sel = i;
     const x = S.data.trips[i];
     DASH.showCard(`<h2>Route ${esc(routeName(x.r))}</h2><p class="note sm-desc">${esc(x.w || "")}</p>
-      <div class="sm-clock"><span id="sm-time2">${clock(S.t)}</span><span class="sm-dayname">${esc(dayOf(S.day).sub)}</span>
+      <div class="sm-clock"><span id="sm-time2">${clock(S.t)}</span><span class="sm-dayname">${esc(DASH.days.full(S.day))}</span>
         <button type="button" class="sm-play" id="sm-play2" data-act="play"></button></div>
       <div id="sm-trip"></div>
       <p class="note sm-tip">Continue runs the day on with this route in front. Back returns to the whole map; if the day is running, it keeps running.</p>`);
@@ -330,7 +325,7 @@
     if (S.t >= T1) setTime(T0);
     S.playing = true; S.started = true; S.last = 0; S.ask = null;
     const a = $("sm-ask"); if (a) a.hidden = true;
-    document.querySelectorAll("#card-body [data-switch]").forEach((x) => x.classList.remove("pending"));
+    document.querySelectorAll("#card-body [data-date]").forEach((x) => x.classList.remove("pending"));
     updateCard();
     if (!S.raf && !S.manual) S.raf = requestAnimationFrame(frame);
   }
@@ -350,9 +345,9 @@
     // the day waits while the question is open
     if (S.ask == null) S.askWas = S.playing;
     if (S.playing) pause();
-    S.ask = key; const d = dayOf(key), a = $("sm-ask");
-    document.querySelectorAll("#card-body [data-switch]").forEach((x) => x.classList.toggle("pending", x.dataset.switch === key));
-    a.innerHTML = `<p><b>Are you sure you want to switch to ${esc(d.sub)}?</b> The new day picks up at the same time, ${clock(S.t)}, and its chart is rebuilt up to then.</p>
+    S.ask = key; const a = $("sm-ask");
+    document.querySelectorAll("#card-body [data-date]").forEach((x) => x.classList.toggle("pending", x.dataset.date === key));
+    a.innerHTML = `<p><b>Are you sure you want to switch to ${esc(DASH.days.full(key))}?</b> The new day picks up at the same time, ${clock(S.t)}, and its chart is rebuilt up to then.</p>
       <button type="button" data-act="yes">Yes, switch</button> <button type="button" data-act="no">No, stay</button>`;
     a.hidden = false;
   }
@@ -384,7 +379,7 @@
     searchLabel: "Find a route drawn on the map",
     searchHint: "Type a route number, for example 534",
     legendHtml,
-    how: `<ol><li>Press <b>Run simulation</b> on the card and pick a day: a weekday, Saturday or Sunday.</li>
+    how: `<ol><li>Press <b>Run simulation</b> on the card and pick a date. The last week is listed day by day; <b>Older</b> opens earlier days.</li>
       <li>The day runs from 5 am to midnight. Every second is 2 minutes at 1×; the speed buttons go up to 20 minutes a second.</li>
       <li>Drag the time slider to go forward or back through the day; the buses and the chart follow your hand. Let go and press <b>Continue</b>.</li>
       <li>To look at a route, <b>pause first</b>, then click its line on the map or its name on the card, or find it in the search box. It comes to the front with the rest faded. <b>Continue</b> runs the day on with that route in front; <b>Back</b> returns to the whole map.</li>
@@ -395,7 +390,7 @@
     assumptions: `<ul><li>The timetable (v32) is the same for all seven days and gives each route one running time at every hour, at about 19 km/h. So weekday and weekend differ only in how the buses really ran.</li>
       <li>A trip is usable if it covers at least half its route and 3 km, has no gap over 15 minutes between positions, runs at 4 to 45 km/h on average, and has no stand of 30 minutes or more mid-route (more likely a rest than a jam).</li>
       <li>“Time left in reality” adds the part of the route after the bus was last seen at the timetable's pace.</li></ul>`,
-    limitations: `<ul><li>One day of each kind only, so this is not yet a pattern. More weekdays will be added.</li>
+    limitations: `<ul><li>Only a few days so far, so this is not yet a pattern. New days are added every week.</li>
       <li>Friday 18 Dec has 12 gaps of 6 to 9 minutes between saved positions, from 11:42 am to 10:51 pm. One Sunday snapshot (9:00 am) was dropped: it held only 60 buses.</li>
       <li>Delay is against the timetable, not proven lateness: the timetable gives all routes the same pace at all hours.</li>
       <li>Movement between positions 2 minutes apart is a guess, and buses on the same road can hide each other.</li>
@@ -405,6 +400,7 @@
       <li>Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.</li></ul>
       <p class="note">Prepared December 2026.</p>`,
 
+    onDay(d) { if (S.phase === "pick") startDay(d); else askSwitch(d); },
     onCardClose() { if (S.playing) pause(); },
     onClear() {
       if (S.sel != null) { S.sel = null; if (S.phase === "run") { cardRun(); drawMap(); } }
@@ -450,12 +446,10 @@
         if (DASH.current !== "actual") return;
         const b = e.target.closest("button"); if (!b) return;
         if (b.dataset.act === "run") cardPick();
-        else if (b.dataset.day) startDay(b.dataset.day);
         else if (b.dataset.act === "play") (S.playing ? pause() : play());
         else if (b.dataset.speed) { S.speed = +b.dataset.speed; document.querySelectorAll("#card-body [data-speed]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); updateCard(); }
-        else if (b.dataset.switch) askSwitch(b.dataset.switch);
         else if (b.dataset.act === "yes") { const k = S.ask, was = S.askWas; S.ask = null; startDay(k).then(() => { if (!was) pause(); }); }
-        else if (b.dataset.act === "no") { S.ask = null; $("sm-ask").hidden = true; document.querySelectorAll("#card-body [data-switch]").forEach((x) => x.classList.remove("pending")); if (S.askWas) play(); }
+        else if (b.dataset.act === "no") { S.ask = null; $("sm-ask").hidden = true; document.querySelectorAll("#card-body [data-date]").forEach((x) => x.classList.remove("pending")); const o = document.querySelector("[data-older-day]"); if (o) { o.value = S.day; if (o.selectedIndex < 0) o.value = ""; } if (S.askWas) play(); }
         else if (b.dataset.trip != null && !S.playing) pick(+b.dataset.trip);
       });
       // time slider: moving it pauses and runs the day forward or back at the pace of the hand
@@ -487,7 +481,7 @@
   function searchItems() {
     if (!S.data) return [];
     return S.data.trips.map((x) => ({
-      group: `Routes drawn on ${dayOf(S.day).sub}`, label: routeName(x.r), sub: `${clock(x.t0)} to ${clock(x.t1)}, ${x.w || ""}`,
+      group: `Routes drawn on ${DASH.days.full(S.day)}`, label: routeName(x.r), sub: `${clock(x.t0)} to ${clock(x.t1)}, ${x.w || ""}`,
       go: () => {
         if (S.playing) pause();
         if (S.t < x.t0 || S.t > x.t1) { S.scrub = false; setTime(Math.round((x.t0 + x.t1) / 2)); }
