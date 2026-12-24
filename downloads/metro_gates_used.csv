@@ -1,0 +1,626 @@
+﻿station,gate,side_or_place_named_on_the_gate,metres_from_station_point,position_from,lon,lat
+Samaypur Badli,Gate No. 1,Badli Railway Station,11.0,metro gate list,77.137851,28.744551
+Samaypur Badli,Gate No. 3,FOB badli Railway Station,226.0,metro gate list,77.137562,28.746475
+Rohini Sector 18-19,Gate No. 1,Divyajyoti Appartmemts,79.0,metro gate list,77.140497,28.738501
+Rohini Sector 18-19,Gate No. 2,Paradise Appartments,63.0,metro gate list,77.140291,28.738535
+Haiderpur Badli Mor,Gate No. 1,"Adarsh Nagar Railway Station,Badli Village",95.0,metro gate list,77.149083,28.729665
+Haiderpur Badli Mor,Gate No. 2,Kanishka Apartments,26.0,metro gate list,77.149707,28.72997
+Haiderpur Badli Mor,Gate No. 3,"Max Hospital,Shalimar Bagh",58.0,metro gate list,77.150155,28.730615
+Jahangirpuri,Gate No. 1,"JAHANGIR PURI RAM GARH &  DDA FLAT, A BLOCK",34.0,metro gate list,77.162618,28.726277
+Jahangirpuri,Gate No. 2,"JAHANGIR PURI MAHENDRA PARK &  DDA FLAT, A BLOCK",49.0,metro gate list,77.163118,28.725791
+Jahangirpuri,Gate No. 3,RAJASTHAN UDAYOG NAGAR,37.0,metro gate list,77.162765,28.725654
+Jahangirpuri,Gate No. 4,JAHANGIRPURI INDUSTRIAL AREA,37.0,metro gate list,77.162324,28.726137
+Adarsh Nagar,Gate No. 1,"RAJAN BABU ROAD , ADARSH NAGAR",7.0,metro gate list,77.170298,28.716833
+Adarsh Nagar,Gate No. 2,MOOLCHAND COLONY,69.0,metro gate list,77.170715,28.716398
+Adarsh Nagar,Gate No. 3,BHROLA VILLAGE,61.0,metro gate list,77.170448,28.716364
+Adarsh Nagar,Gate No. 4,SARAI PIPAL THALA,31.0,metro gate list,77.170026,28.716732
+Azadpur,Gate No. 1,MCD Flats,69.0,metro gate list,77.180528,28.707085
+Azadpur,Gate No. 2,Bus terminal,46.0,metro gate list,77.180303,28.707134
+Azadpur,Gate No. 3,"LAL BAGH, GT KARNAL ROAD",326.0,metro gate list,77.18053,28.704402
+Azadpur,Gate No. 4,MODEL TOWN 3,279.0,metro gate list,77.182499,28.706329
+Vishwavidyalaya,Gate No. 1,Rivera appartment,52.0,metro gate list,77.214315,28.695348
+Vishwavidyalaya,Gate No. 2,Timarpur,41.0,metro gate list,77.215143,28.69519
+Vishwavidyalaya,Gate No. 3,University Side,39.0,metro gate list,77.214976,28.694786
+Vishwavidyalaya,Gate No. 4,University Side,38.0,metro gate list,77.214719,28.694738
+Civil Lines,Gate No. 1,SANT PARMANAND HOSPITAL,13.0,metro gate list,77.225038,28.677039
+Civil Lines,Gate No. 2,IP COLLEGE,138.0,metro gate list,77.224262,28.678033
+Civil Lines,Gate No. 3,PNB BANK,112.0,metro gate list,77.226018,28.676571
+Patel Chowk,Gate No. 1,Jeevan Tara building,213.0,metro gate list,77.216562,28.623967
+Patel Chowk,Gate No. 2,"Jantar Mantar, SBI",150.0,metro gate list,77.215695,28.624201
+Patel Chowk,Gate No.3,"Dak bhawan, Sanchar bhawan,NITI ayog",140.0,metro gate list,77.213352,28.622603
+Central Secretariat,Gate No. 1,RED CROSS BUILDING,197.0,metro gate list,77.211309,28.617431
+Central Secretariat,Gate No. 2,KRISHI BHAWAN,129.0,metro gate list,77.213136,28.616763
+Central Secretariat,Gate No. 4,INDIA GATE,101.0,metro gate list,77.212234,28.614969
+Central Secretariat,Gate No. 5,RAIL BHAWAN,105.0,metro gate list,77.211802,28.616731
+Central Secretariat,GATE No.3,Boat Club,89.0,metro gate list,77.212565,28.615119
+Kirti Nagar,Gate No. 1,"Furniture Market, Moments Mall",7.0,metro gate list,77.150612,28.655701
+Ashok Park Main,Gate No. 1,Manohar Park,15.0,metro gate list,77.155011,28.671603
+Ashok Park Main,Gate No. 2,Ashok Park Sdm Office,182.0,metro gate list,77.153711,28.672601
+Punjabi Bagh,Gate No. 1,Punjabi Bagh Railway Colony,4.0,metro gate list,77.145972,28.672936
+Punjabi Bagh,Gate No. 2,Punjabi Bagh Transport Nagar,9.0,metro gate list,77.146102,28.672918
+Shivaji Park,Gate No. 1,Maharaja Aggersain Hospital,37.0,metro gate list,77.128633,28.675012
+Madipur,Gate No. 1,Railways Reservation Counter,50.0,metro gate list,77.119673,28.676116
+Madipur,Gate No. 2,Madipur Village,31.0,metro gate list,77.119663,28.676552
+Paschim Vihar (West),Gate No. 1,Shanti Kunj Apartment,63.0,metro gate list,77.1016,28.6782
+Paschim Vihar (West),Gate No. 2,Pwd Office,89.0,metro gate list,77.1028,28.678
+Peera Garhi,Gate No. 1,Ekta Enclave,86.0,metro gate list,77.093268,28.679361
+Peera Garhi,Gate No. 2,Udyog Nagar,59.0,metro gate list,77.092864,28.680136
+Udyog Nagar,Gate No. 1,Jwala Puri /Inder Enclave,64.0,metro gate list,77.081085,28.680565
+Udyog Nagar,Gate No. 2,Udyog Nagar Industrial Area,64.0,metro gate list,77.081085,28.680565
+Maharaja Surajmal Stadium,GATE No.-1,Rail Neer Plant,25.0,metro gate list,77.0739,28.681604
+Maharaja Surajmal Stadium,Gate No. 2,Maharaja Surajmal Stadium,63.0,metro gate list,77.074483,28.682049
+Nangloi,Gate No. 1,"Kirari Mor, Delhi Police Staff Quarter",34.0,metro gate list,77.06458,28.68263
+Nangloi,Gate No. 2,"Govt. Sarvodya Bal, Kanya Vidhalaya Nangloi, Govt Girls Sr. Sec School Nangloi",39.0,metro gate list,77.06505,28.68256
+Nangloi Railway Station,GATE No.-1,Blooming Dales School,21.0,metro gate list,77.05628,28.68192
+Nangloi Railway Station,Gate No. 2,Nangloi Railway Station Of Indian Railway,30.0,metro gate list,77.05624,28.68236
+Rajdhani Park,Gate No. 1,Timber Market,42.0,metro gate list,77.044167,28.681944
+Rajdhani Park,Gate No. 2,Eklavya Exam Center,43.0,metro gate list,77.044167,28.6825
+Mundka Industrial Area (M.I.A),Gate No. 1,Bakkarwala,65.0,metro gate list,77.01674,28.6833
+Mundka Industrial Area (M.I.A),Gate No. 2,Bakkarwala,34.0,metro gate list,77.0173,28.68311
+Mundka Industrial Area (M.I.A),Gate No. 3,Mundka Depot,28.0,metro gate list,77.01739,28.68365
+Ghevra Metro station,Gate No. 1,"Shri Vaishno Devi Mandir, Neelwal Gaon",55.0,metro gate list,76.995641,28.685054
+Ghevra Metro station,Gate No. 2,"Ghevra Railway Station, Sawda Colony",49.0,metro gate list,76.995702,28.685425
+Tikri Kalan,Gate No. 1,"Tikri Kalan Village , Shirdi Sai Temple, Prince Public School",40.0,metro gate list,76.977373,28.686556
+Tikri Kalan,Gate No. 2,"Hp Delhi Terminal And Receiving Station , Azad Hind Gram",40.0,metro gate list,76.976929,28.68712
+Tikri Border,Gate No. 1,Govt. Sarvodaya Kanya Vidayla,73.0,metro gate list,76.964527,28.687865
+Tikri Border,Gate No. 2,Tikri Border Toll Tax,79.0,metro gate list,76.964537,28.688145
+Pandit Shree Ram Sharma,Gate No. 1,Mie Part A,34.0,metro gate list,76.950799,28.689045
+Pandit Shree Ram Sharma,Gate No. 2,Mie Part B,29.0,metro gate list,76.95109,28.689471
+Bahadurgarh City,Gate No. 1,Bus Stand,75.0,metro gate list,76.936024,28.690676
+Bahadurgarh City,Gate No. 2,Parnala Road,53.0,metro gate list,76.93551,28.69036
+Kalindi Kunj,Gate No. 1,South-West side towards kalindi kunj mithapur road,48.0,metro gate list,77.30968,28.54281
+Okhla Vihar,Gate No. 1,"Jamia Nagar Police station,Okhla Head",34.0,metro gate list,77.292222,28.561111
+Jamia Millia Islamia,Gate No. 2,BATLA HOUSE,86.0,metro gate list,77.286,28.5637
+Jamia Millia Islamia,Gate No. 3,TIKONA PARK,10.0,metro gate list,77.2863,28.5629
+Sukhdev Vihar,Gate No. 1,Fortis Escort Hospital IPD,41.0,metro gate list,77.27471,28.55979
+Sukhdev Vihar,Gate No. 2,Fortis Escort Hospital OPD,38.0,metro gate list,77.27495,28.55958
+Sukhdev Vihar,Gate No.3,ARDEE SCHOOL,25.0,metro gate list,77.27522,28.56009
+Sukhdev Vihar,Gate No. 4,DON BOSCO SCHOOL,14.0,metro gate list,77.27525,28.55984
+Okhla NSIC,Gate No. 1,"NSIC, Okhla Phase-3, Okhla Railway Station, Shambhu Dayal Bagh, Captain Gaur Marg",89.0,metro gate list,77.265183,28.555332
+Okhla NSIC,Gate No. 2,"NSIC Exhibition Complex, Lotus Temple, Kalkaji Mandir",67.0,metro gate list,77.264726,28.553988
+Okhla NSIC,Gate No. 3,"NSIC, Okhla Phase-3, Okhla Railway Station, Shambhu Dayal Bagh, Captain Gaur Marg",89.0,metro gate list,77.265183,28.555332
+Greater Kailash,Gate No. 1,"Masjid Moth, DDA Flats, BSES Office",90.0,metro gate list,77.237359,28.541601
+Greater Kailash,Gate No. 2,"Pumposh Enclave, TCIL Building, Greater Kailash Enclave 1",137.0,metro gate list,77.239584,28.542201
+Greater Kailash,Gate No. 3,"CR Park, Greater Kailash Enclave 2, Savitri Cinema Complex",177.0,metro gate list,77.240045,28.541975
+Panchsheel Park,Gate No. 1,PANCHSHEEL PARK S-BLOCK,47.0,metro gate list,77.220098,28.542117
+Panchsheel Park,Gate No. 2,PANCHSHEEL ENCLAVE,97.0,metro gate list,77.221306,28.542866
+Panchsheel Park,Gate No. 3,SOAMI NAGAR (SOUTH),129.0,metro gate list,77.221829,28.542231
+IIT,Gate No. 1,ROSE GARDEN,34.0,metro gate list,77.194162,28.547095
+IIT,Gate No. 2,SDA MARKET,173.0,metro gate list,77.195464,28.546595
+IIT,Gate No. 3,IIT INSTITUTE,178.0,metro gate list,77.1952,28.546142
+RK Puram,Gate No. 1,"ENTRY/EXIT FOR R .K.PURAM SEC. 3, & R K KHANNA TENNIS STATDIUM",137.0,metro gate list,77.184408,28.551621
+RK Puram,Gate No. 2,"ENTRY/EXIT FOR R .K.PURAM SEC. 3, & R K KHANNA TENNIS STATDIUM",88.0,metro gate list,77.184705,28.551248
+RK Puram,Gate No. 3,ENTRY/EXIT FOR DDA SPORTS COMPLEX GROUND,47.0,metro gate list,77.185366,28.550264
+RK Puram,Gate No. 4,ENTRY/EXIT FOR ROSE GARDEN & IIT,180.0,metro gate list,77.186607,28.549771
+RK Puram,Gate No. 5,"ENTRY/EXIT FOR IIT HOSTEL,BER SARAI,CENTRAL SOIL & MATERIAL RESEARCH STATION,INSTITUTE OF SECRITARIAT TRAINING AND MANAGEMENT",219.0,metro gate list,77.186517,28.549068
+Munirka,Gate No. 1,"CPWD COLONY,VIVEKANAND MARG",37.0,metro gate list,77.173648,28.557799
+Munirka,Gate No. 2,"CPWD COLONY, JAIN MANDIR",191.0,metro gate list,77.175313,28.556523
+Munirka,Gate No. 3,"MUNIRKA MARKET, CAPITAL COURT, DDA MARKET, VASANT VIHAR POLICE STATION",130.0,metro gate list,77.174129,28.556649
+Munirka,SUBWAY,"MUNIRKA VILLAGE,MUNIRKA MARKET, CAPITAL COURT, DDA MARKET, VASANT VIHAR POLICE STATION,DTC DEPOT VASANT VIHAR",59.0,metro gate list,77.173447,28.557955
+Vasant Vihar,Gate No. 1,Gurudwara,194.0,metro gate list,77.162749,28.558468
+Vasant Vihar,Gate No. 2,Munirka Marg,232.0,metro gate list,77.163147,28.558374
+Vasant Vihar,Gate No. 3,"Embassy of Togo, Vasant  lok Market",195.0,metro gate list,77.16272,28.558021
+Vasant Vihar,Gate No. 4,Jharkhand Bhawan Embassy of EL Salvador,68.0,metro gate list,77.161244,28.557925
+Shankar Vihar,Gate No. 1,Army Public School,52.0,metro gate list,77.140888,28.560535
+Shankar Vihar,Gate No. 2,Army Residential Area,52.0,metro gate list,77.140889,28.560537
+Palam,GATE NO. 1,MANGLAPURI BUS TERMINAL,102.0,metro gate list,77.083133,28.589978
+Palam,GATE NO. 2,PALAM COLONY,120.0,metro gate list,77.083874,28.588349
+Palam,GATE NO. 3,PALAM VILLAGE,100.0,metro gate list,77.082912,28.588167
+Dashrath Puri,GATE NO. 1,NASIRPUR VILLAGE,41.0,metro gate list,77.082721,28.602667
+Dashrath Puri,GATE NO. 2,SULABH INTERNATIONAL,68.0,metro gate list,77.082401,28.601731
+Dashrath Puri,GATE NO. 3,VIJAY ENCLAVE,72.0,metro gate list,77.082154,28.601788
+Shakurpur,Gate No. 1,"SHAKURPUR DISTRICT PARK, SHAKURPUR COLONY & LAWRENCE ROAD COLONY",5.0,metro gate list,77.1496,28.6858
+ESI Basai Darapur,Gate No. 1,"Rajdhani college,Shivaji college,Basaidarapur,Rajauri garden,Tagore garden EXT.,Director Gen. of Home guards",71.0,metro gate list,77.127078,28.65755
+ESI Basai Darapur,Gate No. 2,"ESI Hospital,Iskon Punjabi bagh,Sudarshan park,Bali nagar,ESI colony,Punjabi bagh club",145.0,metro gate list,77.127483,28.656858
+Naraina Vihar,Gate No. 1,RING ROAD,50.0,metro gate list,77.136406,28.624563
+Naraina Vihar,Gate No. 2,NARAINA VILLAGE,144.0,metro gate list,77.137015,28.622912
+Sarojini Nagar,Gate No. 1,Sarojini Nagar Market,57.0,metro gate list,77.197715,28.5757
+Sarojini Nagar,Gate No. 2,Pilanji Gaon,160.0,metro gate list,77.199828,28.575947
+Trilokpuri Sanjay Lake,Gate No. 1,CHAND CINEMA,264.0,metro gate list,77.310522,28.615242
+Trilokpuri Sanjay Lake,Gate No. 2,CHAND CINEMA,96.0,metro gate list,77.309465,28.612989
+Mandawali - West Vinod Nagar,Gate No. 1,DELHI JAL BOARD,33.0,metro gate list,77.304444,28.625
+Karkarduma Court,Gate No. 1,Garg hospital,125.0,metro gate list,77.2952,28.6546
+Karkarduma Court,Gate No. 2,Towards Karkarduma Court,125.0,metro gate list,77.2952,28.6546
+Jafrabad,Gate No. 1,"Zeenat Mahal School,Jafrabad",45.0,metro gate list,77.274727,28.682673
+Jafrabad,Gate No. 2,"Janta Colony,BSES Office",45.0,metro gate list,77.274727,28.682673
+Maujpur - Babarpur,Gate No. 1,"Mujpur Chowk,Ghonda",14.0,metro gate list,77.279637,28.691963
+Maujpur - Babarpur,Gate No. 2,"Vijay Park,Yamuna Vihar",14.0,metro gate list,77.279637,28.691963
+Maujpur - Babarpur,Gate No. 3,"Kabir Nagar ,Kardam Puri",14.0,metro gate list,77.279637,28.691963
+Maujpur - Babarpur,Gate No. 4,"Babarpur, Jyoti Colony, Durgapuri",14.0,metro gate list,77.279637,28.691963
+Maujpur - Babarpur,Gate No. 5,"Babarpur, Jyoti Colony, Durgapuri",14.0,metro gate list,77.279637,28.691963
+Gokulpuri,Gate No. 1,"Ganga vihar, Gokulpuri village",56.0,metro gate list,77.286039,28.70256
+Gokulpuri,Gate No. 2,"Ambedkar College,Dayalpur police station.",56.0,metro gate list,77.286039,28.70256
+Johri Enclave,Gate No. 1,Near Arora Restaurant on Loni Road,17.0,metro gate list,77.290084,28.713157
+Johri Enclave,Gate No. 2,Near Samrat TVS Show room on Loni Road,17.0,metro gate list,77.290084,28.713157
+Shiv Vihar,Gate No. 1,on Loni Road,30.0,metro gate list,77.289425,28.722062
+Shiv Vihar,Gate No. 2,on Loni Road,30.0,metro gate list,77.289425,28.722062
+Shivaji Stadium,Gate No. 1,BABA KHARAK SINGH MARG (Back side),76.0,metro gate list,77.211707,28.628302
+Shivaji Stadium,Gate No. 2,BABA KHARAK SINGH MARG (Main Road Side),76.0,metro gate list,77.211707,28.628302
+Delhi Aerocity,Gate No. 1,Mahipalpur Side,38.0,metro gate list,77.12104,28.548572
+Delhi Aerocity,Gate No. 2,Aerocity Side,42.0,metro gate list,77.121101,28.548585
+Golf Course,Gate No. 1,Arun Vihar Sector 37,26.0,metro gate list,77.345467,28.566948
+Golf Course,Gate No. 2,Noida golf Course,26.0,metro gate list,77.345467,28.566948
+Noida Sec -16,Gate No. 1,RAJNIGANDHA FACTORY,37.0,metro gate list,77.317778,28.578081
+Noida Sec -16,Gate No. 2,WTT,37.0,metro gate list,77.317778,28.578081
+Noida Sec -16,Gate No. 3,HCL,37.0,metro gate list,77.317778,28.578081
+Noida Sec -16,Gate No. 4,DOMINOS,37.0,metro gate list,77.317778,28.578081
+Noida Sec -15,GATE NO-1,INDIAN OIL OFFICE,45.0,metro gate list,77.311169,28.585202
+Noida Sec -15,GATE NO-2,TRAFFIC POLICE AUTHORITY,45.0,metro gate list,77.311169,28.585202
+Noida Sec -15,GATE NO-3,noida sec-2/4/6,45.0,metro gate list,77.311169,28.585202
+Noida Sec -15,GATE NO-4,"nya bans,noida sec-14/15",45.0,metro gate list,77.311169,28.585202
+Indraprastha,Gate No. 1,"Mahatma Gandhi Marg, IP Estate",26.0,metro gate list,77.25,28.6205
+Karol Bagh,Gate No. 1,AJMAK KHAN ROAD,49.0,metro gate list,77.188384,28.644365
+Karol Bagh,Gate No. 2,PUSA ROAD,29.0,metro gate list,77.188129,28.644002
+Karol Bagh,Gate No. 3,PUSA ROAD,44.0,metro gate list,77.188337,28.644318
+Karol Bagh,Gate No. 4,PUSA ROAD,45.0,metro gate list,77.188558,28.644315
+Karol Bagh,Gate No. 5,PUSA ROAD,55.0,metro gate list,77.188974,28.643943
+Karol Bagh,Gate No. 6,PUSA ROAD,16.0,metro gate list,77.188575,28.643938
+Karol Bagh,Gate No. 7,RAENDER NAGAR BLOCK-C,68.0,metro gate list,77.18853,28.643323
+Karol Bagh,Gate No. 8,PUSA ROAD,20.0,metro gate list,77.188592,28.643832
+Tagore Garden,Gate No. 1,"KENDRIYA VIDYALAYA , KHYALA",52.0,metro gate list,77.112236,28.643679
+Tagore Garden,Gate No. 2,GURU GOVIND SINGH HOSPITAL,50.0,metro gate list,77.112944,28.644215
+Tagore Garden,Gate No. 3,"CAMBRIDGE SCHOOL,DDA FLATS",36.0,metro gate list,77.112744,28.643471
+Tagore Garden,Gate No. 4,"J-BLOCK RAJORI GARDEN,GREEN FLATS",52.0,metro gate list,77.113274,28.643757
+Subash Nagar,Gate No. 1,"SBI,TILAK NAGAR",64.0,metro gate list,77.10454,28.64055
+Subash Nagar,Gate No. 2,PACIFIC MALL,26.0,metro gate list,77.10498,28.64061
+Subash Nagar,Gate No. 3,MEENAKSHI GARDEN,46.0,metro gate list,77.10544,28.64011
+Subash Nagar,Gate No. 4,"POLICE STATION, TILAK NAGAR",55.0,metro gate list,77.10484,28.64007
+Tilak Nagar,Gate No. 1,Central Market,57.0,metro gate list,77.095811,28.636792
+Tilak Nagar,Gate No. 2,Saatmanjila Temple,68.0,metro gate list,77.096411,28.63718
+Tilak Nagar,Gate No. 3,"Ashok Nagar, Fateh Nagar, Jail Road",91.0,metro gate list,77.097263,28.636539
+Tilak Nagar,Gate No. 4,"Prem Nagar, DMRC Parking",50.0,metro gate list,77.096346,28.63612
+Janak Puri East,Gate No. 1,Mahaveer Nagar and Vikas puri,10.0,metro gate list,77.08665,28.633055
+Janak Puri East,Gate No. 2,Amarleela hospital and Bharti college,246.0,metro gate list,77.087084,28.630943
+Janak Puri East,Gate No. 3,"Village nangli jalib and janakpuri B1,B2 Block",31.0,metro gate list,77.086649,28.632849
+Janak Puri West,Gate No. 1,VIKASPURI,59.0,metro gate list,77.077631,28.63013
+Janak Puri West,Gate No. 2,"Shivaji Marg,Najafgarh Road",31.0,metro gate list,77.077657,28.629428
+Janak Puri West,Gate No. 3,"District Center,Auto Licencing office",191.0,metro gate list,77.078899,28.628171
+Dwarka,Gate No. 3,"CRPF QUARTERS,VIPIN GARDEN, NAND VIHAR",243.0,metro gate list,77.022958,28.617075
+Dwarka,Gate No. 4,"CRPF QUARTERS,VIPIN GARDEN, NAND VIHAR",165.0,metro gate list,77.022364,28.616367
+Dwarka,Gate No. 1,NAND VIHAR,152.0,metro gate list,77.022422,28.616257
+Dwarka,Gate No. 2,NAND VIHAR,31.0,metro gate list,77.022916,28.615024
+Dwarka Sector - 14,Gate No. 1,"NATIONAL LAW UNIVERSITY, IP UNIVERSITY",51.0,metro gate list,77.025491,28.602474
+Dwarka Sector - 14,Gate No. 2,BHARAT VIHAR,53.0,metro gate list,77.025474,28.602481
+Dwarka Sector - 10,Gate No. 1,"Welcome Hotel, PNB Corporate Office",12.0,metro gate list,77.057285,28.581176
+Dwarka Sector - 10,Gate No. 2,Dwarka Court,28.0,metro gate list,77.057165,28.581358
+Nangli,Gate No. 1,"ARJUN PARK, INDIRA PARK, ANAND VIHAR, NANGLI SAKRAWATI",17.0,metro gate list,77.010512,28.617264
+Nangli,Gate No. 2,"RANAJI ENCLAVE, SAINIK ENCLAVE",17.0,metro gate list,77.010512,28.617264
+Khan Market,Gate No. 1,"R.S. Junior Modern School, Shahjahan Road",27.0,metro gate list,77.229286,28.602048
+Khan Market,Gate No. 2,"Pandara Road, Golf Link",33.0,metro gate list,77.22917,28.602544
+Khan Market,Gate No. 3,The Ambassador Hotel,9.0,metro gate list,77.22904,28.60226
+Khan Market,Gate No. 4,Lok Nayak Bhawan,129.0,metro gate list,77.227833,28.602464
+Jangpura,Gate No. 1,"ELECTRONIC NIKETAN,SCOPE COMPLEX,SOOCHNA BHAWAN,MTNL BUILDING,JLN STADIUM",141.0,metro gate list,77.239307,28.584468
+Jangpura,Gate No. 2,"JANGPURA EXTENSTION,BHOGAL,NIZAMUDDIN RAILWAY STATION,PANT NAGAR,EROS",12.0,metro gate list,77.239767,28.583294
+Jangpura,Gate No. 3,"ELECTRONIC NIKETAN,SCOPE COMPLEX,SOOCHNA BHAWAN,MTNL BUILDING,JLN STADIUM",168.0,metro gate list,77.238326,28.584183
+Kailash Colony,Gate No. 1,BESIDE CAFÉ COFFEE DAY,28.0,metro gate list,77.242006,28.555076
+Kailash Colony,Gate No. 2,BESIDE LAL PATH LAB,15.0,metro gate list,77.24198,28.555467
+Govind Puri,Gate No. 2,MASJID,30.0,metro gate list,77.263972,28.544507
+Sarita Vihar,Gate No. 1,Vodafone Office,166.0,metro gate list,77.288951,28.527227
+Sarita Vihar,Gate No. 2,Sarita Vihar Residential Area,166.0,metro gate list,77.288951,28.527227
+Mohan Estate,Gate No. 1,Haldiram,10.0,metro gate list,77.2946,28.519644
+Mohan Estate,Gate No. 2,DMRC Staff Qtr,10.0,metro gate list,77.2946,28.519644
+Sarai,Gate No. 1,Vatika towers,15.0,metro gate list,77.304859,28.478064
+Sarai,Gate No. 2,L&T,15.0,metro gate list,77.304859,28.478064
+Sarai,Gate No. 3,Near Crown building at delhi to faridabad highway.,15.0,metro gate list,77.304859,28.478064
+Old Faridabad,Gate No. 1,SECTOR 16 FARIDABAD,110.0,metro gate list,77.311298,28.409859
+Old Faridabad,Gate No. 2,MAIN MATHURA ROAD,80.0,metro gate list,77.311221,28.411553
+Old Faridabad,Gate No. 3,EF3 MALL,141.0,metro gate list,77.310596,28.4098
+Hauz Khas,Gate No. 3,SHRI KRISHNA CHAITANYA MAHAPRABHU PARG,211.0,metro gate list,77.20715,28.545198
+Hauz Khas,Gate No. 1,OUTER RING ROAD TOWARDS IIT,54.0,metro gate list,77.206134,28.543459
+Hauz Khas,Gate No. 2,LAXMAN PUBLIC SCHOOL,102.0,metro gate list,77.205811,28.543855
+Hauz Khas,Gate No. 4,KALU SARAI,274.0,metro gate list,77.203877,28.543335
+Qutab Minar,Gate No. 1,ANUVART MARG,53.0,metro gate list,77.185837,28.513189
+Qutab Minar,Gate No. 2,ANUVART MARG,53.0,metro gate list,77.185837,28.513189
+Arjan Garh,Gate No. 1,MEHRAULI GURUGRAM ROAD AYA- NAGAR,49.0,metro gate list,77.125682,28.48041
+Arjan Garh,Gate No. 2,GURUGRAM MEHRAULI ROAD INDIAN METROLOGICAL DEPARTMENT,27.0,metro gate list,77.126084,28.480969
+MG Road,Gate No. 1,DT CITY CENTRE MALL,63.0,metro gate list,77.080002,28.479255
+MG Road,Gate No. 2,MGF METROPOLITON MALL,47.0,metro gate list,77.080286,28.480071
+IFFCO Chowk,Gate No. 1,BUS STAND TOWARDS M.G. ROAD,30.0,metro gate list,77.072745,28.4723
+IFFCO Chowk,Gate No. 2,IFFCO TOWER,55.0,metro gate list,77.072303,28.471676
+IFFCO Chowk,Gate No. 3,UMKAL HOSPITAL,26.0,metro gate list,77.072746,28.472047
+Hindon River,Gate No. 1,HINDON VIHAR/NANDGRAM,23.0,metro gate list,77.40645,28.673312
+Hindon River,Gate No. 2,SAI UPVAN TEMPLE/HINDON GHAT,90.0,metro gate list,77.40632,28.67272
+Shahdara,Gate No. 1,WEST END (FACING GT ROAD),16.0,metro gate list,77.28998,28.673317
+Shastri Park,Gate No. 1,GT ROAD,20.0,metro gate list,77.2503,28.6683
+Shastri Park,Gate No. 2,G T ROAD,20.0,metro gate list,77.2503,28.6683
+Tis Hazari,Gate No. 1,"St. Stephen Hospital , Tis Hazari Court, Sadar bazar, Dept. of animal Husbandary",34.0,metro gate list,77.216389,28.667222
+Tis Hazari,Gate No. 2,"Metro parking, Lt. Governor Secretariat, Aruna Asaf Ali Hospital, RajPur Road, St. Stephen Hospital , Tis Hazari Court, Sadar bazar",34.0,metro gate list,77.216389,28.667222
+Tis Hazari,Gate No. 3,"Metro parking, Lt. Governor Secretariat, Aruna Asaf Ali Hospital, RajPur Road, Boulevered Road",34.0,metro gate list,77.216389,28.667222
+Pul Bangash,Gate No. 1,ROSHAN ARA ROAD,73.0,metro gate list,77.206667,28.666389
+Pratap Nagar,Gate No. 1,KISHANGANJ RAILWAY,13.0,metro gate list,77.1989,28.6666
+Pratap Nagar,Gate No. 2,SABZI MANDI RAILWAY,13.0,metro gate list,77.1989,28.6666
+Kanhaiya Nagar,Gate No. 1,TOTA RAM BAZAAR,34.0,metro gate list,77.164444,28.6825
+Kanhaiya Nagar,Gate No. 2,TRI NAGAR,52.0,metro gate list,77.164444,28.682778
+Kanhaiya Nagar,Gate No. 3,JJ COLONY,46.0,metro gate list,77.165,28.682778
+Kanhaiya Nagar,Gate No. 4,MDC COMPLEX,41.0,metro gate list,77.164722,28.682778
+Keshav Puram,Gate No. 1,TOWARDS DISPENSARY,30.0,metro gate list,77.161475,28.688878
+Keshav Puram,Gate No. 2,CHOTU RAM DHARMSHALA,29.0,metro gate list,77.161474,28.688916
+Rohini East,Gate No. 1,SEC.7 & 8 ROHINI,83.0,metro gate list,77.126121,28.707275
+Rohini East,Gate No. 2,SEC.7 & 8 ROHINI,58.0,metro gate list,77.125945,28.707457
+Rohini East,Gate No. 3,"SEC.9, ROHINI COURT , FIRE STATION",41.0,metro gate list,77.126132,28.707816
+Rohini West,Gate No. 1,SEC-6  ROHINI,41.0,metro gate list,77.115384,28.714819
+Rohini West,Gate No. 2,BR AMBEDKAR Hospital,56.0,metro gate list,77.115494,28.71455
+Rohini West,Gate No.3,Unity Mall,20.0,metro gate list,77.11555,28.714964
+Rithala,Gate No. 1,towards SEC-5  ROHINI,16.0,metro gate list,77.1073,28.7209
+Rithala,Gate No. 2,towards SEC-24  ROHINI,39.0,metro gate list,77.1074,28.7211
+Rithala,Gate No.3,towards SEC-11  ROHINI,63.0,metro gate list,77.1075,28.7213
+Paschim Vihar (East),Gate No. 1,Bharti Vidyapeeth College,55.0,metro gate list,77.112716,28.677044
+Paschim Vihar (East),Gate No. 2,Ordinance Depot,32.0,metro gate list,77.11245,28.677608
+Noida Sector 142,Entrance A,,10.0,open map (OpenStreetMap),77.412618,28.498924
+Noida Sector 142,Entrance B,,58.0,open map (OpenStreetMap),77.412393,28.499499
+NSEZ,Gate No. 1,,41.0,open map (OpenStreetMap),77.394642,28.532504
+Noida Sector 51,Entrance A,,68.0,open map (OpenStreetMap),77.376028,28.585346
+Noida Sector 51,Entrance B,,60.0,open map (OpenStreetMap),77.37584,28.585897
+Dhansa Bus Stand,Gate No. 1,,185.0,open map (OpenStreetMap),76.976647,28.611741
+Dhansa Bus Stand,Gate No. 2,,103.0,open map (OpenStreetMap),76.97751,28.61167
+Dhansa Bus Stand,Gate No. 3,,31.0,open map (OpenStreetMap),76.978589,28.611637
+Najafgarh,Gate No. 1,,36.0,open map (OpenStreetMap),76.986287,28.612993
+Najafgarh,Gate No. 2,,97.0,open map (OpenStreetMap),76.986362,28.612442
+Najafgarh,Gate No. 3,,159.0,open map (OpenStreetMap),76.987504,28.612395
+Noida Electronic City,Entrance A,,188.0,open map (OpenStreetMap),77.374236,28.627238
+Noida Electronic City,Entrance B,,140.0,open map (OpenStreetMap),77.374595,28.627553
+Noida Sec-62,Entrance A,,87.0,open map (OpenStreetMap),77.373356,28.617745
+Noida Sec-62,Entrance B,,38.0,open map (OpenStreetMap),77.374,28.616958
+Noida Sec-62,Entrance C,,47.0,open map (OpenStreetMap),77.373984,28.61726
+Noida Sec-62,Entrance D,,31.0,open map (OpenStreetMap),77.37334,28.617137
+Noida Sec-52,Entrance A,,64.0,open map (OpenStreetMap),77.372637,28.587414
+Noida Sec-52,Entrance B,,64.0,open map (OpenStreetMap),77.372562,28.586293
+Noida Sec-52,Entrance C,,92.0,open map (OpenStreetMap),77.37349,28.587357
+Noida Sec-34,Entrance A,,37.0,open map (OpenStreetMap),77.36385,28.580061
+Noida Sec-34,Entrance B,,45.0,open map (OpenStreetMap),77.363518,28.57982
+Shaheed Sthal (New Bus Adda),Entrance A,,41.0,open map (OpenStreetMap),77.416363,28.670403
+Shaheed Sthal (New Bus Adda),Entrance B,,27.0,open map (OpenStreetMap),77.416309,28.670162
+Mayur Vihar Pocket 1,Entrance A,,207.0,open map (OpenStreetMap),77.298024,28.605486
+Mayur Vihar Pocket 1,Entrance B,,169.0,open map (OpenStreetMap),77.297729,28.605708
+Mayur Vihar Pocket 1,Entrance C,,161.0,open map (OpenStreetMap),77.297519,28.605599
+Sarai Kale Khan - Nizamuddin,Gate No. 1,,46.0,open map (OpenStreetMap),77.257356,28.588347
+Sarai Kale Khan - Nizamuddin,Gate No. 2,,55.0,open map (OpenStreetMap),77.256707,28.588869
+Sarai Kale Khan - Nizamuddin,Gate No. 2,,42.0,open map (OpenStreetMap),77.256964,28.58903
+Sarai Kale Khan - Nizamuddin,Gate No. 3,,100.0,open map (OpenStreetMap),77.256798,28.589557
+Sarai Kale Khan - Nizamuddin,Entrance A,,145.0,open map (OpenStreetMap),77.257345,28.590056
+Sarai Kale Khan - Nizamuddin,Entrance B,,43.0,open map (OpenStreetMap),77.257367,28.589119
+Ashram,Gate No. 1,,108.0,open map (OpenStreetMap),77.257496,28.572344
+Ashram,Gate No. 2,,91.0,open map (OpenStreetMap),77.258794,28.57323
+Ashram,Gate No. 3,,24.0,open map (OpenStreetMap),77.258837,28.572443
+Ashram,Entrance A,,40.0,open map (OpenStreetMap),77.258949,28.572613
+Vinobapuri,Gate No. 1,,87.0,open map (OpenStreetMap),77.248553,28.565862
+Vinobapuri,Gate No. 2,,143.0,open map (OpenStreetMap),77.250811,28.565979
+Vinobapuri,Entrance A,,51.0,open map (OpenStreetMap),77.248923,28.565932
+East Azad Nagar,Gate No. 1,,32.0,open map (OpenStreetMap),77.284334,28.665216
+East Azad Nagar,Gate No. 2,,32.0,open map (OpenStreetMap),77.28465,28.665329
+Krishna Nagar,Entrance A,,81.0,open map (OpenStreetMap),77.289886,28.658447
+IP Extension,Entrance A,,27.0,open map (OpenStreetMap),77.310646,28.631499
+IP Extension,Entrance B,,44.0,open map (OpenStreetMap),77.310523,28.631815
+IP Extension,Entrance C,,69.0,open map (OpenStreetMap),77.311097,28.632196
+IP Extension,Entrance D,,97.0,open map (OpenStreetMap),77.310979,28.632474
+East Vinod Nagar - Mayur Vihar-II,Gate No. 1,,30.0,open map (OpenStreetMap),77.305437,28.619817
+East Vinod Nagar - Mayur Vihar-II,Entrance A,,93.0,open map (OpenStreetMap),77.304713,28.620382
+South Extension,Entrance A,,57.0,open map (OpenStreetMap),77.220363,28.568415
+South Extension,Entrance B,,19.0,open map (OpenStreetMap),77.219918,28.568453
+South Extension,Entrance C,,55.0,open map (OpenStreetMap),77.220288,28.568877
+South Extension,Entrance D,,78.0,open map (OpenStreetMap),77.220266,28.569183
+South Extension,Entrance E,,100.0,open map (OpenStreetMap),77.218872,28.568933
+Bhikaji Cama Place,Gate No. 1,,96.0,open map (OpenStreetMap),77.186884,28.570248
+Bhikaji Cama Place,Gate No. 2,,105.0,open map (OpenStreetMap),77.188906,28.569984
+Bhikaji Cama Place,Gate No. 3,,138.0,open map (OpenStreetMap),77.188804,28.569277
+Sir Vishweshwaraiah Moti Bagh,Entrance A,,70.0,open map (OpenStreetMap),77.1752,28.578973
+Sir Vishweshwaraiah Moti Bagh,Entrance B,,44.0,open map (OpenStreetMap),77.175361,28.57877
+Sir Vishweshwaraiah Moti Bagh,Entrance C,,53.0,open map (OpenStreetMap),77.175742,28.578049
+Sir Vishweshwaraiah Moti Bagh,Entrance D,,82.0,open map (OpenStreetMap),77.17586,28.5778
+Sir Vishweshwaraiah Moti Bagh,Entrance E,,122.0,open map (OpenStreetMap),77.176836,28.578059
+Dabri Mor - Janakpuri South,Gate No. 1,,64.0,open map (OpenStreetMap),77.084852,28.615451
+Dabri Mor - Janakpuri South,Gate No. 2,,135.0,open map (OpenStreetMap),77.085271,28.617118
+Dabri Mor - Janakpuri South,Gate No. 3,,213.0,open map (OpenStreetMap),77.084992,28.614001
+Sadar Bazar Contonment,Entrance A,,36.0,open map (OpenStreetMap),77.111562,28.576876
+Sadar Bazar Contonment,Entrance B,,70.0,open map (OpenStreetMap),77.111932,28.576806
+Sadar Bazar Contonment,Entrance C,,55.0,open map (OpenStreetMap),77.111776,28.576839
+Sadar Bazar Contonment,Entrance D,,43.0,open map (OpenStreetMap),77.111739,28.577046
+Terminal 1- IGI Airport,Gate No. 1,,110.0,open map (OpenStreetMap),77.12272,28.56622
+Terminal 1- IGI Airport,Gate No. 2,,164.0,open map (OpenStreetMap),77.122666,28.563817
+Terminal 1- IGI Airport,Gate No. 3,,54.0,open map (OpenStreetMap),77.121883,28.565084
+Terminal 1- IGI Airport,Entrance A,,169.0,open map (OpenStreetMap),77.120665,28.56524
+Terminal 1- IGI Airport,Entrance B,,210.0,open map (OpenStreetMap),77.121073,28.563779
+Chirag Delhi,Gate No. 1,,35.0,open map (OpenStreetMap),77.229338,28.541543
+Chirag Delhi,Gate No. 2,,113.0,open map (OpenStreetMap),77.230169,28.541977
+Chirag Delhi,Gate No. 3,,367.0,open map (OpenStreetMap),77.233114,28.541609
+Chirag Delhi,Gate No. 4,,335.0,open map (OpenStreetMap),77.232803,28.54102
+Chirag Delhi,Gate No. 5,,246.0,open map (OpenStreetMap),77.231827,28.540709
+Nehru Enclave,Entrance A,,55.0,open map (OpenStreetMap),77.25168,28.546034
+Nehru Enclave,Entrance B,,98.0,open map (OpenStreetMap),77.252077,28.546218
+Nehru Enclave,Entrance C,,142.0,open map (OpenStreetMap),77.249905,28.546491
+Nehru Enclave,Entrance D,,150.0,open map (OpenStreetMap),77.252013,28.546977
+Nehru Enclave,Entrance E,,112.0,open map (OpenStreetMap),77.251573,28.546797
+Nehru Enclave,Entrance F,,63.0,open map (OpenStreetMap),77.250967,28.545318
+Nehru Enclave,Entrance G,,90.0,open map (OpenStreetMap),77.250398,28.545407
+Nehru Enclave,Entrance H,,102.0,open map (OpenStreetMap),77.250565,28.545106
+Durgabai Deshmukh South Campus,Entrance A,,26.0,open map (OpenStreetMap),77.169782,28.589383
+Durgabai Deshmukh South Campus,Entrance B,,83.0,open map (OpenStreetMap),77.168752,28.589689
+Durgabai Deshmukh South Campus,Entrance C,,57.0,open map (OpenStreetMap),77.169997,28.589081
+Durgabai Deshmukh South Campus,Entrance D,,57.0,open map (OpenStreetMap),77.16894,28.589392
+Delhi Cantt.,Entrance A,,45.0,open map (OpenStreetMap),77.139929,28.608759
+Delhi Cantt.,Entrance B,,45.0,open map (OpenStreetMap),77.14039,28.609047
+Delhi Cantt.,Entrance C,,29.0,open map (OpenStreetMap),77.140203,28.60843
+Delhi Cantt.,Entrance D,,29.0,open map (OpenStreetMap),77.140616,28.608792
+Mayapuri,Entrance A,,80.0,open map (OpenStreetMap),77.129431,28.637771
+Mayapuri,Entrance B,,52.0,open map (OpenStreetMap),77.129275,28.636862
+Mayapuri,Entrance C,,62.0,open map (OpenStreetMap),77.129291,28.637493
+Mayapuri,Entrance D,,32.0,open map (OpenStreetMap),77.129501,28.636904
+Punjabi Bagh West,Gate No. 1,,65.0,open map (OpenStreetMap),77.139124,28.672163
+Punjabi Bagh West,Gate No. 2,,79.0,open map (OpenStreetMap),77.139473,28.673415
+Shalimar Bagh,Gate No. 1,,61.0,open map (OpenStreetMap),77.164637,28.702088
+Shalimar Bagh,Gate No. 2,,56.0,open map (OpenStreetMap),77.165281,28.702319
+Shalimar Bagh,Gate No. 3,,22.0,open map (OpenStreetMap),77.165405,28.701806
+Shalimar Bagh,Gate No. 4,,70.0,open map (OpenStreetMap),77.165882,28.701975
+Shalimar Bagh,Gate No. 5,,155.0,open map (OpenStreetMap),77.166687,28.702272
+Sector 55-56 (Rapid Metro),Entrance A,,30.0,open map (OpenStreetMap),77.104883,28.423203
+Sector 55-56 (Rapid Metro),Entrance B,,37.0,open map (OpenStreetMap),77.105473,28.423203
+Sector 53-54 (Rapid Metro),Entrance A,,82.0,open map (OpenStreetMap),77.100222,28.445751
+Sector 53-54 (Rapid Metro),Entrance B,,28.0,open map (OpenStreetMap),77.100077,28.446426
+Sector 42-43 (Rapid Metro),Entrance A,,61.0,open map (OpenStreetMap),77.096504,28.457807
+Sector 42-43 (Rapid Metro),Entrance B,,64.0,open map (OpenStreetMap),77.097416,28.457014
+Sector 42-43 (Rapid Metro),Entrance C,,50.0,open map (OpenStreetMap),77.097169,28.457835
+Sector 42-43 (Rapid Metro),Entrance D,,66.0,open map (OpenStreetMap),77.096767,28.456854
+Sector 42-43 (Rapid Metro),Entrance E,,36.0,open map (OpenStreetMap),77.09659,28.457467
+Sector 42-43 (Rapid Metro),Entrance F,,33.0,open map (OpenStreetMap),77.097244,28.457571
+Phase-I (Rapid Metro),Entrance A,,51.0,open map (OpenStreetMap),77.093634,28.471657
+Phase-I (Rapid Metro),Entrance B,,39.0,open map (OpenStreetMap),77.094246,28.471695
+Phase-I (Rapid Metro),Entrance C,,104.0,open map (OpenStreetMap),77.093639,28.471106
+Phase-I (Rapid Metro),Entrance D,,101.0,open map (OpenStreetMap),77.09424,28.471092
+Jasola Vihar Shaheen Bagh,Entrance A,,67.0,open map (OpenStreetMap),77.296447,28.546557
+Jasola Vihar Shaheen Bagh,Entrance B,,75.0,open map (OpenStreetMap),77.29605,28.546336
+Jasola Vihar Shaheen Bagh,Entrance C,,80.0,open map (OpenStreetMap),77.297042,28.545346
+Jasola Vihar Shaheen Bagh,Entrance D,,67.0,open map (OpenStreetMap),77.297149,28.545535
+Jasola Vihar Shaheen Bagh,Entrance E,,84.0,open map (OpenStreetMap),77.296844,28.545257
+Lal Quila,Entrance A,,137.0,open map (OpenStreetMap),77.23717,28.658701
+Lal Quila,Entrance B,,102.0,open map (OpenStreetMap),77.236574,28.658494
+Lal Quila,Entrance C,,22.0,open map (OpenStreetMap),77.236521,28.657392
+Lal Quila,Entrance D,,108.0,open map (OpenStreetMap),77.237223,28.658381
+Lal Quila,Entrance E,,96.0,open map (OpenStreetMap),77.23703,28.656799
+Lal Quila,Entrance F,,134.0,open map (OpenStreetMap),77.236451,28.656376
+Jama Masjid,Gate No. 1,,100.0,open map (OpenStreetMap),77.237561,28.649493
+Jama Masjid,Gate No. 2,,50.0,open map (OpenStreetMap),77.237105,28.650614
+Jama Masjid,Gate No. 3,,135.0,open map (OpenStreetMap),77.238178,28.651485
+Jama Masjid,Gate No. 4,,62.0,open map (OpenStreetMap),77.238087,28.650703
+Delhi Gate,Gate No. 1,,165.0,open map (OpenStreetMap),77.240716,28.637733
+Delhi Gate,Gate No. 2,,90.0,open map (OpenStreetMap),77.240061,28.63972
+Delhi Gate,Gate No. 3,,237.0,open map (OpenStreetMap),77.239187,28.640831
+Delhi Gate,Gate No. 4,,72.0,open map (OpenStreetMap),77.241451,28.638948
+Delhi Gate,Gate No. 5,,113.0,open map (OpenStreetMap),77.241434,28.638378
+Dhaula Kuan,Entrance A,,47.0,open map (OpenStreetMap),77.161853,28.592101
+Dhaula Kuan,Entrance B,,43.0,open map (OpenStreetMap),77.161971,28.591884
+Dhaula Kuan,Entrance C,,83.0,open map (OpenStreetMap),77.162352,28.592021
+IGI Airport,Entrance A,,30.0,open map (OpenStreetMap),77.086628,28.556198
+Cyber City (Rapid Metro),Entrance A,,132.0,open map (OpenStreetMap),77.090185,28.497793
+Cyber City (Rapid Metro),Entrance B,,181.0,open map (OpenStreetMap),77.088795,28.496864
+Phase 2 (Rapid Metro),Entrance A,,78.0,open map (OpenStreetMap),77.093232,28.487746
+Phase 2 (Rapid Metro),Entrance B,,133.0,open map (OpenStreetMap),77.092803,28.487171
+Sikanderpur,Entrance A,,47.0,open map (OpenStreetMap),77.094664,28.481032
+Sikanderpur,Entrance B,,35.0,open map (OpenStreetMap),77.094058,28.48056
+Sikanderpur,Entrance C,,25.0,open map (OpenStreetMap),77.09417,28.481051
+Harkesh Nagar Okhla,Entrance A,,30.0,open map (OpenStreetMap),77.275681,28.54307
+Harkesh Nagar Okhla,Entrance B,,148.0,open map (OpenStreetMap),77.274511,28.542787
+Harkesh Nagar Okhla,Entrance C,,85.0,open map (OpenStreetMap),77.275203,28.542811
+Harkesh Nagar Okhla,Entrance D,,129.0,open map (OpenStreetMap),77.274678,28.5429
+Harkesh Nagar Okhla,Entrance E,,58.0,open map (OpenStreetMap),77.27545,28.542915
+Harkesh Nagar Okhla,Entrance F,,64.0,open map (OpenStreetMap),77.2753,28.543202
+Kalkaji Mandir,Gate No. 1,,34.0,open map (OpenStreetMap),77.258981,28.549281
+Kalkaji Mandir,Gate No. 2,,191.0,open map (OpenStreetMap),77.257002,28.550214
+Kalkaji Mandir,Gate No. 3,,281.0,open map (OpenStreetMap),77.25602,28.550214
+Kalkaji Mandir,Gate No. 4,,254.0,open map (OpenStreetMap),77.256235,28.549106
+Kalkaji Mandir,Entrance A,,269.0,open map (OpenStreetMap),77.256052,28.549333
+Nehru Place,Entrance A,,54.0,open map (OpenStreetMap),77.251745,28.551576
+Nehru Place,Entrance B,,30.0,open map (OpenStreetMap),77.251756,28.551298
+Nehru Place,Entrance C,,20.0,open map (OpenStreetMap),77.251428,28.551298
+Lajpat Nagar,Entrance A,,48.0,open map (OpenStreetMap),77.23592,28.57053
+Lajpat Nagar,Entrance B,,56.0,open map (OpenStreetMap),77.236837,28.570267
+Lajpat Nagar,Entrance C,,29.0,open map (OpenStreetMap),77.236623,28.570775
+Lajpat Nagar,Entrance D,,286.0,open map (OpenStreetMap),77.238892,28.569249
+Lajpat Nagar,Entrance E,,87.0,open map (OpenStreetMap),77.236966,28.569993
+Jawahar Lal Nehru Stadium,Entrance A,,274.0,open map (OpenStreetMap),77.233018,28.590608
+Jawahar Lal Nehru Stadium,Entrance B,,239.0,open map (OpenStreetMap),77.233543,28.590381
+Jawahar Lal Nehru Stadium,Entrance C,,86.0,open map (OpenStreetMap),77.233018,28.58861
+Jawahar Lal Nehru Stadium,Entrance D,,85.0,open map (OpenStreetMap),77.233801,28.589001
+Janpath,Entrance A,,224.0,open map (OpenStreetMap),77.217278,28.625058
+Janpath,Entrance B,,281.0,open map (OpenStreetMap),77.219059,28.626579
+Janpath,Entrance C,,188.0,open map (OpenStreetMap),77.219515,28.625731
+ITO,Gate No. 1,,110.0,open map (OpenStreetMap),77.240211,28.62753
+ITO,Gate No. 2,,66.0,open map (OpenStreetMap),77.240517,28.627817
+ITO,Gate No. 3,,145.0,open map (OpenStreetMap),77.241005,28.629503
+ITO,Gate No. 4,,260.0,open map (OpenStreetMap),77.241434,28.63051
+ITO,Gate No. 5,,83.0,open map (OpenStreetMap),77.24189,28.628104
+ITO,Gate No. 6,,107.0,open map (OpenStreetMap),77.24196,28.627666
+ITO,Entrance A,,86.0,open map (OpenStreetMap),77.241601,28.627596
+Dwarka Sector - 8,Gate No. 1,,44.0,open map (OpenStreetMap),77.066892,28.565989
+Dwarka Sector - 8,Gate No. 2,,42.0,open map (OpenStreetMap),77.067166,28.56597
+Dwarka Sector - 9,Gate No. 1,,29.0,open map (OpenStreetMap),77.064967,28.574521
+Dwarka Sector - 9,Gate No. 2,,41.0,open map (OpenStreetMap),77.065192,28.574643
+Dwarka Sector - 11,Gate No. 1,,30.0,open map (OpenStreetMap),77.049013,28.58658
+Dwarka Sector - 11,Gate No. 2,,41.0,open map (OpenStreetMap),77.049179,28.586787
+Dwarka Sector - 12,Gate No. 1,,29.0,open map (OpenStreetMap),77.040285,28.592346
+Dwarka Sector - 12,Gate No. 2,,37.0,open map (OpenStreetMap),77.040462,28.592558
+Dwarka Sector - 13,Gate No. 1,,18.0,open map (OpenStreetMap),77.033021,28.597211
+Dwarka Sector - 13,Gate No. 2,,43.0,open map (OpenStreetMap),77.033166,28.597418
+Dwarka Mor,Gate No. 1,,38.0,open map (OpenStreetMap),77.033166,28.619704
+Dwarka Mor,Gate No. 2,,53.0,open map (OpenStreetMap),77.033327,28.618903
+Nawada,Entrance A,,37.0,open map (OpenStreetMap),77.045134,28.619911
+Nawada,Entrance B,,35.0,open map (OpenStreetMap),77.045,28.620542
+Uttam Nagar West,Entrance A,,32.0,open map (OpenStreetMap),77.055847,28.621432
+Uttam Nagar West,Entrance B,,36.0,open map (OpenStreetMap),77.055659,28.621997
+Uttam Nagar East,Entrance A,,40.0,open map (OpenStreetMap),77.06546,28.625175
+Uttam Nagar East,Entrance B,,69.0,open map (OpenStreetMap),77.064988,28.624285
+Uttam Nagar East,Entrance C,,32.0,open map (OpenStreetMap),77.065208,28.625124
+Rajouri Garden,Entrance A,,60.0,open map (OpenStreetMap),77.123358,28.649107
+Rajouri Garden,Entrance B,,34.0,open map (OpenStreetMap),77.122806,28.648858
+Rajouri Garden,Entrance C,,18.0,open map (OpenStreetMap),77.122597,28.649244
+Ramesh Nagar,Entrance A,,54.0,open map (OpenStreetMap),77.131716,28.652379
+Ramesh Nagar,Entrance B,,26.0,open map (OpenStreetMap),77.131534,28.653033
+Moti Nagar,Entrance A,,60.0,open map (OpenStreetMap),77.14304,28.657825
+Moti Nagar,Entrance B,,45.0,open map (OpenStreetMap),77.142654,28.658216
+Shadipur,Entrance A,,39.0,open map (OpenStreetMap),77.158157,28.651244
+Shadipur,Entrance B,,32.0,open map (OpenStreetMap),77.158533,28.651743
+Shadipur,Entrance C,,20.0,open map (OpenStreetMap),77.158055,28.651612
+Shadipur,Entrance D,,49.0,open map (OpenStreetMap),77.158034,28.651979
+Patel Nagar,Entrance A,,27.0,open map (OpenStreetMap),77.169127,28.644809
+Patel Nagar,Entrance B,,23.0,open map (OpenStreetMap),77.169482,28.64512
+Rajendra Place,Entrance A,,35.0,open map (OpenStreetMap),77.178515,28.642789
+Rajendra Place,Entrance B,,53.0,open map (OpenStreetMap),77.17777,28.642662
+Rajendra Place,Entrance C,,19.0,open map (OpenStreetMap),77.178236,28.642709
+Rajendra Place,Entrance D,,33.0,open map (OpenStreetMap),77.178327,28.642243
+Rajendra Place,Entrance E,,56.0,open map (OpenStreetMap),77.17785,28.642234
+Jhandewalan,Entrance A,,50.0,open map (OpenStreetMap),77.200155,28.643995
+Jhandewalan,Entrance B,,36.0,open map (OpenStreetMap),77.199667,28.644616
+Jhandewalan,Entrance C,,57.0,open map (OpenStreetMap),77.20037,28.644286
+Jhandewalan,Entrance D,,20.0,open map (OpenStreetMap),77.199812,28.644489
+Jhandewalan,Entrance E,,46.0,open map (OpenStreetMap),77.199324,28.644381
+RK Ashram Marg,Entrance A,,33.0,open map (OpenStreetMap),77.208486,28.638962
+RK Ashram Marg,Entrance B,,41.0,open map (OpenStreetMap),77.20817,28.639145
+RK Ashram Marg,Entrance C,,66.0,open map (OpenStreetMap),77.208754,28.639823
+RK Ashram Marg,Entrance D,,36.0,open map (OpenStreetMap),77.208744,28.639536
+RK Ashram Marg,Entrance E,,46.0,open map (OpenStreetMap),77.208411,28.638858
+Barakhamba,Entrance A,,171.0,open map (OpenStreetMap),77.22334,28.630397
+Barakhamba,Entrance B,,173.0,open map (OpenStreetMap),77.223657,28.630793
+Barakhamba,Entrance C,,64.0,open map (OpenStreetMap),77.224263,28.62987
+Barakhamba,Entrance D,,72.0,open map (OpenStreetMap),77.22459,28.630261
+Barakhamba,Entrance E,,90.0,open map (OpenStreetMap),77.225786,28.629573
+Barakhamba,Entrance F,,31.0,open map (OpenStreetMap),77.224563,28.629677
+Mandi House,Entrance A,,123.0,open map (OpenStreetMap),77.233549,28.625434
+Mandi House,Entrance B,,93.0,open map (OpenStreetMap),77.233779,28.625868
+Mandi House,Entrance C,,108.0,open map (OpenStreetMap),77.233769,28.625331
+Mandi House,Entrance D,,64.0,open map (OpenStreetMap),77.23408,28.625915
+Mandi House,Entrance E,,28.0,open map (OpenStreetMap),77.234439,28.62583
+Mandi House,Entrance F,,68.0,open map (OpenStreetMap),77.234348,28.625303
+Akshardham,Entrance A,,48.0,open map (OpenStreetMap),77.279559,28.617999
+Akshardham,Entrance B,,62.0,open map (OpenStreetMap),77.279189,28.618409
+Akshardham,Entrance C,,43.0,open map (OpenStreetMap),77.279474,28.618121
+Mayur Vihar-I,Entrance A,,205.0,open map (OpenStreetMap),77.289301,28.604799
+Mayur Vihar-I,Entrance B,,223.0,open map (OpenStreetMap),77.289151,28.604898
+Mayur Vihar-I,Entrance C,,99.0,open map (OpenStreetMap),77.289923,28.603555
+Mayur Vihar-I,Entrance D,,93.0,open map (OpenStreetMap),77.290154,28.603164
+Mayur Vihar-I,Entrance E,,96.0,open map (OpenStreetMap),77.291892,28.6038
+Mayur Vihar-I,Entrance F,,62.0,open map (OpenStreetMap),77.291565,28.603683
+Mayur Vihar-I,Entrance G,,103.0,open map (OpenStreetMap),77.289918,28.603405
+Noida Sec -18,Entrance A,,52.0,open map (OpenStreetMap),77.325988,28.570384
+Noida Sec -18,Entrance B,,60.0,open map (OpenStreetMap),77.326616,28.570563
+Botanical Garden,Entrance A,,117.0,open map (OpenStreetMap),77.333466,28.564085
+Noida City Centre,Entrance A,,49.0,open map (OpenStreetMap),77.356555,28.574799
+Laxmi Nagar,Entrance A,,64.0,open map (OpenStreetMap),77.277076,28.629908
+Laxmi Nagar,Entrance B,,100.0,open map (OpenStreetMap),77.276942,28.630619
+Laxmi Nagar,Entrance C,,157.0,open map (OpenStreetMap),77.277666,28.63075
+Laxmi Nagar,Entrance D,,135.0,open map (OpenStreetMap),77.277623,28.630454
+Laxmi Nagar,Entrance E,,108.0,open map (OpenStreetMap),77.277253,28.630491
+Laxmi Nagar,Entrance F,,163.0,open map (OpenStreetMap),77.277848,28.630609
+Nirman Vihar,Entrance A,,55.0,open map (OpenStreetMap),77.287021,28.636918
+Nirman Vihar,Entrance B,,24.0,open map (OpenStreetMap),77.287048,28.636513
+Nirman Vihar,Entrance C,,36.0,open map (OpenStreetMap),77.286828,28.636782
+Nirman Vihar,Entrance D,,5.0,open map (OpenStreetMap),77.286823,28.636419
+Nirman Vihar,Entrance E,,51.0,open map (OpenStreetMap),77.286383,28.636198
+Preet Vihar,Entrance A,,19.0,open map (OpenStreetMap),77.2951,28.641193
+Anand Vihar,Gate No. 1,,75.0,open map (OpenStreetMap),77.316273,28.64633
+Anand Vihar,Gate No. 3,,84.0,open map (OpenStreetMap),77.315447,28.647389
+Anand Vihar,Entrance A,,45.0,open map (OpenStreetMap),77.315796,28.647219
+Anand Vihar,Entrance B,,12.0,open map (OpenStreetMap),77.31622,28.647111
+Anand Vihar,Entrance C,,92.0,open map (OpenStreetMap),77.315388,28.64657
+Vaishali,Entrance A,,11.0,open map (OpenStreetMap),77.339684,28.649672
+Huda City Centre,Entrance A,,31.0,open map (OpenStreetMap),77.072434,28.459363
+Huda City Centre,Entrance B,,15.0,open map (OpenStreetMap),77.072734,28.459146
+Gurudronacharya,Entrance A,,47.0,open map (OpenStreetMap),77.102582,28.482352
+Gurudronacharya,Entrance B,,42.0,open map (OpenStreetMap),77.102308,28.481701
+Ghitorni,Gate No. 1,,35.0,open map (OpenStreetMap),77.149284,28.493578
+Ghitorni,Gate No. 2,,23.0,open map (OpenStreetMap),77.148973,28.494017
+Sultanpur,Gate No. 1,,51.0,open map (OpenStreetMap),77.161118,28.498811
+Sultanpur,Gate No. 2,,45.0,open map (OpenStreetMap),77.160909,28.499287
+Chhattarpur,Gate No. 1,,71.0,open map (OpenStreetMap),77.175415,28.507009
+Chhattarpur,Gate No. 2,,43.0,open map (OpenStreetMap),77.174428,28.506528
+Chhattarpur,Gate No. 3,,23.0,open map (OpenStreetMap),77.174803,28.506387
+Saket,Gate No. 1,,108.0,open map (OpenStreetMap),77.203159,28.520646
+Saket,Gate No. 2,,105.0,open map (OpenStreetMap),77.201448,28.520519
+Saket,Gate No. 3,,135.0,open map (OpenStreetMap),77.2031,28.522112
+Saket,Entrance A,,90.0,open map (OpenStreetMap),77.201813,28.520439
+Malviya Nagar,Entrance A,,191.0,open map (OpenStreetMap),77.204431,28.529545
+Malviya Nagar,Entrance B,,11.0,open map (OpenStreetMap),77.205729,28.528173
+Malviya Nagar,Entrance C,,45.0,open map (OpenStreetMap),77.205648,28.527768
+Malviya Nagar,Entrance D,,19.0,open map (OpenStreetMap),77.205418,28.528145
+Malviya Nagar,Entrance E,,191.0,open map (OpenStreetMap),77.204774,28.529728
+Green Park,Entrance A,,6.0,open map (OpenStreetMap),77.206882,28.559906
+Green Park,Entrance B,,35.0,open map (OpenStreetMap),77.207258,28.559803
+Green Park,Entrance C,,209.0,open map (OpenStreetMap),77.206936,28.55797
+Green Park,Entrance D,,171.0,open map (OpenStreetMap),77.206496,28.558356
+Green Park,Entrance E,,131.0,open map (OpenStreetMap),77.206582,28.558709
+AIIMS,Gate No. 1,,143.0,open map (OpenStreetMap),77.208374,28.568048
+AIIMS,Gate No. 2,,30.0,open map (OpenStreetMap),77.2081,28.56678
+AIIMS,Gate No. 3,,33.0,open map (OpenStreetMap),77.207472,28.566865
+AIIMS,Gate No. 4,,240.0,open map (OpenStreetMap),77.207612,28.569018
+Dilli Haat - INA,Gate No. 1,,34.0,open map (OpenStreetMap),77.209023,28.573993
+Dilli Haat - INA,Gate No. 3,,105.0,open map (OpenStreetMap),77.20943,28.575119
+Dilli Haat - INA,Gate No. 4,,144.0,open map (OpenStreetMap),77.207901,28.573781
+Dilli Haat - INA,Gate No. 5,,91.0,open map (OpenStreetMap),77.208974,28.573404
+Dilli Haat - INA,Entrance A,,56.0,open map (OpenStreetMap),77.209731,28.573847
+Dilli Haat - INA,Entrance B,,86.0,open map (OpenStreetMap),77.209752,28.573513
+Dilli Haat - INA,Entrance C,,41.0,open map (OpenStreetMap),77.209704,28.574087
+Dilli Haat - INA,Entrance D,,18.0,open map (OpenStreetMap),77.209135,28.574247
+Jorbagh,Gate No. 1,,176.0,open map (OpenStreetMap),77.212815,28.585652
+Jorbagh,Gate No. 2,,121.0,open map (OpenStreetMap),77.212247,28.586208
+Jorbagh,Gate No. 3,,236.0,open map (OpenStreetMap),77.212177,28.585153
+Jorbagh,Entrance A,,72.0,open map (OpenStreetMap),77.212316,28.58666
+Jorbagh,Entrance B,,196.0,open map (OpenStreetMap),77.212724,28.585464
+Lok Kalyan Marg,Gate No. 1,,85.0,open map (OpenStreetMap),77.211496,28.598035
+Lok Kalyan Marg,Gate No. 2,,23.0,open map (OpenStreetMap),77.210895,28.597249
+Udyog Bhawan,Entrance A,,198.0,open map (OpenStreetMap),77.211125,28.610012
+Udyog Bhawan,Entrance B,,179.0,open map (OpenStreetMap),77.211463,28.610497
+Udyog Bhawan,Entrance C,,201.0,open map (OpenStreetMap),77.211431,28.610177
+Udyog Bhawan,Entrance D,,246.0,open map (OpenStreetMap),77.212418,28.610761
+Udyog Bhawan,Entrance E,,212.0,open map (OpenStreetMap),77.212209,28.611303
+Rajiv Chowk,Gate No. 1,,123.0,open map (OpenStreetMap),77.218754,28.633736
+Rajiv Chowk,Gate No. 2,,126.0,open map (OpenStreetMap),77.219338,28.634018
+Rajiv Chowk,Gate No. 3,,142.0,open map (OpenStreetMap),77.220749,28.633641
+Rajiv Chowk,Gate No. 5,,155.0,open map (OpenStreetMap),77.220213,28.631621
+Rajiv Chowk,Gate No. 6,,148.0,open map (OpenStreetMap),77.219236,28.631593
+Rajiv Chowk,Gate No. 7,,135.0,open map (OpenStreetMap),77.218351,28.632337
+Rajiv Chowk,Gate No. 8,,130.0,open map (OpenStreetMap),77.218244,28.632935
+Rajiv Chowk,Entrance A,,142.0,open map (OpenStreetMap),77.218904,28.634037
+Rajiv Chowk,Entrance B,,149.0,open map (OpenStreetMap),77.221087,28.633039
+Rajiv Chowk,Entrance C,,149.0,open map (OpenStreetMap),77.218089,28.632582
+New Delhi,Gate No. 1,,24.0,open map (OpenStreetMap),77.222106,28.642982
+New Delhi,Gate No. 2,,98.0,open map (OpenStreetMap),77.221736,28.643641
+New Delhi,Gate No. 3,,218.0,open map (OpenStreetMap),77.22341,28.644677
+New Delhi,Gate No. 4,,143.0,open map (OpenStreetMap),77.223625,28.643585
+New Delhi,Entrance A,,163.0,open map (OpenStreetMap),77.223963,28.642554
+New Delhi,Entrance B,,93.0,open map (OpenStreetMap),77.223271,28.642738
+New Delhi,Entrance C,,96.0,open map (OpenStreetMap),77.223249,28.643298
+Chawri Bazar,Gate No. 1,,156.0,open map (OpenStreetMap),77.225851,28.648283
+Chawri Bazar,Entrance A,,58.0,open map (OpenStreetMap),77.226752,28.649314
+Chawri Bazar,Entrance B,,44.0,open map (OpenStreetMap),77.226291,28.649234
+Chandni Chowk,Gate No. 1,,45.0,open map (OpenStreetMap),77.230234,28.658028
+Chandni Chowk,Gate No. 2,,170.0,open map (OpenStreetMap),77.230319,28.659958
+Chandni Chowk,Gate No. 3,,237.0,open map (OpenStreetMap),77.229778,28.660504
+Chandni Chowk,Gate No. 5,,152.0,open map (OpenStreetMap),77.230196,28.657053
+Vidhan Sabha,Gate No. 1,,183.0,open map (OpenStreetMap),77.221951,28.686216
+Vidhan Sabha,Gate No. 2,,13.0,open map (OpenStreetMap),77.221752,28.687825
+Vidhan Sabha,Gate No. 3,,42.0,open map (OpenStreetMap),77.22127,28.688061
+Guru Tegh Bahadur Nagar,Gate No. 1,,11.0,open map (OpenStreetMap),77.205788,28.698592
+Guru Tegh Bahadur Nagar,Gate No. 2,,168.0,open map (OpenStreetMap),77.20744,28.698253
+Guru Tegh Bahadur Nagar,Gate No. 3,,133.0,open map (OpenStreetMap),77.206813,28.69775
+Guru Tegh Bahadur Nagar,Gate No. 4,,102.0,open map (OpenStreetMap),77.204763,28.698197
+Guru Tegh Bahadur Nagar,Gate No. 5,,170.0,open map (OpenStreetMap),77.204313,28.699364
+Model Town,Gate No. 1,,58.0,open map (OpenStreetMap),77.19338,28.703231
+Model Town,Gate No. 2,,39.0,open map (OpenStreetMap),77.194152,28.702907
+Model Town,Gate No. 3,,39.0,open map (OpenStreetMap),77.193992,28.702549
+Model Town,Gate No. 4,,54.0,open map (OpenStreetMap),77.193208,28.702864
+Pitampura,Entrance A,,65.0,open map (OpenStreetMap),77.131925,28.703622
+Pitampura,Entrance B,,53.0,open map (OpenStreetMap),77.131834,28.703321
+Netaji Subash Place,Gate No. 2,,107.0,open map (OpenStreetMap),77.153705,28.693882
+Netaji Subash Place,Entrance A,,214.0,open map (OpenStreetMap),77.152374,28.695689
+Netaji Subash Place,Entrance B,,250.0,open map (OpenStreetMap),77.153286,28.692625
+Inderlok,Entrance A,,138.0,open map (OpenStreetMap),77.169219,28.672591
+Shastri Nagar,Entrance A,,44.0,open map (OpenStreetMap),77.182029,28.66988
+Shastri Nagar,Entrance B,,36.0,open map (OpenStreetMap),77.182045,28.670148
+Kashmere Gate,Entrance A,,78.0,open map (OpenStreetMap),77.228324,28.66723
+Kashmere Gate,Entrance B,,188.0,open map (OpenStreetMap),77.226478,28.668901
+Kashmere Gate,Entrance C,,186.0,open map (OpenStreetMap),77.228088,28.669555
+Kashmere Gate,Entrance D,,148.0,open map (OpenStreetMap),77.226613,28.668379
+Kashmere Gate,Entrance E,,165.0,open map (OpenStreetMap),77.229692,28.667771
+Kashmere Gate,Entrance F,,146.0,open map (OpenStreetMap),77.229499,28.667804
+Kashmere Gate,Entrance G,,104.0,open map (OpenStreetMap),77.229053,28.668049
+Kashmere Gate,Entrance H,,123.0,open map (OpenStreetMap),77.228442,28.66892
+Jhilmil,Entrance A,,20.0,open map (OpenStreetMap),77.312395,28.675829
+Jhilmil,Entrance B,,5.0,open map (OpenStreetMap),77.3124,28.675599

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi public transport dashboard</title>
+<meta name="description" content="Every bus and metro train in Delhi on one clock: speeds, waits, bunching, walking distance, access by hour and last buses, for five winter days in December 2026. Data: Transport Stack, Open Transit Data Delhi.">
+<meta name="theme-color" content="#ffc400">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="lib/maplibre-gl.css?v=202612241522">
+<link rel="stylesheet" href="app.css?v=202612241522">
+</head>
+<body>
+<div id="app">
+  <header id="rail"><div class="rl-top"><span class="rl-title">Delhi public transport dashboard</span></div></header>
+  <main id="stage">
+    <div id="mapbox">
+    <div id="map" role="region" aria-label="Map of Delhi"></div>
+    <div class="m-tl"><div class="q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2"/></svg><input id="q" type="search" placeholder="Place, stop, station, route or road" autocomplete="off" role="combobox" aria-label="Find a place, stop, station, route or road" aria-controls="q-list" aria-expanded="false" aria-autocomplete="list"><ul id="q-list" role="listbox" hidden></ul></div><div id="legend" hidden></div></div>
+    <div class="m-tr"><div id="tools-sec" class="tools"></div><div class="seg" id="light" role="group" aria-label="Light on the map"><button type="button" data-v="auto" data-tip="The map follows the real height of the sun">Auto</button><button type="button" data-v="day" data-tip="Keep the map light">Day</button><button type="button" data-v="night" data-tip="Keep the map dark">Night</button></div></div>
+    <div class="m-br"><button type="button" id="z-in" aria-label="Zoom in" data-tip="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out" data-tip="Zoom out">−</button><button type="button" id="z-home" aria-label="Show all of Delhi" data-tip="Show all of Delhi">⤢</button></div>
+    <div id="maptip" hidden></div>
+    <p id="notice" role="alert" hidden></p>
+    <p id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span>, Overture Maps Foundation</span>, © TomTom</p>
+    </div>
+    <div id="clock" aria-label="Clock"></div>
+  </main>
+  <aside id="card" aria-label="Reading card" tabindex="-1"><div id="card-in"><p class="wait">Opening the map of Delhi.</p></div></aside>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<p id="live" class="vh" aria-live="polite"></p>
+<noscript>This dashboard needs JavaScript.</noscript>
+<script>var MISSING = [];</script>
+<script src="lib/maplibre-gl.js?v=202612241522" onerror="MISSING.push('lib/maplibre-gl.js')"></script>
+<script src="app.js?v=202612241522" onerror="document.getElementById('card-in').innerHTML='&lt;h1 class=fi>The page could not start.&lt;/h1>&lt;p style=margin-top:12px>The file app.js did not load. Check your internet connection, then reload the page.&lt;/p>'"></script>
+</body>
+</html>

@@ -1,0 +1,749 @@
+﻿road,km_both_directions,bus_hours_lost_weekday,bus_hours_lost_per_km,bus_speed_all_day_kmh,bus_speed_5_to_8pm_kmh,most_buses_seen_a_day_one_direction
+Mahatma Gandhi Marg,122.77,1064.4,8.7,18.6,14.5,2230.0
+Outer Ring Road,112.32,621.7,5.5,19.5,15.1,1468.0
+Najafgarh Road,55.24,577.1,10.4,15.3,11.6,1583.0
+Rohtak Road,37.8,491.8,13.0,20.0,16.9,1748.0
+Grand Trunk Road,33.07,316.8,9.6,15.8,12.8,1271.0
+Mehrauli Badarpur Road,23.84,304.4,12.8,14.6,11.4,783.0
+Shri Shivdas Puri Marg,11.58,221.2,19.1,15.0,12.4,1417.0
+Main Bawana Road,27.34,213.3,7.8,18.6,14.8,672.0
+Deshbandhu Gupta Road,8.93,206.6,23.1,11.3,7.6,736.0
+Guru Golwalkar Marg,49.88,186.6,3.7,21.2,18.4,716.0
+Vikas Marg,13.3,171.8,12.9,18.7,14.8,1512.0
+Satguru Ram Singh Marg,15.48,162.3,10.5,15.6,12.0,879.0
+Netaji Subhash Road,4.74,159.1,33.6,10.9,6.2,920.0
+Mathura Road,34.73,157.0,4.5,21.9,17.4,1075.0
+Pankha Road,15.21,145.8,9.6,14.8,12.4,902.0
+Aurobindo Marg,16.6,144.8,8.7,15.9,11.3,904.0
+NH9,12.24,138.9,11.4,19.2,17.6,1751.0
+Wazirabad Road,24.69,129.7,5.3,19.1,14.3,1906.0
+Choudhary Charan Singh Marg,14.38,123.2,8.6,16.4,15.4,1289.0
+Road Number 201,21.5,122.9,5.7,16.7,14.3,790.0
+Main Dhansa Road,34.45,122.9,3.6,20.9,19.1,1251.0
+Shri Maa Anandmai Marg,11.34,115.6,10.2,15.4,8.1,745.0
+Jawaharlal Nehru Marg,4.44,107.7,24.2,11.4,9.0,990.0
+Sardar Patel Marg,10.42,101.0,9.7,15.1,9.8,554.0
+Lala Hardev Sahai Marg,3.43,100.2,29.2,13.0,8.8,2217.0
+Road Number 224,6.84,98.4,14.4,13.5,11.5,795.0
+Bhagwan Mahavir Marg,16.7,97.6,5.8,18.5,15.5,774.0
+Abdul Gaffar Khan Marg,9.63,96.4,10.0,14.8,11.7,484.0
+Swami Dayanand Marg,12.93,92.4,7.1,18.7,13.7,797.0
+Nityanand Marg,2.16,87.1,40.2,9.9,10.2,918.0
+New Rohtak Road,9.77,86.5,8.9,15.1,13.3,927.0
+Lal Bahadur Shastri Marg,5.4,81.9,15.2,11.6,10.0,460.0
+Swarna Jayanti Marg,28.78,81.8,2.8,24.9,22.0,1042.0
+Somnath Sharma Marg,1.96,81.1,41.3,10.7,4.9,1165.0
+Pandit Trilok Chand Sharma Marg,7.8,79.0,10.1,14.1,8.7,415.0
+Najafgarh Bijwasan Road,28.97,74.1,2.6,22.5,20.1,1760.0
+Shivaji Marg,7.78,71.4,9.2,17.2,13.0,776.0
+Bahadur Shah Zafar Marg,3.89,71.3,18.3,11.8,8.5,1084.0
+Pusa Road,4.43,67.7,15.3,15.0,12.1,712.0
+Anuvrat Marg,6.0,66.7,11.1,16.6,10.5,762.0
+Guru Ravidas Marg,11.91,66.1,5.5,13.3,9.9,491.0
+Lala Lajpat Rai Marg,5.47,63.1,11.5,14.1,8.7,410.0
+NH48,10.34,59.4,5.7,24.6,22.5,780.0
+Lala Jagat Narayan Marg,5.17,58.6,11.3,18.2,13.3,1065.0
+Shankar Road,5.26,58.3,11.1,16.7,13.3,576.0
+Main Alipur Road,20.01,56.1,2.8,16.6,13.9,483.0
+Asaf Ali Road,1.33,54.7,41.0,6.8,3.7,810.0
+Dallupura Road,4.6,53.4,11.6,14.1,9.2,658.0
+Shanti Swaroop Tyagi Marg,9.34,52.5,5.6,13.1,10.7,324.0
+Captain Gaur Marg,4.5,51.0,11.3,15.0,8.7,601.0
+Asha Ram Tyagi Marg,7.56,46.6,6.2,14.6,10.6,340.0
+Indira Chowk,2.01,45.6,22.7,15.5,10.2,1343.0
+Cariappa Road,8.49,44.5,5.2,19.3,19.7,606.0
+Old Delhi Gurgaon Road,5.69,42.8,7.5,15.9,13.5,692.0
+Patparganj Road,8.45,42.6,5.0,14.5,11.5,1140.0
+Doctor Girdharilal Goswami Marg,6.45,39.9,6.2,18.9,15.2,552.0
+Vasant Kunj Marg,4.29,39.8,9.3,16.8,11.9,462.0
+Africa Avenue,8.03,39.8,5.0,15.1,11.4,476.0
+Lal Sai Mandir Marg,5.54,39.0,7.0,13.8,11.8,512.0
+Rao Tula Ram Marg,6.6,38.5,5.8,17.3,14.4,486.0
+Indra Prasta Road,1.28,37.3,29.2,9.7,6.4,694.0
+Dwarka Road,9.23,37.1,4.0,24.4,17.8,475.0
+Pragati Marg,6.36,36.8,5.8,17.6,13.7,562.0
+Panchkuian Road,3.5,35.4,10.1,12.1,7.9,614.0
+August Kranti Marg,6.73,35.4,5.3,15.0,10.1,266.0
+Pusta Road,23.35,35.3,1.5,20.9,17.2,881.0
+Lala Lajpat Rai Path,11.97,35.2,2.9,21.6,15.0,527.0
+Eastern Approach Road,7.68,35.1,4.6,23.5,21.0,1090.0
+Ghazipur Road,3.67,34.9,9.5,13.4,10.4,756.0
+Faiz Road,2.3,34.3,14.9,9.2,5.9,529.0
+Road Number 316,7.42,33.0,4.4,17.8,14.7,627.0
+Rani Jhansi Road,6.16,32.7,5.3,19.6,15.5,757.0
+NH44,7.02,32.4,4.6,23.3,17.6,814.0
+Chaudhary Fateh Singh Marg,4.25,32.3,7.6,17.1,15.0,556.0
+Okhla Estate Marg,5.87,32.3,5.5,12.0,6.2,227.0
+Shyama Prasad Mukherji Marg,3.82,31.6,8.3,10.0,7.3,517.0
+Vivekanand Road,1.99,31.4,15.8,11.1,8.5,662.0
+Bawana Road,11.03,31.4,2.8,18.5,17.0,617.0
+New Patparganj Road,3.07,30.6,10.0,18.1,13.1,1062.0
+Lothiyan Road,0.84,29.9,35.7,10.7,7.0,1328.0
+Thana Road,1.44,28.6,19.9,14.6,10.4,1772.0
+Najafgarh Bahadurgarh Road,14.45,27.6,1.9,21.6,19.5,345.0
+Shaheed Jeet Singh Marg,4.23,27.6,6.5,17.6,12.5,318.0
+Shahid Balwan Singh Solanki Marg,2.32,27.5,11.9,14.4,11.2,867.0
+Mangal Pandey Marg,7.18,27.4,3.8,21.4,19.2,837.0
+Guru Tegh Bahadur Marg,4.38,26.6,6.1,15.0,10.4,304.0
+New Dwarka Road,3.25,26.4,8.1,19.0,15.3,749.0
+Lodhi Road,6.6,26.4,4.0,15.7,9.4,369.0
+Vir Banda Bairagi Marg,8.15,26.2,3.2,17.9,13.4,564.0
+Vivekanand Marg,4.59,25.6,5.6,16.6,12.6,515.0
+Saheed Bhagat Singh Marg,6.84,25.2,3.7,16.6,13.6,547.0
+Jahangirpuri Road,3.26,24.1,7.4,11.2,7.2,477.0
+Mangolpuri Road,8.21,23.7,2.9,19.4,17.7,594.0
+Nangloi Road,0.39,23.7,61.1,11.3,9.8,1801.0
+Doctor Sahib Singh Verma Marg,16.14,23.6,1.5,22.4,19.3,345.0
+Old Rohtak Road,8.99,23.5,2.6,16.6,13.0,505.0
+Kotla Road,5.08,23.1,4.5,20.5,18.0,498.0
+Bhishma Pitamah Marg,5.42,23.0,4.2,17.0,13.0,310.0
+Tilak Marg,2.61,22.6,8.7,12.9,8.2,432.0
+S S N Marg,20.55,22.5,1.1,18.6,14.6,114.0
+Narwana Marg,5.83,22.4,3.8,21.4,18.9,1020.0
+India Gate C Hexagaon Road,2.26,22.4,9.9,18.5,12.8,544.0
+Kalindi Kunj Road,9.91,22.1,2.2,13.8,9.4,249.0
+Mandir Marg,6.39,21.7,3.4,17.5,12.5,391.0
+G D Birla Marg,7.69,21.4,2.8,20.0,13.7,292.0
+Sansad Marg,2.81,21.2,7.5,18.0,13.0,615.0
+Mehrauli Gurgaon Road,11.97,20.1,1.7,15.5,9.1,211.0
+G T Karnal Road,22.76,19.4,0.9,30.1,27.3,737.0
+Sikandra Road,1.62,19.4,12.0,14.9,10.8,524.0
+Josip Broz Tito Marg,4.53,19.1,4.2,18.2,11.7,232.0
+Rao Tula Ram Flyover,3.71,18.2,4.9,13.1,8.1,491.0
+Ali Pur Road,1.93,17.7,9.2,18.2,15.6,812.0
+Alipur Road,2.48,17.5,7.1,22.9,20.5,588.0
+Shyam Ji Krishan Verma Marg,4.59,17.2,3.7,16.6,12.1,201.0
+Saheed Major Sanjay Lohchab Marg,10.57,17.1,1.6,23.1,20.9,660.0
+Maharaja Nahar Singh Marg,6.47,17.1,2.6,20.2,17.3,344.0
+Jail Road,7.23,16.7,2.3,21.2,16.0,522.0
+Dev Prakash Shastri Marg,9.42,16.7,1.8,21.9,19.9,412.0
+Mother Teresa Crescent Road,4.28,16.7,3.9,25.2,14.9,923.0
+Doctor KN Katju Marg,7.49,16.6,2.2,20.8,18.7,348.0
+Guru Harikishan Marg,10.77,16.6,1.5,17.2,12.9,288.0
+Road Number 69,2.53,16.5,6.5,17.1,13.5,530.0
+Doctor Ambedker Marg,1.18,16.4,13.9,13.3,7.3,439.0
+Rafi Marg,1.38,16.0,11.7,18.1,10.8,588.0
+Major P Sri Kumar Marg,1.86,15.8,8.5,17.6,14.7,512.0
+I G I Airport T3 Road,20.46,15.7,0.8,35.9,31.7,1014.0
+Shahid Rao Laxmi Chand Marg,18.95,15.7,0.8,29.3,25.7,384.0
+Tamil Sangam Marg,2.41,15.2,6.3,17.6,14.7,398.0
+Deen Bandhu Chhotu Ram Marg,5.18,15.0,2.9,14.1,11.3,166.0
+Shankar Lal & Sarto Devi Marg,2.25,14.9,6.6,15.4,11.6,428.0
+Cove Raman Marg,2.62,14.6,5.6,15.0,11.0,260.0
+Swami Narayan Marg,6.11,14.5,2.4,18.0,14.2,412.0
+Road Number 30,3.92,14.3,3.6,16.3,12.4,161.0
+Road Number 68,5.39,14.1,2.6,17.6,13.8,540.0
+Sant Darshan Singh Marg,7.72,14.1,1.8,14.7,12.3,212.0
+Tronica City Road,10.49,14.1,1.3,21.9,19.4,177.0
+Aradhak Marg,3.44,14.0,4.1,18.1,13.9,404.0
+Geeta Colony Road,14.43,14.0,1.0,23.2,21.6,184.0
+Kasturba Gandhi Marg,3.7,13.7,3.7,17.3,12.4,245.0
+Palam Dabri Marg,4.17,13.6,3.3,14.6,11.4,872.0
+Lala Pannalal Marg,5.43,12.9,2.4,21.8,19.8,555.0
+Barakhamba Road,1.62,12.9,7.9,13.1,8.9,303.0
+Madanpur Dabas Karala Marg,11.55,12.6,1.1,17.3,15.6,433.0
+Major Somnath Sharma Marg,3.15,12.5,4.0,16.8,13.8,444.0
+Sadar Bazar Road,7.0,12.0,1.7,20.6,17.7,344.0
+Basant Kaur Marg,3.25,12.0,3.7,18.6,12.9,258.0
+Shamnath Marg,0.96,11.7,12.2,20.4,17.4,875.0
+Nelson Mandela Marg,7.5,11.6,1.6,21.8,18.3,378.0
+Muni Maya Ram Jain Marg,3.12,11.4,3.6,18.6,13.4,240.0
+Maharaja Agrasen Marg,8.33,11.3,1.4,19.0,14.1,202.0
+Brigadier Hoshiar Singh Road,4.21,11.2,2.7,16.9,11.3,367.0
+Kalka Das Marg,1.75,11.1,6.3,15.0,12.2,466.0
+Indra Chandra Shastri Marg,2.44,11.0,4.5,20.0,15.9,300.0
+Guru Virjanand Marg,5.49,11.0,2.0,17.6,14.2,202.0
+Loni Road,5.55,10.9,2.0,17.0,12.5,248.0
+Khera Khurd Road,9.39,10.8,1.2,17.7,13.8,107.0
+Main Mangalpuri Road,0.78,10.8,13.9,10.3,21.3,427.0
+Park Street,1.15,10.5,9.2,20.3,14.5,647.0
+K C Goel Marg,3.27,10.4,3.2,14.5,8.0,120.0
+Mayur Vihar Road,4.29,10.3,2.4,17.4,16.1,254.0
+Vidya Marg,2.01,10.1,5.0,20.1,16.3,394.0
+Gurjar Samrat Mihir Bhoj Marg,19.01,10.1,0.5,32.1,30.6,544.0
+Tughlaq Road,2.3,10.0,4.4,20.6,14.3,332.0
+Pitampura Road,1.99,9.6,4.8,18.7,17.3,240.0
+Road Number 202,7.98,9.6,1.2,18.3,13.7,266.0
+Shaheed Mangal Pandey Marg,3.1,9.4,3.0,15.4,13.4,191.0
+Firoz Shah Road,2.67,9.4,3.5,18.7,13.7,244.0
+Church Road,8.79,9.4,1.1,24.5,21.6,356.0
+Doctor K S Krishnan Marg,2.03,9.3,4.6,15.9,12.9,239.0
+NH9\;AH1;AH2,0.84,9.1,10.9,19.5,18.1,557.0
+Vande Mataram Marg,11.05,9.1,0.8,22.0,17.3,570.0
+Guru Tegh Bahadur Road,3.36,9.0,2.7,14.6,14.0,247.0
+Road Number 226,5.27,8.8,1.7,18.6,15.5,198.0
+Vedant Desika Mandir Marg,1.24,8.4,6.8,16.5,12.4,310.0
+Ashoka Road,4.13,8.2,2.0,21.8,15.9,674.0
+Khichripur Road,3.48,8.2,2.4,13.0,8.4,468.0
+Road Number B 7,2.39,7.8,3.3,19.2,16.6,316.0
+Pandit Pant Marg,1.74,7.8,4.4,22.6,19.0,810.0
+Baba Kharak Singh Marg,3.35,7.8,2.3,17.5,11.8,353.0
+Maulana Mohammad Ali Marg,3.4,7.7,2.3,16.5,12.8,142.0
+Fourth Avenue,2.33,7.6,3.3,15.1,14.7,339.0
+Narela Road,12.23,7.4,0.6,26.6,24.0,648.0
+Bhagwan Mahaveer Marg,4.68,7.4,1.6,18.9,13.7,130.0
+Lodhi Colony Road,0.74,7.4,10.0,13.8,7.9,367.0
+Humayun Road,1.24,7.2,5.8,17.2,12.1,266.0
+Bhartendu Harish Chandra Marg,4.43,7.2,1.6,16.9,12.3,150.0
+Road Number 210,7.26,7.1,1.0,22.8,18.1,256.0
+Giani Gurumukhi Musaphir Marg,1.87,7.1,3.8,20.5,15.4,281.0
+Subramaniam Bharti Marg,4.94,7.1,1.4,16.7,10.2,266.0
+Ch Balbir Singh Marg,2.99,7.1,2.4,15.4,11.5,121.0
+Aruna Asaf Ali Marg,8.26,6.9,0.8,20.8,17.2,330.0
+Madhu Vihar Road,3.42,6.7,2.0,15.8,11.1,195.0
+Eastern Avenue,1.55,6.7,4.3,15.2,14.6,204.0
+Punjabi Bagh Chowk,0.25,6.6,27.0,15.2,11.2,1758.0
+Road Number 205,16.88,6.6,0.4,19.8,16.9,294.0
+Maharshi Dayanand Marg,1.84,6.6,3.6,15.3,10.7,189.0
+Chemsford Road,1.98,6.4,3.2,5.4,7.5,123.0
+AH1,2.56,6.4,2.5,20.4,12.9,526.0
+Shahjahan Road,1.81,6.4,3.5,22.7,15.2,344.0
+Kair Road,9.32,6.4,0.7,20.3,19.1,298.0
+Deen Dayal Upadhyay Marg,4.32,6.4,1.5,18.0,15.4,101.0
+Mahakavi Goswami Tulsidas Marg,3.56,6.4,1.8,18.1,15.2,194.0
+Shri Balaji Babosa Marg,2.12,6.3,3.0,21.1,18.8,300.0
+Mustafa Kamal Ataturk Road,2.55,6.2,2.4,17.6,11.6,162.0
+Lok Marg,2.13,6.1,2.9,17.5,14.0,314.0
+Maude Road,2.13,6.0,2.8,16.9,11.7,277.0
+Janpath,3.99,5.8,1.5,20.5,13.8,313.0
+Chaudhary Karm Singh Chauhan Marg,15.15,5.5,0.4,25.8,23.7,487.0
+Shri Ram Mandir Marg,1.56,5.5,3.5,27.0,22.3,383.0
+Doctor Zakir Hussain Marg,3.77,5.5,1.4,20.5,15.0,275.0
+Bhai Parmanand Marg,1.1,5.4,4.9,17.4,14.2,305.0
+Hamilton Road,1.58,5.4,3.4,13.9,12.3,408.0
+Sector 8 Road,4.56,5.4,1.2,20.5,18.7,187.0
+Maharshi Raman Marg,2.09,5.4,2.6,20.1,17.3,241.0
+Captain Prithvi Singh Dagar Marg,10.92,5.4,0.5,29.0,27.6,178.0
+Savitri Cinema Road,3.46,5.4,1.5,19.3,14.8,113.0
+Road Number 70,1.89,5.4,2.8,21.3,18.6,486.0
+Singh Sabha Road,1.48,5.3,3.6,19.9,15.9,320.0
+Kamred Som Nivas Sharma Marg,1.41,5.3,3.7,21.3,19.2,816.0
+AH2,0.46,5.3,11.4,17.1,11.3,707.0
+Sri Venkateshwara Mandir Marg,2.3,5.1,2.2,20.6,16.0,409.0
+Okhla Road,1.4,5.0,3.6,11.1,6.7,133.0
+Palla Bakhtawarpur Road,5.53,5.0,0.9,18.7,17.2,132.0
+Dwarka Bharthal Road,10.16,4.9,0.5,32.4,31.0,900.0
+Indermohan Bhardwaj Marg,1.71,4.8,2.8,11.7,8.8,104.0
+Pambri Marg,2.84,4.8,1.7,17.6,12.7,360.0
+Khalifa Deep Chand Marg,0.21,4.8,22.4,9.6,5.7,421.0
+Babu Ram Solanki Marg,0.31,4.7,15.2,4.5,5.8,139.0
+100 Feet Road,4.8,4.6,1.0,15.7,10.8,187.0
+Roshnara Road,2.12,4.6,2.2,16.3,12.6,142.0
+Chaudhary Brahm Prakash Chowk,0.19,4.6,23.6,12.0,10.1,1170.0
+Rotary Number 50,0.44,4.5,10.4,20.1,17.0,1061.0
+Sardar Manohar Singh Marg,1.92,4.5,2.4,15.7,12.0,121.0
+Shahid Balveer Singh Marg,4.0,4.4,1.1,17.3,11.8,110.0
+Mandi Road,15.65,4.4,0.3,19.3,16.7,53.0
+Road Number B 3,3.29,4.3,1.3,26.2,23.9,177.0
+NH24,3.37,4.3,1.3,22.2,19.8,133.0
+Maulana Azad Marg,2.36,4.3,1.8,22.1,14.6,196.0
+Nangloi Saiyyad Road,2.64,4.3,1.6,16.0,12.6,101.0
+Banda Bahadur Road,4.37,4.3,1.0,20.9,17.0,387.0
+Shanti Path,6.6,4.1,0.6,22.6,15.5,93.0
+Kotwati Road,1.5,4.1,2.7,22.1,19.1,306.0
+Rohini Sector 24 Road,4.08,4.1,1.0,25.3,23.0,276.0
+Talkatora Road,0.63,4.0,6.4,22.9,19.5,790.0
+Doctor A.P.J. Abdul Kalam Road,2.15,4.0,1.8,13.9,7.9,164.0
+Red Cross Road,0.96,4.0,4.1,21.4,15.3,774.0
+NH148A,2.82,3.9,1.4,18.5,14.1,530.0
+Guru Govind Singh College Road,1.26,3.9,3.1,18.9,14.6,241.0
+Ramlal Kapoor Marg,1.89,3.9,2.1,18.9,14.7,146.0
+Mukhmelpur Road,7.85,3.9,0.5,19.1,19.2,544.0
+Ashok Vihar Road,2.34,3.8,1.6,16.0,13.3,88.0
+Jhatikra Road,16.84,3.8,0.2,29.8,27.5,251.0
+Chaman Lal Marg,0.16,3.7,22.9,13.1,9.6,756.0
+Road Number B 4,3.24,3.7,1.1,21.0,18.2,282.0
+Holambi Kalan Road,2.23,3.7,1.7,10.5,8.8,104.0
+M M Road,0.19,3.7,19.6,9.4,6.8,780.0
+Halambi khurd Village Road,6.2,3.6,0.6,22.6,20.4,114.0
+Shaheed Major Rajeev Lal Marg,1.87,3.6,1.9,16.4,13.0,179.0
+Shiv Mandir Marg,3.11,3.6,1.1,16.6,13.0,105.0
+NH248BB,4.06,3.5,0.9,33.4,32.4,773.0
+Shri Vinayak Mandir Marg,2.32,3.4,1.5,16.3,11.0,96.0
+Chaudhary Kartar Singh Marg,8.38,3.4,0.4,22.8,20.9,118.0
+Baba Srichand Marg,0.87,3.4,3.9,13.1,12.1,436.0
+Shershah Road,1.27,3.3,2.6,18.9,21.7,122.0
+Bhiku Ram Jain Marg,3.26,3.3,1.0,13.4,11.6,48.0
+Kalidas Marg,1.76,3.3,1.9,16.0,15.4,224.0
+Bahadur Shah Marg,1.76,3.3,1.8,22.7,21.0,214.0
+Jathedhar Harbans Singh Mogol Marg,1.07,3.3,3.0,13.2,11.5,394.0
+Dharma Marg,2.82,3.2,1.1,16.8,11.9,74.0
+Prithviraj Road,3.44,3.2,0.9,22.5,14.4,121.0
+Jawahar Lal Nehru Stadium Marg,1.41,3.2,2.2,19.3,15.7,202.0
+Colonel Kirori Singh Bainsla Marg,1.15,3.1,2.7,15.4,10.3,149.0
+Saheed Captain Samir Bhan Marg,2.53,3.1,1.2,16.4,10.9,167.0
+Baba Lal Dayal Chowk,0.27,3.1,11.7,14.8,10.1,624.0
+Dadri Road,9.98,3.0,0.3,27.2,26.5,59.0
+Sannoth Road,11.02,3.0,0.3,18.9,14.1,345.0
+Munirka Marg,2.74,3.0,1.1,17.6,12.0,97.0
+Teen Murti Marg,1.59,3.0,1.9,16.5,10.5,132.0
+Rammurti Passi Marg,3.33,2.9,0.9,23.0,19.0,132.0
+Max Mueller Marg,1.53,2.9,1.9,17.6,12.9,299.0
+Raja Ram Kohli Marg,2.54,2.9,1.1,12.0,8.9,120.0
+Rotary Number 1,0.3,2.9,9.7,20.3,14.1,1141.0
+Chaudhry Gulab Singh Marg,3.28,2.8,0.9,14.1,7.6,120.0
+Madhav Marg,2.95,2.8,1.0,20.6,17.6,146.0
+Bhagwaan Mahaveer Marg,1.6,2.8,1.7,17.7,14.2,164.0
+Pradeep Bhatia Marg,2.11,2.8,1.3,17.2,13.2,72.0
+Rotary Number 6,0.31,2.7,8.7,17.7,12.3,532.0
+Baba Pappamal Marg,3.41,2.7,0.8,13.1,10.5,54.0
+K Kamraj Marg,1.4,2.7,1.9,33.7,26.2,407.0
+Deendarpur Road,3.35,2.6,0.8,13.8,12.0,55.0
+Main Road Vikashpuri,1.9,2.6,1.4,20.5,15.7,153.0
+Doctor M C Dawar Marg,2.41,2.5,1.1,22.7,20.7,173.0
+Dharmdas Shastri Marg,0.09,2.5,28.9,11.5,10.8,574.0
+Baburam Solanki Marg,0.17,2.5,14.6,11.2,6.9,387.0
+Baba Ramdev Marg,5.54,2.5,0.4,17.3,15.7,126.0
+Sector 19 & 20 Dividing Road,1.83,2.4,1.3,21.6,17.9,146.0
+Jhulelal Mandir Marg,2.16,2.4,1.1,18.8,16.2,123.0
+Marginal Bund Road,4.5,2.4,0.5,17.2,16.4,47.0
+Khera Kalan Road,0.98,2.4,2.5,13.7,12.7,76.0
+Indira Gandhi Airport Road,0.85,2.4,2.8,9.5,8.5,111.0
+Panchsheel Marg,4.04,2.4,0.6,20.7,14.9,142.0
+Shri Mahanth Srinath Marg,6.27,2.3,0.4,27.5,27.6,87.0
+Amar Shaheed Babu Genu Marg,0.96,2.3,2.4,17.1,13.9,154.0
+Benito Juarez Marg,3.12,2.3,0.7,17.7,15.5,97.0
+Sector 16 Main Road,2.13,2.3,1.1,25.2,22.4,104.0
+Thimayya Marg,4.97,2.3,0.5,24.4,22.2,212.0
+Sector 20/21 Road,2.36,2.3,1.0,19.6,17.9,174.0
+Rama Krishna Ashram Marg,1.46,2.3,1.6,21.7,17.1,219.0
+Main Road Goyla Dairy,5.98,2.2,0.4,19.6,18.2,60.0
+Peshwa Road,0.85,2.2,2.6,20.2,16.7,292.0
+Tolstoy Road,2.66,2.1,0.8,14.8,9.5,106.0
+Akbar Road,3.21,2.1,0.7,22.6,15.9,199.0
+Bawana Auchandi Road,1.86,2.1,1.1,17.5,15.5,97.0
+Summit Premawati Sharma Marg,1.37,2.0,1.5,16.4,14.1,115.0
+Ulan Batar Road,1.36,2.0,1.5,30.5,29.0,488.0
+Sector 22 Road,1.35,2.0,1.5,16.7,13.5,136.0
+Swami Jai Prakash Marg,1.48,2.0,1.4,19.7,20.8,90.0
+Bairwa Sant Shiromani Maharshi Balinath Marg,1.82,2.0,1.1,15.8,12.4,83.0
+Rotary Number 3,0.38,2.0,5.2,17.2,9.7,318.0
+Ayyappa Temple Road,0.78,2.0,2.5,16.8,11.6,128.0
+Maharaja Agrsen Vatika Marg,2.67,2.0,0.7,19.1,17.0,98.0
+Budhapur Alipur Road,1.89,1.9,1.0,23.5,14.7,100.0
+Mandawali Road,2.06,1.9,0.9,23.2,19.7,275.0
+Raisina Road,1.64,1.9,1.1,18.9,11.7,208.0
+Road Number 13,4.53,1.9,0.4,9.7,,88.0
+Ram Lakha Chowk,0.17,1.8,10.9,13.2,10.9,1268.0
+Kotla Road Number 2,4.39,1.8,0.4,28.9,27.8,164.0
+Master Somnath Marg,3.11,1.8,0.6,19.5,16.8,116.0
+Mahipalpur Mehrauli Marg,0.17,1.8,10.9,15.4,15.2,397.0
+Professor N D Kapoor Marg,2.23,1.8,0.8,19.8,14.1,104.0
+Kesav Chowk,0.31,1.8,5.8,19.0,17.8,845.0
+M P Road,2.11,1.8,0.8,17.0,14.5,146.0
+Vasundhra Bridge Road,1.85,1.7,0.9,15.5,13.1,98.0
+Ch Jhandu Singh Marg,3.17,1.7,0.5,16.0,14.0,44.0
+Rotary Number 9,0.58,1.7,3.0,24.6,18.8,334.0
+Shahbad Mohamadpur Road,6.18,1.7,0.3,27.2,23.9,90.0
+Main Nala Road,2.04,1.7,0.8,16.4,14.9,56.0
+Poorvi Marg,2.5,1.7,0.7,21.2,18.9,86.0
+Vinay Marg,2.59,1.7,0.6,26.3,22.0,111.0
+Maharishi Valmiki Marg,2.38,1.7,0.7,14.1,13.4,48.0
+Siri Fort Road,2.46,1.6,0.7,23.3,19.3,78.0
+Main Road Prakash Nagar,3.59,1.5,0.4,18.4,18.0,71.0
+IGI Airport Terminal 2 Road,3.66,1.5,0.4,35.7,34.7,886.0
+Exit 1,0.82,1.5,1.8,29.5,20.0,289.0
+Road Number 237,2.31,1.5,0.7,18.9,16.0,100.0
+Gurudwara Rakabganj Road,0.69,1.5,2.2,14.8,11.6,301.0
+Rotary Number 47,0.26,1.5,5.7,21.7,17.9,871.0
+Sector 24 Road,9.2,1.5,0.2,22.8,14.6,82.0
+Rotary Number 34,0.25,1.4,5.8,22.3,14.4,599.0
+Doctor Ambedkar Marg,1.7,1.4,0.9,12.0,6.8,44.0
+Sector 23 Road,7.73,1.4,0.2,19.8,17.9,81.0
+Arihant Marg,4.82,1.4,0.3,18.4,9.7,252.0
+Shri Pardeshwar Dham Mandir Marg,2.24,1.4,0.6,17.8,14.9,195.0
+Krishna Menon Marg,1.09,1.4,1.3,34.7,27.2,304.0
+Road Number 71A,1.25,1.4,1.1,23.8,19.5,113.0
+Shaheed Udham Singh Marg,1.22,1.4,1.1,17.2,14.7,170.0
+Main Bahadurgarh Road,0.98,1.4,1.4,27.1,24.8,308.0
+Chitragupta Road,1.56,1.4,0.9,20.8,17.2,122.0
+Doctor Rajendra Prasad Road,2.07,1.3,0.7,19.2,13.7,159.0
+Geeta Colony Bridge Road,5.39,1.3,0.2,25.7,26.7,146.0
+Rotary Number 49,0.14,1.3,9.3,22.3,19.5,1116.0
+Acharya Nagraj Marg,3.23,1.2,0.4,17.7,16.0,42.0
+Amrapali Marg,0.79,1.2,1.6,26.3,24.3,194.0
+Karanwal Nagar Road,5.57,1.2,0.2,11.2,8.2,43.0
+Raghubir Nagar Road,3.42,1.2,0.3,15.3,12.6,68.0
+South Avenue,0.55,1.2,2.1,18.2,10.8,103.0
+Jor Bagh Road,2.29,1.2,0.5,22.8,18.1,142.0
+Vishwavidyalaya Marg,2.66,1.2,0.4,25.1,26.2,92.0
+Pandit Vishnu Datta Marg,1.47,1.1,0.7,15.8,11.0,74.0
+Noida Toll Bridge Road,8.23,1.1,0.1,33.9,33.3,80.0
+Rajesh Pilot Marg,0.5,1.0,2.1,18.1,12.6,117.0
+Ram Sawroop Vidyarthi Marg,0.49,1.0,2.1,11.0,7.9,371.0
+Kisan Ghat Road,1.22,1.0,0.8,14.2,16.1,74.0
+Janpath Lane,1.21,1.0,0.8,25.5,20.1,126.0
+San Martin Marg,3.76,1.0,0.3,17.4,13.6,36.0
+New Simapuri Main Road,0.31,1.0,3.1,21.0,18.5,281.0
+Jaunti Road,2.46,0.9,0.4,18.6,18.3,141.0
+Shaheed Hawaldar Mukhtar Singh Marg,0.06,0.9,16.4,12.1,9.6,729.0
+Swantantrata Senani Pyarelal Marg,3.97,0.9,0.2,15.3,12.9,47.0
+Britania Road,2.0,0.9,0.4,20.8,17.4,53.0
+Road Number 71,3.44,0.9,0.3,23.9,21.9,64.0
+Saheed Vijendra Singh Gurjar Marg,3.12,0.9,0.3,15.3,12.1,36.0
+Delhi Sachivalay Marg,3.22,0.9,0.3,18.9,21.7,85.0
+Bhagwan Parsuram Marg,3.87,0.9,0.2,23.9,22.3,100.0
+Rotary Number 13,0.18,0.8,4.5,20.4,12.0,331.0
+Maharaja Surajmal Marg,6.43,0.8,0.1,16.7,18.6,30.0
+Tukmirpur Road,2.24,0.8,0.4,10.8,9.8,44.0
+Rotary Number 10,0.13,0.8,6.1,17.9,12.8,408.0
+Ring Road Bypass,4.56,0.8,0.2,27.3,23.6,672.0
+Bhai Vir Singh Marg,1.38,0.8,0.6,26.9,26.2,231.0
+Bhagwan Das Road,2.06,0.8,0.4,28.3,18.7,267.0
+Road Number 235,1.16,0.8,0.6,18.9,17.3,121.0
+Tyagraj Marg,1.45,0.8,0.5,28.0,25.2,103.0
+Paschimi Marg,1.48,0.7,0.5,11.7,7.0,30.0
+Garhi Randala Road,2.29,0.7,0.3,21.8,21.9,55.0
+Cavalry Road,1.56,0.7,0.5,25.5,24.7,52.0
+Rotary Number 52,0.18,0.7,3.8,22.2,18.8,657.0
+Shahid Captain Pruthvising Chouhan Marg,7.28,0.7,0.1,29.0,28.7,154.0
+Masrer Prithvi Nath Marg,0.53,0.7,1.3,12.6,9.9,52.0
+Noida Link Road,5.12,0.7,0.1,22.3,14.7,49.0
+Saiyad Gaon Road,2.41,0.7,0.3,15.8,13.9,74.0
+Baba Gang Nath Marg,2.98,0.7,0.2,18.1,13.5,68.0
+Rotary Number 30,0.28,0.7,2.5,15.9,8.9,132.0
+Main Road New Vikas Nagar,1.07,0.7,0.6,11.9,9.9,36.0
+Hardwari Lal Goyal Marg,0.18,0.7,3.7,24.6,23.0,464.0
+Lampur Road,6.77,0.7,0.1,18.3,,52.0
+Railway Road,1.2,0.7,0.6,18.9,15.7,52.0
+Barapullah Road,2.95,0.7,0.2,20.0,15.0,639.0
+Basheshar Nath Gupt Marg,1.25,0.7,0.5,23.7,19.7,66.0
+Road Number 57 A,0.86,0.7,0.8,17.1,14.5,81.0
+Sector 9 Road,0.96,0.6,0.7,21.3,20.4,69.0
+Bakarwala Road,3.53,0.6,0.2,23.7,21.3,57.0
+Bungalow Road,1.46,0.6,0.4,35.1,,69.0
+Kalka Devi Marg,1.84,0.6,0.3,15.0,,24.0
+Sudhir Bose Marg,1.65,0.6,0.4,13.8,5.9,54.0
+Sultan Pur Dabas Road,6.32,0.6,0.1,30.9,29.4,80.0
+Rotary Number 12,0.53,0.6,1.1,25.7,17.8,157.0
+Bamnauli Village Road,2.53,0.6,0.2,25.5,22.4,66.0
+Main Road Bajitpur,0.92,0.6,0.6,17.3,15.0,65.0
+Sahid Pawan Sahni Chowk,0.15,0.6,3.8,11.4,4.4,177.0
+Lala Banshidhar Gupta Marg,1.42,0.6,0.4,23.0,21.2,50.0
+Chaudhary Meharchand Yadav Marg,4.12,0.6,0.1,27.9,27.6,54.0
+Sri Jagannath Marg,0.57,0.5,1.0,19.3,16.8,128.0
+Rotary Number 27,0.33,0.5,1.7,18.5,13.6,135.0
+Bajitpur Katewara Road,4.12,0.5,0.1,28.9,26.1,62.0
+Maujpur Road,0.2,0.5,2.5,21.7,17.1,230.0
+New Seemapuri Road,2.18,0.5,0.2,13.4,10.2,49.0
+I G Slip Road,0.2,0.5,2.5,27.4,23.8,565.0
+Sanjay Park Road,0.07,0.5,7.4,16.1,14.1,466.0
+Sector 19 Main Road,5.16,0.5,0.1,24.7,24.9,54.0
+Bhavbhuti Marg,1.04,0.5,0.5,16.4,31.9,179.0
+Sarangpur Road,3.24,0.5,0.1,12.6,24.3,23.0
+Bhairon Marg,2.27,0.5,0.2,23.4,10.3,33.0
+Garhi Randala Jaunti Road,6.02,0.5,0.1,25.8,25.1,83.0
+Saharanpur Road,3.78,0.5,0.1,10.6,11.1,46.0
+Outer Khera Khurd Road,1.99,0.5,0.2,22.7,20.5,60.0
+Mohan Garden Road,6.36,0.5,0.1,20.6,18.0,47.0
+Ramdev Chowk,0.06,0.5,7.9,11.2,11.2,384.0
+IGI Airport 1D Road,1.05,0.4,0.4,32.0,25.6,74.0
+Dada Dev Mandir Road,1.81,0.4,0.2,20.7,18.5,136.0
+Sant Lal Gupta Marg,1.37,0.4,0.3,16.0,13.6,54.0
+Palam Colony Main Road,1.23,0.4,0.3,28.9,27.2,439.0
+Old Kakrola Road,1.05,0.4,0.4,16.2,22.7,330.0
+Begampur Main Road,1.05,0.4,0.4,23.2,14.5,82.0
+Shaheed Captain Anuj Nayyar Marg,1.44,0.4,0.3,15.2,13.8,42.0
+Kautilya Marg,2.22,0.4,0.2,18.3,18.8,38.0
+Jai Singh Marg,0.92,0.4,0.5,20.9,16.5,88.0
+Gurgoan Road,1.01,0.4,0.4,35.2,35.4,84.0
+Daulatpur Road,7.05,0.4,0.1,26.6,26.8,60.0
+Khangan Heri Road,12.78,0.4,0.0,20.7,16.4,23.0
+Ghuman Hera Road,2.59,0.4,0.2,20.4,8.0,56.0
+Nishad Raj Marg,1.25,0.4,0.3,13.9,7.1,24.0
+Katewara Road,2.76,0.4,0.1,22.3,21.4,49.0
+Baba Gopal Das Sahib Talib Marg,1.88,0.4,0.2,18.2,15.8,40.0
+Bangla Sahib Road,1.18,0.4,0.3,33.8,26.0,74.0
+Mundela Kala Road,4.43,0.4,0.1,24.5,26.5,169.0
+Rotary Number 51,0.09,0.4,4.1,22.6,14.7,592.0
+Chandpur Kalan Marg,1.12,0.4,0.3,22.9,22.4,111.0
+Bharat Nagar Road,2.31,0.4,0.2,16.2,13.1,30.0
+Airport Road,0.36,0.4,1.0,27.9,23.4,128.0
+Road Number 221,4.55,0.3,0.1,12.3,10.9,28.0
+Road Number 72,1.86,0.3,0.2,36.0,31.3,75.0
+Bhakti Vedant Swami Marg,0.15,0.3,2.1,15.6,13.0,129.0
+NH344M,5.52,0.3,0.1,21.8,,82.0
+Raj Ghat Bypass Road,4.46,0.3,0.1,33.9,32.7,124.0
+Swatantrta Sainani Rao Kishan Lal Marg,5.09,0.3,0.1,25.4,24.3,46.0
+Rotary Number 46,0.07,0.3,4.5,23.9,20.0,542.0
+Salwan School Road,1.25,0.3,0.2,25.4,19.4,70.0
+Samaypur Main Bazar Road,0.51,0.3,0.6,39.5,29.2,84.0
+Pocket A And B Dilshad Garden Road,1.87,0.3,0.1,41.7,41.6,80.0
+PWD Road,1.37,0.3,0.2,12.5,13.4,35.0
+NH709B,0.1,0.3,2.9,20.9,15.6,227.0
+Shri Gangnath Marg,0.21,0.3,1.3,22.4,18.5,89.0
+Udyog Marg,1.07,0.3,0.3,29.4,25.7,47.0
+Gazipur Road,4.52,0.3,0.1,20.1,16.6,23.0
+Main Chhatarpur Road,2.88,0.3,0.1,25.9,24.3,38.0
+Panwala Khurd Road,3.34,0.3,0.1,24.4,22.2,74.0
+Rishabh Vihar Road,1.01,0.3,0.3,42.1,37.8,68.0
+Dharmshila Road,0.61,0.3,0.4,16.7,12.1,69.0
+Rana Park Road,0.53,0.3,0.5,42.0,32.7,84.0
+Jaitpur Pushta Road,4.13,0.3,0.1,17.0,,29.0
+Major Sunil Bakshi Marg,1.17,0.2,0.2,17.7,18.7,32.0
+N V Thadani Marg,0.46,0.2,0.5,27.9,27.5,80.0
+Sultanpur Road,2.15,0.2,0.1,8.7,6.1,23.0
+Rotary Number 11,0.21,0.2,1.1,21.7,17.8,124.0
+Vishwavidhyalaya Marg,0.03,0.2,7.2,23.5,16.9,1120.0
+Sector 13 Road,2.66,0.2,0.1,19.8,,22.0
+Harewali Main Road,3.19,0.2,0.1,27.0,25.6,79.0
+Bhisham Road,1.74,0.2,0.1,14.3,13.4,24.0
+Issapur Village Road,1.68,0.2,0.1,23.1,22.2,70.0
+NE3,2.09,0.2,0.1,35.7,35.4,100.0
+Ch Chhoturam Marg,0.72,0.2,0.3,15.2,,38.0
+Trilok Puri Road,5.06,0.2,0.0,11.4,8.8,36.0
+Kalibari Marg,0.12,0.2,1.5,22.3,21.0,189.0
+Raja Dhirsain Marg,2.05,0.2,0.1,16.0,,37.0
+Sultanpur Main Road,0.55,0.2,0.3,14.3,10.3,63.0
+Khera Dabar Village Road,2.76,0.2,0.1,31.1,31.2,40.0
+Kalindi Kunj Mithapur Road,3.75,0.2,0.0,22.2,14.7,33.0
+Bairagi Road,2.55,0.2,0.1,17.5,11.6,19.0
+Milan Cinema Road,0.78,0.2,0.2,52.1,74.7,44.0
+Anand Parwat Road,0.53,0.2,0.3,17.4,14.6,46.0
+Venkateshwara Marg,0.06,0.2,2.7,17.7,11.0,123.0
+Shaheed E Azam Bhagat Singh Marg,1.61,0.1,0.1,14.9,13.8,26.0
+Njafgarh Dichaon Marg,9.62,0.1,0.0,17.9,16.0,569.0
+Bhagwan Mahavir Swami Marg,0.59,0.1,0.3,42.3,38.2,69.0
+Taharpur Road,4.12,0.1,0.0,18.2,,23.0
+Azad Market Road,0.07,0.1,1.9,7.4,6.8,134.0
+Channdpur Khurd Kalan Road,1.89,0.1,0.1,20.0,19.1,112.0
+Khera Dabar Road,3.18,0.1,0.0,30.6,28.0,39.0
+D 2 Road,0.02,0.1,9.1,16.3,12.2,378.0
+Palam Beach Road,2.82,0.1,0.0,21.2,,29.0
+Master Prithvi Nath Marg,0.54,0.1,0.2,33.6,,34.0
+Rotary Number 33,0.1,0.1,1.2,33.8,27.8,405.0
+Tagore Road,0.75,0.1,0.2,21.1,32.6,180.0
+Kanonda Jaunti Road,4.59,0.1,0.0,19.9,19.6,30.0
+Bharthal Road,0.89,0.1,0.1,28.6,23.9,38.0
+Gadaipur Bundh Road,5.35,0.1,0.0,29.2,30.9,35.0
+Rotary Number 32,0.12,0.1,0.9,41.9,35.1,278.0
+Raota Road,2.63,0.1,0.0,22.4,22.1,36.0
+Main Gate Mori Road,0.37,0.1,0.3,39.0,29.2,109.0
+Safdarjang Road,1.54,0.1,0.1,18.7,16.6,28.0
+Shri Sanatan Dharam Mandir Marg,1.51,0.1,0.1,12.6,,22.0
+Swami Bhoomananda Tirath Marg,5.37,0.1,0.0,19.6,,17.0
+Ghalibpur Village Road,2.21,0.1,0.0,19.1,19.4,35.0
+Shri Venketshwara Mandir Marg,0.01,0.1,14.5,10.2,7.0,254.0
+Libaspur Road,0.18,0.1,0.5,42.0,32.6,84.0
+New Pusa Road,0.02,0.1,4.4,12.3,10.4,136.0
+Bawana Industrial Area Road,1.57,0.1,0.0,27.5,25.6,26.0
+Kanjhawala Link Road,0.84,0.1,0.1,21.2,,25.0
+Pocket I Dilshad Garden Road,0.47,0.1,0.2,15.3,15.6,25.0
+Ashok Vihar Police Station Road,0.11,0.1,0.7,17.1,13.5,126.0
+Hospital Road,2.1,0.1,0.0,26.9,23.7,39.0
+Gani Nath Marg,1.9,0.1,0.0,12.5,3.7,80.0
+Pocket J & K Dilshad Garden Road,1.43,0.1,0.0,14.4,,21.0
+K P Road,0.23,0.1,0.3,24.4,,41.0
+Late Pyaarelal Marg,0.88,0.1,0.1,15.6,13.2,25.0
+Swatantrta Sainani Rao Bodahuram Marg,4.37,0.1,0.0,30.6,,40.0
+D N D Flyover,2.71,0.1,0.0,29.4,31.2,22.0
+Jatkhor Road,2.86,0.1,0.0,24.3,25.1,20.0
+Kabir Das Marg,0.02,0.1,2.7,32.4,28.8,532.0
+Maharshi Valmik Marg,2.65,0.0,0.0,13.6,,21.0
+Madanpur Khadar Extension Road,2.41,0.0,0.0,15.0,,24.0
+Khushk Number 2 Road,0.02,0.0,2.1,17.3,12.6,82.0
+SRP Bismil Marg,0.81,0.0,0.1,15.3,10.6,92.0
+New Custom House Road,1.2,0.0,0.0,64.8,74.1,66.0
+Mori Gate Road,0.32,0.0,0.1,38.8,31.2,205.0
+North Avenue,1.44,0.0,0.0,79.9,71.4,35.0
+PVC Market Road,7.28,0.0,0.0,18.4,,12.0
+Ravindra Singh Marg,1.13,0.0,0.0,13.7,14.3,25.0
+Imtiaz Khan Marg,0.27,0.0,0.1,20.4,10.4,94.0
+Loknayakpuram Road,1.45,0.0,0.0,23.1,,29.0
+Satya Marg,1.54,0.0,0.0,25.5,19.4,79.0
+Shri Jagdischandra Arora Marg,0.02,0.0,1.2,19.1,15.9,122.0
+Jati Road,4.98,0.0,0.0,24.5,22.9,30.0
+NH344P,1.05,0.0,0.0,27.1,,26.0
+Ritahlla Road,5.59,0.0,0.0,21.5,,32.0
+Ganga Mandir Marg,0.53,0.0,0.0,20.2,,20.0
+Radial Road 4,0.2,0.0,0.1,14.2,,25.0
+Sahipur Road,0.5,0.0,0.0,17.3,,24.0
+Canal Road,1.04,0.0,0.0,10.9,,12.0
+Nicholson Road,0.33,0.0,0.0,42.0,26.1,23.0
+Choudhary Harsukh Marg,4.12,0.0,0.0,22.8,,15.0
+Shahabad Daulatpur Road,1.48,0.0,0.0,49.7,,24.0
+Chowdhary Meer Singh Marg,1.43,0.0,0.0,18.6,,48.0
+Shankracharya Chowk,0.06,0.0,0.2,39.0,31.2,158.0
+Raja Ram Marg,0.13,0.0,0.1,19.0,23.6,27.0
+Road Number 236,0.51,0.0,0.0,30.1,,15.0
+Vikram Chandra Chatterjee Marg,0.44,0.0,0.0,18.5,,20.0
+Dwarka Metro Station Road,4.32,0.0,0.0,14.2,14.2,25.0
+Colonel Suredrakumar Marg,0.02,0.0,0.4,25.3,22.4,166.0
+Chandra Shekhar Azad Marg,2.47,0.0,0.0,19.9,,12.0
+Rotary Number 31,0.13,0.0,0.0,23.8,21.2,28.0
+Sardar Balvir Singh Sidhu Marg,2.24,0.0,0.0,17.7,,60.0
+Najafgarh Dichaon Road,9.1,0.0,0.0,26.9,31.6,20.0
+Main Pushta Road,2.01,0.0,0.0,69.4,,53.0
+Sector 29 Road,0.48,0.0,0.0,28.4,,27.0
+Badli Road,0.8,0.0,0.0,,,20.0
+Babupur Road,0.21,0.0,0.0,,,0.0
+Metro Road,1.43,0.0,0.0,,,8.0
+Pushp Bhavan Road,1.95,0.0,0.0,15.6,,12.0
+Radial Road 2,0.21,0.0,0.0,,,9.0
+Radial Road 1,0.19,0.0,0.0,,,20.0
+Radial Road 5,0.2,0.0,0.0,,,0.0
+Swami Shardanand Sarswati Marg,2.97,0.0,0.0,,,0.0
+Jaitpur Kalindi Kunj Road,0.27,0.0,0.0,,,6.0
+Bapdola Mangeshpur Road,0.54,0.0,0.0,,,3.0
+Simon Bolivar Marg,0.01,0.0,0.0,,,11.0
+Sir Ganga Ram Hospital Marg,1.02,0.0,0.0,,,8.0
+Rahim Khan Road,0.2,0.0,0.0,,,77.0
+Raghubarpura Road,0.29,0.0,0.0,,,0.0
+Radial Road 7,0.19,0.0,0.0,,,8.0
+Mazra Dabas Bajitpur Thakran Road,7.36,0.0,0.0,,,0.0
+Mangal Bazar Road,2.01,0.0,0.0,15.4,,18.0
+Mandoli Road,1.5,0.0,0.0,7.3,,6.0
+Mandawali Main Road,0.38,0.0,0.0,,,2.0
+Malik Ram Issar Marg,3.57,0.0,0.0,,,5.0
+Major Sudesh Marg,0.51,0.0,0.0,,,4.0
+Vishal Cinema Road,0.85,0.0,0.0,,,0.0
+Uday Shankar Marg,2.11,0.0,0.0,,,2.0
+Subhash Nagar Road,0.53,0.0,0.0,,,4.0
+Surhera Road,4.61,0.0,0.0,,,15.0
+Suraj Kund Road,0.05,0.0,0.0,,,2.0
+Stadium Road,0.91,0.0,0.0,,,3.0
+Balbir Saxena Marg,0.74,0.0,0.0,,,2.0
+Jharauda Road,2.1,0.0,0.0,,,4.0
+Jati Kalan Tajpur Khurd Road,0.59,0.0,0.0,,,7.0
+Swaroop Nagar Road,3.86,0.0,0.0,,,0.0
+Johripur Road,5.42,0.0,0.0,11.0,,13.0
+Pushta Road,0.52,0.0,0.0,,,4.0
+Qutab Garh Road,0.01,0.0,0.0,,,13.0
+Kakraula Road,7.55,0.0,0.0,13.4,,19.0
+Tilak Nagar Road,2.34,0.0,0.0,,,7.0
+Baba Hari Das Mandir Marg,1.14,0.0,0.0,,,11.0
+Tansen Marg,0.54,0.0,0.0,,,0.0
+Tilak Bridge Colony Road,0.01,0.0,0.0,,,7.0
+Thekedar Surjit Singh Marg,1.81,0.0,0.0,22.1,,13.0
+Ashok Nagar Road,1.69,0.0,0.0,,,13.0
+Aurovindo College Road,0.54,0.0,0.0,,,10.0
+Baba Fateh Singh Marg,1.9,0.0,0.0,,,2.0
+Arya Samaj Road,0.55,0.0,0.0,,,2.0
+Paprawat Road,4.92,0.0,0.0,,,4.0
+Pandara Road,1.72,0.0,0.0,,,1.0
+L Block Road,0.92,0.0,0.0,,,3.0
+Kondli Village Road,2.21,0.0,0.0,28.4,,18.0
+Khudi Ram Bose Marg,1.29,0.0,0.0,,,0.0
+Kela Ghat Marg,0.22,0.0,0.0,,,2.0
+Katewra Jatkhor Link Road,2.69,0.0,0.0,,,0.0
+Kashi Ram Shah Marg,1.91,0.0,0.0,27.6,,7.0
+Fire Station Road,0.01,0.0,0.0,,,0.0
+Kartavya Path,0.95,0.0,0.0,,,1.0
+Karbala Road,0.54,0.0,0.0,,,0.0
+Flying Officer S S Rana Marg,2.3,0.0,0.0,,,0.0
+Road Number 317,0.01,0.0,0.0,,,20.0
+Faridabad Bypass Road,1.31,0.0,0.0,,,3.0
+Rewla Khanpur Road,1.15,0.0,0.0,,,9.0
+Road Number 203,0.95,0.0,0.0,,,9.0
+Guru Nanak Dev Marg,2.3,0.0,0.0,,,2.0
+Rajiv Chowk Road,0.79,0.0,0.0,16.0,,18.0
+I G N O U Road,4.89,0.0,0.0,,,2.0
+ITI Road,1.49,0.0,0.0,,,6.0
+Hareoli Road,0.01,0.0,0.0,,,4.0
+H C Sen Road,0.19,0.0,0.0,,,0.0
+Hansraj Gupta Marg,2.92,0.0,0.0,,,11.0
+Hanuman Mandir Road,0.77,0.0,0.0,,,18.0
+Rajaji Marg,1.31,0.0,0.0,,,0.0
+Gurudwara Road,1.38,0.0,0.0,,,10.0
+Rajan Babu Road,1.69,0.0,0.0,,,0.0
+Radial Road 3,0.18,0.0,0.0,,,0.0
+Radial Road 6,0.2,0.0,0.0,,,0.0
+Polo Road,0.49,0.0,0.0,,,2.0
+Pocket O And P Dilshad Garden Road,1.05,0.0,0.0,,,1.0
+Parade Road,3.04,0.0,0.0,23.2,,16.0
+Sadbhawana Marg,0.86,0.0,0.0,,,0.0
+Durga Marg,1.09,0.0,0.0,,,0.0
+Doctors Road,1.08,0.0,0.0,,,3.0
+Doctor Vashist Kumar Pushkarna Marg,1.52,0.0,0.0,,,4.0
+Dhansa Road,1.02,0.0,0.0,,,6.0
+Dichau Enclave Main Road,0.54,0.0,0.0,,,3.0
+Des Raj Bhatiya Marg,0.01,0.0,0.0,,,25.0
+Dera Bhati Road,6.46,0.0,0.0,21.9,,18.0
+Road Number B 5,2.27,0.0,0.0,,,14.0
+Sant Kirpal Singh Marg,0.85,0.0,0.0,,,5.0
+Sahakarita Marg,2.96,0.0,0.0,,,3.0
+Safdar Hashmi Marg,0.4,0.0,0.0,,,0.0
+Saheed Hawaldar Ved Prakash Verma Marg,5.07,0.0,0.0,26.0,,16.0
+Saint Stephen Road,0.59,0.0,0.0,,,6.0
+Sant Durbal Nath Marg,0.02,0.0,0.0,,,0.0
+Sagarpur Palam Road,5.28,0.0,0.0,,,4.0
+Gubhana Road,1.1,0.0,0.0,,,8.0
+General E Desouza Marg,0.43,0.0,0.0,,,15.0
+General Dsuza Marg,0.54,0.0,0.0,,,15.0
+Rotary Number 48,0.54,0.0,0.0,,,1.0
+S P Sen Verma Marg,0.13,0.0,0.0,,,0.0
+Sabhapur Villege Road,3.13,0.0,0.0,,,6.0
+Deoli Road,2.33,0.0,0.0,,,6.0
+Peer Prem Naath Marg,0.53,0.0,0.0,,,4.0
+Professor Jogender Singh Marg,2.55,0.0,0.0,,,5.0
+Professor Ramnath Vij Marg,1.43,0.0,0.0,,,0.0
+G C Narang Road,0.28,0.0,0.0,,,0.0
+Punjabi Market Road,2.51,0.0,0.0,,,0.0
+Gali Number 11 Sarojini Park,0.9,0.0,0.0,18.9,,8.0
+Prakriti Marg,0.01,0.0,0.0,,,20.0
+Pramod Mahajan Road,1.03,0.0,0.0,,,13.0
+Police Line Marg,0.63,0.0,0.0,,,0.0
+Chhatra Marg,2.31,0.0,0.0,24.3,,3.0
+Chauhan Patti Road,0.72,0.0,0.0,15.6,,35.0
+Chaudhry Fateh Singh Marg,0.48,0.0,0.0,,,4.0
+Kalkaji Main Road,2.19,0.0,0.0,8.5,,9.0
+Old Palam Road,0.98,0.0,0.0,,,9.0
+Noorani Masjid Marg,0.31,0.0,0.0,,,4.0
+Maharaja Ranjeet Singh Marg,3.2,0.0,0.0,,,34.0
+Madanpur Khadar Road,1.67,0.0,0.0,,,3.0
+Lok Kalyan Marg,0.63,0.0,0.0,,,0.0
+Sardar Balbeer Singh Siddhu Marg,0.66,0.0,0.0,,,0.0
+Sarv Dharm Marg,0.82,0.0,0.0,,,0.0
+Chandrawal Road,1.14,0.0,0.0,,,2.0
+Chaudhary Mahendra Singh Marg,3.15,0.0,0.0,,,6.0
+Nangloi Saiyed Road,2.03,0.0,0.0,21.4,,11.0
+Netaji Subash Chandra Bose Marg,0.31,0.0,0.0,,,3.0
+Lala Hans Raj Mahajan Road,1.07,0.0,0.0,,,0.0
+Sector 12 Road,1.24,0.0,0.0,,,3.0
+Sector 11 Road,2.09,0.0,0.0,,,6.0
+Sector 10 Road,1.84,0.0,0.0,16.6,,22.0
+School Road,2.18,0.0,0.0,,,11.0
+Sewa Dham Marg,3.94,0.0,0.0,12.3,,5.0
+Sector 4 Road,0.05,0.0,0.0,,,12.0
+Seeditpur Road,0.89,0.0,0.0,,,0.0
+Sector 6 Road,0.01,0.0,0.0,,,6.0
+Model Town 3 Main Road,0.01,0.0,0.0,,,2.0
+Mirdard Marg,0.43,0.0,0.0,,,2.0
+Dara Shikoh Road,0.9,0.0,0.0,24.6,,3.0
+Dalhousie Road,1.84,0.0,0.0,22.4,,3.0
+Copernicus Marg,2.07,0.0,0.0,,,2.0
+Club Avenue Marg,0.9,0.0,0.0,,,0.0
+Chowkhandi Road,1.04,0.0,0.0,,,0.0
+Choudhary Ganga Baksh Marg,1.57,0.0,0.0,,,4.0
+Main Brijpuri Road,2.41,0.0,0.0,,,9.0
+Maheshwari Seva Sadan Marg,1.08,0.0,0.0,,,5.0
+Mahashay Vasudev Marg,2.44,0.0,0.0,,,4.0
+Maharshi Valmiki Marg,2.06,0.0,0.0,10.7,,6.0
+Maharshi Swami Dayanand Sarswati Marg,2.01,0.0,0.0,21.8,,18.0
+Shaheed Colonel Gurbir Singh Sarna Marg,1.92,0.0,0.0,16.6,,18.0
+Main Road Dilshad Garden I Pocket,0.55,0.0,0.0,14.2,,22.0
+Main Road Ibrahimpur,3.66,0.0,0.0,,,0.0
+Nambardar Salek Tyagi Marg,0.42,0.0,0.0,,,0.0
+Nanakheri Road,1.07,0.0,0.0,,,11.0
+Nangli Ibrahimpur Road,4.04,0.0,0.0,,,0.0
+Shaheed Surya Sen Marg,1.81,0.0,0.0,,,2.0
+Main Surakhpur Road,7.33,0.0,0.0,9.7,,5.0
+Main Road Tigri,2.07,0.0,0.0,,,4.0
+Major Deepak Tyagi Marg,0.01,0.0,0.0,,,12.0
+Major Chaudhary Kishanchand Marg,1.61,0.0,0.0,,,2.0
+Brijpuri Road,1.48,0.0,0.0,,,9.0
+Brahmapuri Road,2.71,0.0,0.0,,,6.0
+Bipin Chandra Pal Marg,3.83,0.0,0.0,31.2,,8.0
+Bhalswa Dairy Marg,4.69,0.0,0.0,,,1.0
+Ch Hukam Chand Marg,1.22,0.0,0.0,,,2.0
+Ch Harbhajan Singh Chandila Marg,0.67,0.0,0.0,,,5.0
+Shankar Market Lane,0.51,0.0,0.0,,,0.0
+Captain Javed Saifi Marg,0.86,0.0,0.0,37.1,,16.0
+Shooting Range Road,3.65,0.0,0.0,,,1.0
+Shri Krishan Lal Nagpal Marg,1.07,0.0,0.0,,,10.0
+Shri Swaran Singh Bhandari Marg,1.1,0.0,0.0,,,10.0
+Archbishop Makarios Marg,1.28,0.0,0.0,,,1.0
+Tajpur Road,1.01,0.0,0.0,,,8.0
+Ahilya Bai Marg,0.01,0.0,0.0,,,4.0
+Aashram Wala Road,2.14,0.0,0.0,,,6.0
+33 Feet Road,2.52,0.0,0.0,,,2.0

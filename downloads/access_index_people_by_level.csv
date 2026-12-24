@@ -1,0 +1,267 @@
+﻿version,hour,score,people_pct
+timetable,05:00 to 06:00,"0, nothing within the walk",34.2
+timetable,05:00 to 06:00,"under 5, very poor",29.0
+timetable,05:00 to 06:00,"5 to 10, poor",18.0
+timetable,05:00 to 06:00,"10 to 15, moderate",10.2
+timetable,05:00 to 06:00,"15 to 20, good",4.6
+timetable,05:00 to 06:00,"20 to 25, very good",2.1
+timetable,05:00 to 06:00,"25 or more, excellent",1.9
+timetable,06:00 to 07:00,"0, nothing within the walk",27.3
+timetable,06:00 to 07:00,"under 5, very poor",24.0
+timetable,06:00 to 07:00,"5 to 10, poor",14.0
+timetable,06:00 to 07:00,"10 to 15, moderate",9.9
+timetable,06:00 to 07:00,"15 to 20, good",8.4
+timetable,06:00 to 07:00,"20 to 25, very good",5.7
+timetable,06:00 to 07:00,"25 or more, excellent",10.8
+timetable,07:00 to 08:00,"0, nothing within the walk",26.4
+timetable,07:00 to 08:00,"under 5, very poor",21.9
+timetable,07:00 to 08:00,"5 to 10, poor",12.7
+timetable,07:00 to 08:00,"10 to 15, moderate",9.3
+timetable,07:00 to 08:00,"15 to 20, good",7.6
+timetable,07:00 to 08:00,"20 to 25, very good",6.4
+timetable,07:00 to 08:00,"25 or more, excellent",15.6
+timetable,08:00 to 09:00,"0, nothing within the walk",26.6
+timetable,08:00 to 09:00,"under 5, very poor",21.0
+timetable,08:00 to 09:00,"5 to 10, poor",12.5
+timetable,08:00 to 09:00,"10 to 15, moderate",8.8
+timetable,08:00 to 09:00,"15 to 20, good",7.2
+timetable,08:00 to 09:00,"20 to 25, very good",6.1
+timetable,08:00 to 09:00,"25 or more, excellent",17.8
+timetable,09:00 to 10:00,"0, nothing within the walk",26.9
+timetable,09:00 to 10:00,"under 5, very poor",22.5
+timetable,09:00 to 10:00,"5 to 10, poor",12.5
+timetable,09:00 to 10:00,"10 to 15, moderate",9.0
+timetable,09:00 to 10:00,"15 to 20, good",7.4
+timetable,09:00 to 10:00,"20 to 25, very good",5.6
+timetable,09:00 to 10:00,"25 or more, excellent",16.0
+timetable,10:00 to 11:00,"0, nothing within the walk",26.8
+timetable,10:00 to 11:00,"under 5, very poor",23.2
+timetable,10:00 to 11:00,"5 to 10, poor",13.1
+timetable,10:00 to 11:00,"10 to 15, moderate",8.5
+timetable,10:00 to 11:00,"15 to 20, good",7.4
+timetable,10:00 to 11:00,"20 to 25, very good",5.6
+timetable,10:00 to 11:00,"25 or more, excellent",15.4
+timetable,11:00 to 12:00,"0, nothing within the walk",26.7
+timetable,11:00 to 12:00,"under 5, very poor",22.5
+timetable,11:00 to 12:00,"5 to 10, poor",13.0
+timetable,11:00 to 12:00,"10 to 15, moderate",9.0
+timetable,11:00 to 12:00,"15 to 20, good",7.6
+timetable,11:00 to 12:00,"20 to 25, very good",5.9
+timetable,11:00 to 12:00,"25 or more, excellent",15.2
+timetable,12:00 to 13:00,"0, nothing within the walk",26.8
+timetable,12:00 to 13:00,"under 5, very poor",21.5
+timetable,12:00 to 13:00,"5 to 10, poor",13.4
+timetable,12:00 to 13:00,"10 to 15, moderate",9.2
+timetable,12:00 to 13:00,"15 to 20, good",7.4
+timetable,12:00 to 13:00,"20 to 25, very good",6.3
+timetable,12:00 to 13:00,"25 or more, excellent",15.3
+timetable,13:00 to 14:00,"0, nothing within the walk",27.2
+timetable,13:00 to 14:00,"under 5, very poor",22.2
+timetable,13:00 to 14:00,"5 to 10, poor",13.2
+timetable,13:00 to 14:00,"10 to 15, moderate",9.3
+timetable,13:00 to 14:00,"15 to 20, good",7.9
+timetable,13:00 to 14:00,"20 to 25, very good",6.2
+timetable,13:00 to 14:00,"25 or more, excellent",13.9
+timetable,14:00 to 15:00,"0, nothing within the walk",27.0
+timetable,14:00 to 15:00,"under 5, very poor",22.5
+timetable,14:00 to 15:00,"5 to 10, poor",13.1
+timetable,14:00 to 15:00,"10 to 15, moderate",9.6
+timetable,14:00 to 15:00,"15 to 20, good",8.1
+timetable,14:00 to 15:00,"20 to 25, very good",6.3
+timetable,14:00 to 15:00,"25 or more, excellent",13.5
+timetable,15:00 to 16:00,"0, nothing within the walk",26.7
+timetable,15:00 to 16:00,"under 5, very poor",21.9
+timetable,15:00 to 16:00,"5 to 10, poor",13.2
+timetable,15:00 to 16:00,"10 to 15, moderate",9.3
+timetable,15:00 to 16:00,"15 to 20, good",7.6
+timetable,15:00 to 16:00,"20 to 25, very good",6.6
+timetable,15:00 to 16:00,"25 or more, excellent",14.7
+timetable,16:00 to 17:00,"0, nothing within the walk",26.4
+timetable,16:00 to 17:00,"under 5, very poor",21.3
+timetable,16:00 to 17:00,"5 to 10, poor",13.2
+timetable,16:00 to 17:00,"10 to 15, moderate",9.1
+timetable,16:00 to 17:00,"15 to 20, good",7.1
+timetable,16:00 to 17:00,"20 to 25, very good",6.3
+timetable,16:00 to 17:00,"25 or more, excellent",16.5
+timetable,17:00 to 18:00,"0, nothing within the walk",26.9
+timetable,17:00 to 18:00,"under 5, very poor",21.8
+timetable,17:00 to 18:00,"5 to 10, poor",12.9
+timetable,17:00 to 18:00,"10 to 15, moderate",8.8
+timetable,17:00 to 18:00,"15 to 20, good",7.3
+timetable,17:00 to 18:00,"20 to 25, very good",5.9
+timetable,17:00 to 18:00,"25 or more, excellent",16.4
+timetable,18:00 to 19:00,"0, nothing within the walk",27.0
+timetable,18:00 to 19:00,"under 5, very poor",23.0
+timetable,18:00 to 19:00,"5 to 10, poor",12.8
+timetable,18:00 to 19:00,"10 to 15, moderate",8.8
+timetable,18:00 to 19:00,"15 to 20, good",7.5
+timetable,18:00 to 19:00,"20 to 25, very good",5.9
+timetable,18:00 to 19:00,"25 or more, excellent",15.0
+timetable,19:00 to 20:00,"0, nothing within the walk",26.8
+timetable,19:00 to 20:00,"under 5, very poor",23.0
+timetable,19:00 to 20:00,"5 to 10, poor",12.6
+timetable,19:00 to 20:00,"10 to 15, moderate",9.2
+timetable,19:00 to 20:00,"15 to 20, good",7.4
+timetable,19:00 to 20:00,"20 to 25, very good",5.7
+timetable,19:00 to 20:00,"25 or more, excellent",15.2
+timetable,20:00 to 21:00,"0, nothing within the walk",26.5
+timetable,20:00 to 21:00,"under 5, very poor",22.2
+timetable,20:00 to 21:00,"5 to 10, poor",12.7
+timetable,20:00 to 21:00,"10 to 15, moderate",9.4
+timetable,20:00 to 21:00,"15 to 20, good",7.5
+timetable,20:00 to 21:00,"20 to 25, very good",6.6
+timetable,20:00 to 21:00,"25 or more, excellent",15.0
+timetable,21:00 to 22:00,"0, nothing within the walk",26.8
+timetable,21:00 to 22:00,"under 5, very poor",22.0
+timetable,21:00 to 22:00,"5 to 10, poor",13.4
+timetable,21:00 to 22:00,"10 to 15, moderate",9.5
+timetable,21:00 to 22:00,"15 to 20, good",7.7
+timetable,21:00 to 22:00,"20 to 25, very good",6.2
+timetable,21:00 to 22:00,"25 or more, excellent",14.2
+timetable,22:00 to 23:00,"0, nothing within the walk",27.9
+timetable,22:00 to 23:00,"under 5, very poor",24.0
+timetable,22:00 to 23:00,"5 to 10, poor",13.9
+timetable,22:00 to 23:00,"10 to 15, moderate",10.4
+timetable,22:00 to 23:00,"15 to 20, good",7.9
+timetable,22:00 to 23:00,"20 to 25, very good",5.8
+timetable,22:00 to 23:00,"25 or more, excellent",10.2
+timetable,23:00 to 00:00,"0, nothing within the walk",31.3
+timetable,23:00 to 00:00,"under 5, very poor",27.1
+timetable,23:00 to 00:00,"5 to 10, poor",17.2
+timetable,23:00 to 00:00,"10 to 15, moderate",10.9
+timetable,23:00 to 00:00,"15 to 20, good",6.2
+timetable,23:00 to 00:00,"20 to 25, very good",3.5
+timetable,23:00 to 00:00,"25 or more, excellent",3.6
+real waits,05:00 to 06:00,"0, nothing within the walk",34.2
+real waits,05:00 to 06:00,"under 5, very poor",35.2
+real waits,05:00 to 06:00,"5 to 10, poor",18.6
+real waits,05:00 to 06:00,"10 to 15, moderate",7.9
+real waits,05:00 to 06:00,"15 to 20, good",2.5
+real waits,05:00 to 06:00,"20 to 25, very good",1.2
+real waits,05:00 to 06:00,"25 or more, excellent",0.5
+real waits,06:00 to 07:00,"0, nothing within the walk",27.3
+real waits,06:00 to 07:00,"under 5, very poor",29.5
+real waits,06:00 to 07:00,"5 to 10, poor",14.5
+real waits,06:00 to 07:00,"10 to 15, moderate",11.8
+real waits,06:00 to 07:00,"15 to 20, good",7.5
+real waits,06:00 to 07:00,"20 to 25, very good",4.0
+real waits,06:00 to 07:00,"25 or more, excellent",5.4
+real waits,07:00 to 08:00,"0, nothing within the walk",26.4
+real waits,07:00 to 08:00,"under 5, very poor",27.0
+real waits,07:00 to 08:00,"5 to 10, poor",13.2
+real waits,07:00 to 08:00,"10 to 15, moderate",10.3
+real waits,07:00 to 08:00,"15 to 20, good",8.1
+real waits,07:00 to 08:00,"20 to 25, very good",5.5
+real waits,07:00 to 08:00,"25 or more, excellent",9.6
+real waits,08:00 to 09:00,"0, nothing within the walk",26.6
+real waits,08:00 to 09:00,"under 5, very poor",25.9
+real waits,08:00 to 09:00,"5 to 10, poor",12.7
+real waits,08:00 to 09:00,"10 to 15, moderate",9.6
+real waits,08:00 to 09:00,"15 to 20, good",8.0
+real waits,08:00 to 09:00,"20 to 25, very good",5.7
+real waits,08:00 to 09:00,"25 or more, excellent",11.5
+real waits,09:00 to 10:00,"0, nothing within the walk",26.9
+real waits,09:00 to 10:00,"under 5, very poor",26.7
+real waits,09:00 to 10:00,"5 to 10, poor",13.4
+real waits,09:00 to 10:00,"10 to 15, moderate",9.8
+real waits,09:00 to 10:00,"15 to 20, good",7.7
+real waits,09:00 to 10:00,"20 to 25, very good",5.0
+real waits,09:00 to 10:00,"25 or more, excellent",10.5
+real waits,10:00 to 11:00,"0, nothing within the walk",26.8
+real waits,10:00 to 11:00,"under 5, very poor",27.7
+real waits,10:00 to 11:00,"5 to 10, poor",13.3
+real waits,10:00 to 11:00,"10 to 15, moderate",10.0
+real waits,10:00 to 11:00,"15 to 20, good",7.4
+real waits,10:00 to 11:00,"20 to 25, very good",4.9
+real waits,10:00 to 11:00,"25 or more, excellent",9.9
+real waits,11:00 to 12:00,"0, nothing within the walk",26.7
+real waits,11:00 to 12:00,"under 5, very poor",27.8
+real waits,11:00 to 12:00,"5 to 10, poor",13.3
+real waits,11:00 to 12:00,"10 to 15, moderate",10.3
+real waits,11:00 to 12:00,"15 to 20, good",7.6
+real waits,11:00 to 12:00,"20 to 25, very good",4.7
+real waits,11:00 to 12:00,"25 or more, excellent",9.5
+real waits,12:00 to 13:00,"0, nothing within the walk",26.8
+real waits,12:00 to 13:00,"under 5, very poor",27.8
+real waits,12:00 to 13:00,"5 to 10, poor",13.9
+real waits,12:00 to 13:00,"10 to 15, moderate",10.3
+real waits,12:00 to 13:00,"15 to 20, good",8.1
+real waits,12:00 to 13:00,"20 to 25, very good",4.4
+real waits,12:00 to 13:00,"25 or more, excellent",8.7
+real waits,13:00 to 14:00,"0, nothing within the walk",27.2
+real waits,13:00 to 14:00,"under 5, very poor",29.4
+real waits,13:00 to 14:00,"5 to 10, poor",15.2
+real waits,13:00 to 14:00,"10 to 15, moderate",11.0
+real waits,13:00 to 14:00,"15 to 20, good",7.1
+real waits,13:00 to 14:00,"20 to 25, very good",4.3
+real waits,13:00 to 14:00,"25 or more, excellent",5.9
+real waits,14:00 to 15:00,"0, nothing within the walk",27.0
+real waits,14:00 to 15:00,"under 5, very poor",31.7
+real waits,14:00 to 15:00,"5 to 10, poor",15.9
+real waits,14:00 to 15:00,"10 to 15, moderate",12.3
+real waits,14:00 to 15:00,"15 to 20, good",6.1
+real waits,14:00 to 15:00,"20 to 25, very good",3.5
+real waits,14:00 to 15:00,"25 or more, excellent",3.7
+real waits,15:00 to 16:00,"0, nothing within the walk",26.7
+real waits,15:00 to 16:00,"under 5, very poor",33.0
+real waits,15:00 to 16:00,"5 to 10, poor",15.2
+real waits,15:00 to 16:00,"10 to 15, moderate",12.3
+real waits,15:00 to 16:00,"15 to 20, good",5.7
+real waits,15:00 to 16:00,"20 to 25, very good",3.2
+real waits,15:00 to 16:00,"25 or more, excellent",3.9
+real waits,16:00 to 17:00,"0, nothing within the walk",26.4
+real waits,16:00 to 17:00,"under 5, very poor",30.3
+real waits,16:00 to 17:00,"5 to 10, poor",14.4
+real waits,16:00 to 17:00,"10 to 15, moderate",11.2
+real waits,16:00 to 17:00,"15 to 20, good",7.2
+real waits,16:00 to 17:00,"20 to 25, very good",4.2
+real waits,16:00 to 17:00,"25 or more, excellent",6.4
+real waits,17:00 to 18:00,"0, nothing within the walk",26.9
+real waits,17:00 to 18:00,"under 5, very poor",29.4
+real waits,17:00 to 18:00,"5 to 10, poor",13.8
+real waits,17:00 to 18:00,"10 to 15, moderate",10.3
+real waits,17:00 to 18:00,"15 to 20, good",7.2
+real waits,17:00 to 18:00,"20 to 25, very good",4.4
+real waits,17:00 to 18:00,"25 or more, excellent",8.1
+real waits,18:00 to 19:00,"0, nothing within the walk",27.0
+real waits,18:00 to 19:00,"under 5, very poor",30.2
+real waits,18:00 to 19:00,"5 to 10, poor",14.3
+real waits,18:00 to 19:00,"10 to 15, moderate",10.8
+real waits,18:00 to 19:00,"15 to 20, good",6.9
+real waits,18:00 to 19:00,"20 to 25, very good",4.3
+real waits,18:00 to 19:00,"25 or more, excellent",6.5
+real waits,19:00 to 20:00,"0, nothing within the walk",26.8
+real waits,19:00 to 20:00,"under 5, very poor",30.1
+real waits,19:00 to 20:00,"5 to 10, poor",14.5
+real waits,19:00 to 20:00,"10 to 15, moderate",10.8
+real waits,19:00 to 20:00,"15 to 20, good",7.4
+real waits,19:00 to 20:00,"20 to 25, very good",4.1
+real waits,19:00 to 20:00,"25 or more, excellent",6.3
+real waits,20:00 to 21:00,"0, nothing within the walk",26.5
+real waits,20:00 to 21:00,"under 5, very poor",29.7
+real waits,20:00 to 21:00,"5 to 10, poor",14.9
+real waits,20:00 to 21:00,"10 to 15, moderate",11.2
+real waits,20:00 to 21:00,"15 to 20, good",7.0
+real waits,20:00 to 21:00,"20 to 25, very good",4.4
+real waits,20:00 to 21:00,"25 or more, excellent",6.2
+real waits,21:00 to 22:00,"0, nothing within the walk",26.8
+real waits,21:00 to 22:00,"under 5, very poor",30.1
+real waits,21:00 to 22:00,"5 to 10, poor",15.5
+real waits,21:00 to 22:00,"10 to 15, moderate",11.4
+real waits,21:00 to 22:00,"15 to 20, good",6.5
+real waits,21:00 to 22:00,"20 to 25, very good",4.1
+real waits,21:00 to 22:00,"25 or more, excellent",5.4
+real waits,22:00 to 23:00,"0, nothing within the walk",27.9
+real waits,22:00 to 23:00,"under 5, very poor",32.4
+real waits,22:00 to 23:00,"5 to 10, poor",17.4
+real waits,22:00 to 23:00,"10 to 15, moderate",11.3
+real waits,22:00 to 23:00,"15 to 20, good",5.6
+real waits,22:00 to 23:00,"20 to 25, very good",2.9
+real waits,22:00 to 23:00,"25 or more, excellent",2.5
+real waits,23:00 to 00:00,"0, nothing within the walk",31.3
+real waits,23:00 to 00:00,"under 5, very poor",43.6
+real waits,23:00 to 00:00,"5 to 10, poor",16.9
+real waits,23:00 to 00:00,"10 to 15, moderate",5.9
+real waits,23:00 to 00:00,"15 to 20, good",1.8
+real waits,23:00 to 00:00,"20 to 25, very good",0.3
+real waits,23:00 to 00:00,"25 or more, excellent",0.1

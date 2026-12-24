@@ -1,0 +1,972 @@
+﻿station,from_line,to_line,hour,people_estimated
+Mayur Vihar-I,Blue,Pink,05:00 to 06:00,83
+Mayur Vihar-I,Blue,Pink,06:00 to 07:00,440
+Mayur Vihar-I,Blue,Pink,07:00 to 08:00,1143
+Mayur Vihar-I,Blue,Pink,08:00 to 09:00,2515
+Mayur Vihar-I,Blue,Pink,09:00 to 10:00,2915
+Mayur Vihar-I,Blue,Pink,10:00 to 11:00,1762
+Mayur Vihar-I,Blue,Pink,11:00 to 12:00,1367
+Mayur Vihar-I,Blue,Pink,12:00 to 13:00,1404
+Mayur Vihar-I,Blue,Pink,13:00 to 14:00,1419
+Mayur Vihar-I,Blue,Pink,14:00 to 15:00,1425
+Mayur Vihar-I,Blue,Pink,15:00 to 16:00,1351
+Mayur Vihar-I,Blue,Pink,16:00 to 17:00,1497
+Mayur Vihar-I,Blue,Pink,17:00 to 18:00,2176
+Mayur Vihar-I,Blue,Pink,18:00 to 19:00,3245
+Mayur Vihar-I,Blue,Pink,19:00 to 20:00,2495
+Mayur Vihar-I,Blue,Pink,20:00 to 21:00,1248
+Mayur Vihar-I,Blue,Pink,21:00 to 22:00,658
+Mayur Vihar-I,Blue,Pink,22:00 to 23:00,346
+Mayur Vihar-I,Blue,Pink,23:00 to 00:00,47
+Anand Vihar,Blue,Pink,05:00 to 06:00,20
+Anand Vihar,Blue,Pink,06:00 to 07:00,136
+Anand Vihar,Blue,Pink,07:00 to 08:00,408
+Anand Vihar,Blue,Pink,08:00 to 09:00,836
+Anand Vihar,Blue,Pink,09:00 to 10:00,975
+Anand Vihar,Blue,Pink,10:00 to 11:00,584
+Anand Vihar,Blue,Pink,11:00 to 12:00,424
+Anand Vihar,Blue,Pink,12:00 to 13:00,410
+Anand Vihar,Blue,Pink,13:00 to 14:00,374
+Anand Vihar,Blue,Pink,14:00 to 15:00,350
+Anand Vihar,Blue,Pink,15:00 to 16:00,366
+Anand Vihar,Blue,Pink,16:00 to 17:00,353
+Anand Vihar,Blue,Pink,17:00 to 18:00,472
+Anand Vihar,Blue,Pink,18:00 to 19:00,702
+Anand Vihar,Blue,Pink,19:00 to 20:00,557
+Anand Vihar,Blue,Pink,20:00 to 21:00,328
+Anand Vihar,Blue,Pink,21:00 to 22:00,177
+Anand Vihar,Blue,Pink,22:00 to 23:00,92
+Anand Vihar,Blue,Pink,23:00 to 00:00,4
+Karkarduma,Blue,Pink,05:00 to 06:00,28
+Karkarduma,Blue,Pink,06:00 to 07:00,168
+Karkarduma,Blue,Pink,07:00 to 08:00,451
+Karkarduma,Blue,Pink,08:00 to 09:00,903
+Karkarduma,Blue,Pink,09:00 to 10:00,1129
+Karkarduma,Blue,Pink,10:00 to 11:00,759
+Karkarduma,Blue,Pink,11:00 to 12:00,723
+Karkarduma,Blue,Pink,12:00 to 13:00,892
+Karkarduma,Blue,Pink,13:00 to 14:00,1037
+Karkarduma,Blue,Pink,14:00 to 15:00,1223
+Karkarduma,Blue,Pink,15:00 to 16:00,1272
+Karkarduma,Blue,Pink,16:00 to 17:00,1465
+Karkarduma,Blue,Pink,17:00 to 18:00,2309
+Karkarduma,Blue,Pink,18:00 to 19:00,3967
+Karkarduma,Blue,Pink,19:00 to 20:00,3610
+Karkarduma,Blue,Pink,20:00 to 21:00,2020
+Karkarduma,Blue,Pink,21:00 to 22:00,1019
+Karkarduma,Blue,Pink,22:00 to 23:00,440
+Karkarduma,Blue,Pink,23:00 to 00:00,61
+Karkarduma,Blue,Pink,00:00 to 01:00,1
+Mandi House,Blue,Violet,05:00 to 06:00,134
+Mandi House,Blue,Violet,06:00 to 07:00,784
+Mandi House,Blue,Violet,07:00 to 08:00,2764
+Mandi House,Blue,Violet,08:00 to 09:00,6975
+Mandi House,Blue,Violet,09:00 to 10:00,8652
+Mandi House,Blue,Violet,10:00 to 11:00,5135
+Mandi House,Blue,Violet,11:00 to 12:00,3627
+Mandi House,Blue,Violet,12:00 to 13:00,3357
+Mandi House,Blue,Violet,13:00 to 14:00,3228
+Mandi House,Blue,Violet,14:00 to 15:00,3263
+Mandi House,Blue,Violet,15:00 to 16:00,2961
+Mandi House,Blue,Violet,16:00 to 17:00,2893
+Mandi House,Blue,Violet,17:00 to 18:00,3617
+Mandi House,Blue,Violet,18:00 to 19:00,4821
+Mandi House,Blue,Violet,19:00 to 20:00,3744
+Mandi House,Blue,Violet,20:00 to 21:00,2097
+Mandi House,Blue,Violet,21:00 to 22:00,1069
+Mandi House,Blue,Violet,22:00 to 23:00,497
+Mandi House,Blue,Violet,23:00 to 00:00,71
+Mandi House,Blue,Violet,00:00 to 01:00,1
+Rajiv Chowk,Blue,Yellow,04:00 to 05:00,1
+Rajiv Chowk,Blue,Yellow,05:00 to 06:00,804
+Rajiv Chowk,Blue,Yellow,06:00 to 07:00,2875
+Rajiv Chowk,Blue,Yellow,07:00 to 08:00,6993
+Rajiv Chowk,Blue,Yellow,08:00 to 09:00,13559
+Rajiv Chowk,Blue,Yellow,09:00 to 10:00,15502
+Rajiv Chowk,Blue,Yellow,10:00 to 11:00,10540
+Rajiv Chowk,Blue,Yellow,11:00 to 12:00,8872
+Rajiv Chowk,Blue,Yellow,12:00 to 13:00,8260
+Rajiv Chowk,Blue,Yellow,13:00 to 14:00,7844
+Rajiv Chowk,Blue,Yellow,14:00 to 15:00,8201
+Rajiv Chowk,Blue,Yellow,15:00 to 16:00,7534
+Rajiv Chowk,Blue,Yellow,16:00 to 17:00,7501
+Rajiv Chowk,Blue,Yellow,17:00 to 18:00,9416
+Rajiv Chowk,Blue,Yellow,18:00 to 19:00,12572
+Rajiv Chowk,Blue,Yellow,19:00 to 20:00,9563
+Rajiv Chowk,Blue,Yellow,20:00 to 21:00,5961
+Rajiv Chowk,Blue,Yellow,21:00 to 22:00,3311
+Rajiv Chowk,Blue,Yellow,22:00 to 23:00,1579
+Rajiv Chowk,Blue,Yellow,23:00 to 00:00,250
+Rajiv Chowk,Blue,Yellow,00:00 to 01:00,4
+Botanical Garden,Blue,Magenta,05:00 to 06:00,135
+Botanical Garden,Blue,Magenta,06:00 to 07:00,695
+Botanical Garden,Blue,Magenta,07:00 to 08:00,2348
+Botanical Garden,Blue,Magenta,08:00 to 09:00,5861
+Botanical Garden,Blue,Magenta,09:00 to 10:00,6326
+Botanical Garden,Blue,Magenta,10:00 to 11:00,3415
+Botanical Garden,Blue,Magenta,11:00 to 12:00,2167
+Botanical Garden,Blue,Magenta,12:00 to 13:00,1895
+Botanical Garden,Blue,Magenta,13:00 to 14:00,1812
+Botanical Garden,Blue,Magenta,14:00 to 15:00,1952
+Botanical Garden,Blue,Magenta,15:00 to 16:00,1927
+Botanical Garden,Blue,Magenta,16:00 to 17:00,2366
+Botanical Garden,Blue,Magenta,17:00 to 18:00,4166
+Botanical Garden,Blue,Magenta,18:00 to 19:00,7526
+Botanical Garden,Blue,Magenta,19:00 to 20:00,6348
+Botanical Garden,Blue,Magenta,20:00 to 21:00,3091
+Botanical Garden,Blue,Magenta,21:00 to 22:00,1448
+Botanical Garden,Blue,Magenta,22:00 to 23:00,680
+Botanical Garden,Blue,Magenta,23:00 to 00:00,57
+Botanical Garden,Blue,Magenta,00:00 to 01:00,1
+Dwarka,Blue,Gray,05:00 to 06:00,31
+Dwarka,Blue,Gray,06:00 to 07:00,186
+Dwarka,Blue,Gray,07:00 to 08:00,432
+Dwarka,Blue,Gray,08:00 to 09:00,635
+Dwarka,Blue,Gray,09:00 to 10:00,608
+Dwarka,Blue,Gray,10:00 to 11:00,461
+Dwarka,Blue,Gray,11:00 to 12:00,540
+Dwarka,Blue,Gray,12:00 to 13:00,753
+Dwarka,Blue,Gray,13:00 to 14:00,1092
+Dwarka,Blue,Gray,14:00 to 15:00,1489
+Dwarka,Blue,Gray,15:00 to 16:00,1504
+Dwarka,Blue,Gray,16:00 to 17:00,1688
+Dwarka,Blue,Gray,17:00 to 18:00,2507
+Dwarka,Blue,Gray,18:00 to 19:00,3497
+Dwarka,Blue,Gray,19:00 to 20:00,2772
+Dwarka,Blue,Gray,20:00 to 21:00,1531
+Dwarka,Blue,Gray,21:00 to 22:00,741
+Dwarka,Blue,Gray,22:00 to 23:00,275
+Dwarka,Blue,Gray,23:00 to 00:00,16
+Dwarka Sector - 21,Blue,Orange/Airport,05:00 to 06:00,5
+Dwarka Sector - 21,Blue,Orange/Airport,06:00 to 07:00,30
+Dwarka Sector - 21,Blue,Orange/Airport,07:00 to 08:00,86
+Dwarka Sector - 21,Blue,Orange/Airport,08:00 to 09:00,179
+Dwarka Sector - 21,Blue,Orange/Airport,09:00 to 10:00,188
+Dwarka Sector - 21,Blue,Orange/Airport,10:00 to 11:00,147
+Dwarka Sector - 21,Blue,Orange/Airport,11:00 to 12:00,172
+Dwarka Sector - 21,Blue,Orange/Airport,12:00 to 13:00,185
+Dwarka Sector - 21,Blue,Orange/Airport,13:00 to 14:00,167
+Dwarka Sector - 21,Blue,Orange/Airport,14:00 to 15:00,205
+Dwarka Sector - 21,Blue,Orange/Airport,15:00 to 16:00,154
+Dwarka Sector - 21,Blue,Orange/Airport,16:00 to 17:00,146
+Dwarka Sector - 21,Blue,Orange/Airport,17:00 to 18:00,168
+Dwarka Sector - 21,Blue,Orange/Airport,18:00 to 19:00,214
+Dwarka Sector - 21,Blue,Orange/Airport,19:00 to 20:00,125
+Dwarka Sector - 21,Blue,Orange/Airport,20:00 to 21:00,73
+Dwarka Sector - 21,Blue,Orange/Airport,21:00 to 22:00,44
+Dwarka Sector - 21,Blue,Orange/Airport,22:00 to 23:00,25
+Dwarka Sector - 21,Blue,Orange/Airport,23:00 to 00:00,4
+Janak Puri West,Blue,Magenta,05:00 to 06:00,205
+Janak Puri West,Blue,Magenta,06:00 to 07:00,897
+Janak Puri West,Blue,Magenta,07:00 to 08:00,3165
+Janak Puri West,Blue,Magenta,08:00 to 09:00,5864
+Janak Puri West,Blue,Magenta,09:00 to 10:00,6062
+Janak Puri West,Blue,Magenta,10:00 to 11:00,3415
+Janak Puri West,Blue,Magenta,11:00 to 12:00,2252
+Janak Puri West,Blue,Magenta,12:00 to 13:00,2080
+Janak Puri West,Blue,Magenta,13:00 to 14:00,1970
+Janak Puri West,Blue,Magenta,14:00 to 15:00,2068
+Janak Puri West,Blue,Magenta,15:00 to 16:00,1962
+Janak Puri West,Blue,Magenta,16:00 to 17:00,2054
+Janak Puri West,Blue,Magenta,17:00 to 18:00,2777
+Janak Puri West,Blue,Magenta,18:00 to 19:00,3921
+Janak Puri West,Blue,Magenta,19:00 to 20:00,3216
+Janak Puri West,Blue,Magenta,20:00 to 21:00,2057
+Janak Puri West,Blue,Magenta,21:00 to 22:00,1133
+Janak Puri West,Blue,Magenta,22:00 to 23:00,549
+Janak Puri West,Blue,Magenta,23:00 to 00:00,73
+Janak Puri West,Blue,Magenta,00:00 to 01:00,1
+Kirti Nagar,Blue,Green,05:00 to 06:00,147
+Kirti Nagar,Blue,Green,06:00 to 07:00,822
+Kirti Nagar,Blue,Green,07:00 to 08:00,1856
+Kirti Nagar,Blue,Green,08:00 to 09:00,3157
+Kirti Nagar,Blue,Green,09:00 to 10:00,3451
+Kirti Nagar,Blue,Green,10:00 to 11:00,2286
+Kirti Nagar,Blue,Green,11:00 to 12:00,2152
+Kirti Nagar,Blue,Green,12:00 to 13:00,2637
+Kirti Nagar,Blue,Green,13:00 to 14:00,3022
+Kirti Nagar,Blue,Green,14:00 to 15:00,3473
+Kirti Nagar,Blue,Green,15:00 to 16:00,3530
+Kirti Nagar,Blue,Green,16:00 to 17:00,4057
+Kirti Nagar,Blue,Green,17:00 to 18:00,6323
+Kirti Nagar,Blue,Green,18:00 to 19:00,8577
+Kirti Nagar,Blue,Green,19:00 to 20:00,6915
+Kirti Nagar,Blue,Green,20:00 to 21:00,3916
+Kirti Nagar,Blue,Green,21:00 to 22:00,2226
+Kirti Nagar,Blue,Green,22:00 to 23:00,872
+Kirti Nagar,Blue,Green,23:00 to 00:00,119
+Rajouri Garden,Blue,Pink,05:00 to 06:00,148
+Rajouri Garden,Blue,Pink,06:00 to 07:00,708
+Rajouri Garden,Blue,Pink,07:00 to 08:00,2918
+Rajouri Garden,Blue,Pink,08:00 to 09:00,6002
+Rajouri Garden,Blue,Pink,09:00 to 10:00,6457
+Rajouri Garden,Blue,Pink,10:00 to 11:00,3830
+Rajouri Garden,Blue,Pink,11:00 to 12:00,2686
+Rajouri Garden,Blue,Pink,12:00 to 13:00,2512
+Rajouri Garden,Blue,Pink,13:00 to 14:00,2387
+Rajouri Garden,Blue,Pink,14:00 to 15:00,2352
+Rajouri Garden,Blue,Pink,15:00 to 16:00,2065
+Rajouri Garden,Blue,Pink,16:00 to 17:00,1875
+Rajouri Garden,Blue,Pink,17:00 to 18:00,2234
+Rajouri Garden,Blue,Pink,18:00 to 19:00,3121
+Rajouri Garden,Blue,Pink,19:00 to 20:00,2514
+Rajouri Garden,Blue,Pink,20:00 to 21:00,1538
+Rajouri Garden,Blue,Pink,21:00 to 22:00,862
+Rajouri Garden,Blue,Pink,22:00 to 23:00,452
+Rajouri Garden,Blue,Pink,23:00 to 00:00,70
+Rajouri Garden,Blue,Pink,00:00 to 01:00,2
+Dwarka,Gray,Blue,05:00 to 06:00,52
+Dwarka,Gray,Blue,06:00 to 07:00,617
+Dwarka,Gray,Blue,07:00 to 08:00,2559
+Dwarka,Gray,Blue,08:00 to 09:00,4050
+Dwarka,Gray,Blue,09:00 to 10:00,3459
+Dwarka,Gray,Blue,10:00 to 11:00,1891
+Dwarka,Gray,Blue,11:00 to 12:00,1374
+Dwarka,Gray,Blue,12:00 to 13:00,1213
+Dwarka,Gray,Blue,13:00 to 14:00,920
+Dwarka,Gray,Blue,14:00 to 15:00,732
+Dwarka,Gray,Blue,15:00 to 16:00,690
+Dwarka,Gray,Blue,16:00 to 17:00,627
+Dwarka,Gray,Blue,17:00 to 18:00,634
+Dwarka,Gray,Blue,18:00 to 19:00,756
+Dwarka,Gray,Blue,19:00 to 20:00,578
+Dwarka,Gray,Blue,20:00 to 21:00,365
+Dwarka,Gray,Blue,21:00 to 22:00,198
+Dwarka,Gray,Blue,22:00 to 23:00,69
+Inderlok,Green,Red,04:00 to 05:00,1
+Inderlok,Green,Red,05:00 to 06:00,151
+Inderlok,Green,Red,06:00 to 07:00,749
+Inderlok,Green,Red,07:00 to 08:00,2041
+Inderlok,Green,Red,08:00 to 09:00,3440
+Inderlok,Green,Red,09:00 to 10:00,3863
+Inderlok,Green,Red,10:00 to 11:00,2969
+Inderlok,Green,Red,11:00 to 12:00,2747
+Inderlok,Green,Red,12:00 to 13:00,2534
+Inderlok,Green,Red,13:00 to 14:00,2336
+Inderlok,Green,Red,14:00 to 15:00,2426
+Inderlok,Green,Red,15:00 to 16:00,2089
+Inderlok,Green,Red,16:00 to 17:00,1919
+Inderlok,Green,Red,17:00 to 18:00,2206
+Inderlok,Green,Red,18:00 to 19:00,3058
+Inderlok,Green,Red,19:00 to 20:00,2469
+Inderlok,Green,Red,20:00 to 21:00,1745
+Inderlok,Green,Red,21:00 to 22:00,860
+Inderlok,Green,Red,22:00 to 23:00,342
+Inderlok,Green,Red,23:00 to 00:00,36
+Kirti Nagar,Green,Blue,05:00 to 06:00,254
+Kirti Nagar,Green,Blue,06:00 to 07:00,1575
+Kirti Nagar,Green,Blue,07:00 to 08:00,4736
+Kirti Nagar,Green,Blue,08:00 to 09:00,8417
+Kirti Nagar,Green,Blue,09:00 to 10:00,8762
+Kirti Nagar,Green,Blue,10:00 to 11:00,5745
+Kirti Nagar,Green,Blue,11:00 to 12:00,4109
+Kirti Nagar,Green,Blue,12:00 to 13:00,3507
+Kirti Nagar,Green,Blue,13:00 to 14:00,3214
+Kirti Nagar,Green,Blue,14:00 to 15:00,3140
+Kirti Nagar,Green,Blue,15:00 to 16:00,2632
+Kirti Nagar,Green,Blue,16:00 to 17:00,2503
+Kirti Nagar,Green,Blue,17:00 to 18:00,2933
+Kirti Nagar,Green,Blue,18:00 to 19:00,3724
+Kirti Nagar,Green,Blue,19:00 to 20:00,2812
+Kirti Nagar,Green,Blue,20:00 to 21:00,1966
+Kirti Nagar,Green,Blue,21:00 to 22:00,957
+Kirti Nagar,Green,Blue,22:00 to 23:00,400
+Kirti Nagar,Green,Blue,23:00 to 00:00,38
+Botanical Garden,Magenta,Blue,05:00 to 06:00,75
+Botanical Garden,Magenta,Blue,06:00 to 07:00,666
+Botanical Garden,Magenta,Blue,07:00 to 08:00,2506
+Botanical Garden,Magenta,Blue,08:00 to 09:00,6200
+Botanical Garden,Magenta,Blue,09:00 to 10:00,7170
+Botanical Garden,Magenta,Blue,10:00 to 11:00,3837
+Botanical Garden,Magenta,Blue,11:00 to 12:00,2323
+Botanical Garden,Magenta,Blue,12:00 to 13:00,2065
+Botanical Garden,Magenta,Blue,13:00 to 14:00,2098
+Botanical Garden,Magenta,Blue,14:00 to 15:00,2085
+Botanical Garden,Magenta,Blue,15:00 to 16:00,2170
+Botanical Garden,Magenta,Blue,16:00 to 17:00,2635
+Botanical Garden,Magenta,Blue,17:00 to 18:00,4249
+Botanical Garden,Magenta,Blue,18:00 to 19:00,6196
+Botanical Garden,Magenta,Blue,19:00 to 20:00,4677
+Botanical Garden,Magenta,Blue,20:00 to 21:00,2146
+Botanical Garden,Magenta,Blue,21:00 to 22:00,973
+Botanical Garden,Magenta,Blue,22:00 to 23:00,426
+Botanical Garden,Magenta,Blue,23:00 to 00:00,61
+Janak Puri West,Magenta,Blue,05:00 to 06:00,57
+Janak Puri West,Magenta,Blue,06:00 to 07:00,617
+Janak Puri West,Magenta,Blue,07:00 to 08:00,1745
+Janak Puri West,Magenta,Blue,08:00 to 09:00,3483
+Janak Puri West,Magenta,Blue,09:00 to 10:00,3872
+Janak Puri West,Magenta,Blue,10:00 to 11:00,2387
+Janak Puri West,Magenta,Blue,11:00 to 12:00,1920
+Janak Puri West,Magenta,Blue,12:00 to 13:00,2016
+Janak Puri West,Magenta,Blue,13:00 to 14:00,2102
+Janak Puri West,Magenta,Blue,14:00 to 15:00,2182
+Janak Puri West,Magenta,Blue,15:00 to 16:00,2157
+Janak Puri West,Magenta,Blue,16:00 to 17:00,2390
+Janak Puri West,Magenta,Blue,17:00 to 18:00,3796
+Janak Puri West,Magenta,Blue,18:00 to 19:00,5610
+Janak Puri West,Magenta,Blue,19:00 to 20:00,4511
+Janak Puri West,Magenta,Blue,20:00 to 21:00,2438
+Janak Puri West,Magenta,Blue,21:00 to 22:00,1235
+Janak Puri West,Magenta,Blue,22:00 to 23:00,547
+Janak Puri West,Magenta,Blue,23:00 to 00:00,83
+Hauz Khas,Magenta,Yellow,05:00 to 06:00,235
+Hauz Khas,Magenta,Yellow,06:00 to 07:00,1781
+Hauz Khas,Magenta,Yellow,07:00 to 08:00,6141
+Hauz Khas,Magenta,Yellow,08:00 to 09:00,12496
+Hauz Khas,Magenta,Yellow,09:00 to 10:00,13033
+Hauz Khas,Magenta,Yellow,10:00 to 11:00,7189
+Hauz Khas,Magenta,Yellow,11:00 to 12:00,4675
+Hauz Khas,Magenta,Yellow,12:00 to 13:00,4020
+Hauz Khas,Magenta,Yellow,13:00 to 14:00,3730
+Hauz Khas,Magenta,Yellow,14:00 to 15:00,3639
+Hauz Khas,Magenta,Yellow,15:00 to 16:00,3432
+Hauz Khas,Magenta,Yellow,16:00 to 17:00,3664
+Hauz Khas,Magenta,Yellow,17:00 to 18:00,5284
+Hauz Khas,Magenta,Yellow,18:00 to 19:00,7262
+Hauz Khas,Magenta,Yellow,19:00 to 20:00,5006
+Hauz Khas,Magenta,Yellow,20:00 to 21:00,2593
+Hauz Khas,Magenta,Yellow,21:00 to 22:00,1390
+Hauz Khas,Magenta,Yellow,22:00 to 23:00,743
+Hauz Khas,Magenta,Yellow,23:00 to 00:00,115
+Hauz Khas,Magenta,Yellow,00:00 to 01:00,1
+Kalkaji Mandir,Magenta,Violet,05:00 to 06:00,58
+Kalkaji Mandir,Magenta,Violet,06:00 to 07:00,473
+Kalkaji Mandir,Magenta,Violet,07:00 to 08:00,1798
+Kalkaji Mandir,Magenta,Violet,08:00 to 09:00,4209
+Kalkaji Mandir,Magenta,Violet,09:00 to 10:00,4730
+Kalkaji Mandir,Magenta,Violet,10:00 to 11:00,2691
+Kalkaji Mandir,Magenta,Violet,11:00 to 12:00,1925
+Kalkaji Mandir,Magenta,Violet,12:00 to 13:00,1920
+Kalkaji Mandir,Magenta,Violet,13:00 to 14:00,1978
+Kalkaji Mandir,Magenta,Violet,14:00 to 15:00,2140
+Kalkaji Mandir,Magenta,Violet,15:00 to 16:00,2163
+Kalkaji Mandir,Magenta,Violet,16:00 to 17:00,2365
+Kalkaji Mandir,Magenta,Violet,17:00 to 18:00,3435
+Kalkaji Mandir,Magenta,Violet,18:00 to 19:00,5080
+Kalkaji Mandir,Magenta,Violet,19:00 to 20:00,4412
+Kalkaji Mandir,Magenta,Violet,20:00 to 21:00,2256
+Kalkaji Mandir,Magenta,Violet,21:00 to 22:00,1102
+Kalkaji Mandir,Magenta,Violet,22:00 to 23:00,508
+Kalkaji Mandir,Magenta,Violet,23:00 to 00:00,67
+Kalkaji Mandir,Magenta,Violet,00:00 to 01:00,1
+Dwarka Sector - 21,Orange/Airport,Blue,05:00 to 06:00,30
+Dwarka Sector - 21,Orange/Airport,Blue,06:00 to 07:00,107
+Dwarka Sector - 21,Orange/Airport,Blue,07:00 to 08:00,136
+Dwarka Sector - 21,Orange/Airport,Blue,08:00 to 09:00,198
+Dwarka Sector - 21,Orange/Airport,Blue,09:00 to 10:00,213
+Dwarka Sector - 21,Orange/Airport,Blue,10:00 to 11:00,141
+Dwarka Sector - 21,Orange/Airport,Blue,11:00 to 12:00,109
+Dwarka Sector - 21,Orange/Airport,Blue,12:00 to 13:00,116
+Dwarka Sector - 21,Orange/Airport,Blue,13:00 to 14:00,115
+Dwarka Sector - 21,Orange/Airport,Blue,14:00 to 15:00,112
+Dwarka Sector - 21,Orange/Airport,Blue,15:00 to 16:00,115
+Dwarka Sector - 21,Orange/Airport,Blue,16:00 to 17:00,136
+Dwarka Sector - 21,Orange/Airport,Blue,17:00 to 18:00,194
+Dwarka Sector - 21,Orange/Airport,Blue,18:00 to 19:00,180
+Dwarka Sector - 21,Orange/Airport,Blue,19:00 to 20:00,132
+Dwarka Sector - 21,Orange/Airport,Blue,20:00 to 21:00,86
+Dwarka Sector - 21,Orange/Airport,Blue,21:00 to 22:00,46
+Dwarka Sector - 21,Orange/Airport,Blue,22:00 to 23:00,22
+Dwarka Sector - 21,Orange/Airport,Blue,23:00 to 00:00,5
+New Delhi,Orange/Airport,Yellow,05:00 to 06:00,13
+New Delhi,Orange/Airport,Yellow,06:00 to 07:00,55
+New Delhi,Orange/Airport,Yellow,07:00 to 08:00,172
+New Delhi,Orange/Airport,Yellow,08:00 to 09:00,343
+New Delhi,Orange/Airport,Yellow,09:00 to 10:00,338
+New Delhi,Orange/Airport,Yellow,10:00 to 11:00,254
+New Delhi,Orange/Airport,Yellow,11:00 to 12:00,256
+New Delhi,Orange/Airport,Yellow,12:00 to 13:00,263
+New Delhi,Orange/Airport,Yellow,13:00 to 14:00,247
+New Delhi,Orange/Airport,Yellow,14:00 to 15:00,286
+New Delhi,Orange/Airport,Yellow,15:00 to 16:00,261
+New Delhi,Orange/Airport,Yellow,16:00 to 17:00,267
+New Delhi,Orange/Airport,Yellow,17:00 to 18:00,334
+New Delhi,Orange/Airport,Yellow,18:00 to 19:00,518
+New Delhi,Orange/Airport,Yellow,19:00 to 20:00,386
+New Delhi,Orange/Airport,Yellow,20:00 to 21:00,224
+New Delhi,Orange/Airport,Yellow,21:00 to 22:00,125
+New Delhi,Orange/Airport,Yellow,22:00 to 23:00,86
+New Delhi,Orange/Airport,Yellow,23:00 to 00:00,16
+New Delhi,Orange/Airport,Yellow,00:00 to 01:00,1
+Anand Vihar,Pink,Blue,05:00 to 06:00,12
+Anand Vihar,Pink,Blue,06:00 to 07:00,93
+Anand Vihar,Pink,Blue,07:00 to 08:00,307
+Anand Vihar,Pink,Blue,08:00 to 09:00,608
+Anand Vihar,Pink,Blue,09:00 to 10:00,584
+Anand Vihar,Pink,Blue,10:00 to 11:00,375
+Anand Vihar,Pink,Blue,11:00 to 12:00,299
+Anand Vihar,Pink,Blue,12:00 to 13:00,326
+Anand Vihar,Pink,Blue,13:00 to 14:00,348
+Anand Vihar,Pink,Blue,14:00 to 15:00,411
+Anand Vihar,Pink,Blue,15:00 to 16:00,379
+Anand Vihar,Pink,Blue,16:00 to 17:00,444
+Anand Vihar,Pink,Blue,17:00 to 18:00,659
+Anand Vihar,Pink,Blue,18:00 to 19:00,864
+Anand Vihar,Pink,Blue,19:00 to 20:00,630
+Anand Vihar,Pink,Blue,20:00 to 21:00,359
+Anand Vihar,Pink,Blue,21:00 to 22:00,185
+Anand Vihar,Pink,Blue,22:00 to 23:00,70
+Anand Vihar,Pink,Blue,23:00 to 00:00,9
+Karkarduma,Pink,Blue,05:00 to 06:00,65
+Karkarduma,Pink,Blue,06:00 to 07:00,505
+Karkarduma,Pink,Blue,07:00 to 08:00,1833
+Karkarduma,Pink,Blue,08:00 to 09:00,3928
+Karkarduma,Pink,Blue,09:00 to 10:00,4071
+Karkarduma,Pink,Blue,10:00 to 11:00,2571
+Karkarduma,Pink,Blue,11:00 to 12:00,1518
+Karkarduma,Pink,Blue,12:00 to 13:00,1305
+Karkarduma,Pink,Blue,13:00 to 14:00,1079
+Karkarduma,Pink,Blue,14:00 to 15:00,933
+Karkarduma,Pink,Blue,15:00 to 16:00,841
+Karkarduma,Pink,Blue,16:00 to 17:00,834
+Karkarduma,Pink,Blue,17:00 to 18:00,938
+Karkarduma,Pink,Blue,18:00 to 19:00,999
+Karkarduma,Pink,Blue,19:00 to 20:00,739
+Karkarduma,Pink,Blue,20:00 to 21:00,512
+Karkarduma,Pink,Blue,21:00 to 22:00,306
+Karkarduma,Pink,Blue,22:00 to 23:00,137
+Karkarduma,Pink,Blue,23:00 to 00:00,13
+Karkarduma,Pink,Blue,00:00 to 01:00,1
+Azadpur,Pink,Yellow,05:00 to 06:00,29
+Azadpur,Pink,Yellow,06:00 to 07:00,191
+Azadpur,Pink,Yellow,07:00 to 08:00,692
+Azadpur,Pink,Yellow,08:00 to 09:00,1340
+Azadpur,Pink,Yellow,09:00 to 10:00,1338
+Azadpur,Pink,Yellow,10:00 to 11:00,868
+Azadpur,Pink,Yellow,11:00 to 12:00,779
+Azadpur,Pink,Yellow,12:00 to 13:00,783
+Azadpur,Pink,Yellow,13:00 to 14:00,743
+Azadpur,Pink,Yellow,14:00 to 15:00,770
+Azadpur,Pink,Yellow,15:00 to 16:00,732
+Azadpur,Pink,Yellow,16:00 to 17:00,711
+Azadpur,Pink,Yellow,17:00 to 18:00,823
+Azadpur,Pink,Yellow,18:00 to 19:00,1198
+Azadpur,Pink,Yellow,19:00 to 20:00,978
+Azadpur,Pink,Yellow,20:00 to 21:00,596
+Azadpur,Pink,Yellow,21:00 to 22:00,312
+Azadpur,Pink,Yellow,22:00 to 23:00,151
+Azadpur,Pink,Yellow,23:00 to 00:00,20
+Azadpur,Pink,Yellow,00:00 to 01:00,1
+Dilli Haat - INA,Pink,Yellow,05:00 to 06:00,170
+Dilli Haat - INA,Pink,Yellow,06:00 to 07:00,1222
+Dilli Haat - INA,Pink,Yellow,07:00 to 08:00,2489
+Dilli Haat - INA,Pink,Yellow,08:00 to 09:00,5249
+Dilli Haat - INA,Pink,Yellow,09:00 to 10:00,5796
+Dilli Haat - INA,Pink,Yellow,10:00 to 11:00,3542
+Dilli Haat - INA,Pink,Yellow,11:00 to 12:00,2640
+Dilli Haat - INA,Pink,Yellow,12:00 to 13:00,2769
+Dilli Haat - INA,Pink,Yellow,13:00 to 14:00,2762
+Dilli Haat - INA,Pink,Yellow,14:00 to 15:00,3201
+Dilli Haat - INA,Pink,Yellow,15:00 to 16:00,2998
+Dilli Haat - INA,Pink,Yellow,16:00 to 17:00,3253
+Dilli Haat - INA,Pink,Yellow,17:00 to 18:00,4289
+Dilli Haat - INA,Pink,Yellow,18:00 to 19:00,5380
+Dilli Haat - INA,Pink,Yellow,19:00 to 20:00,3874
+Dilli Haat - INA,Pink,Yellow,20:00 to 21:00,2232
+Dilli Haat - INA,Pink,Yellow,21:00 to 22:00,1381
+Dilli Haat - INA,Pink,Yellow,22:00 to 23:00,573
+Dilli Haat - INA,Pink,Yellow,23:00 to 00:00,103
+Dilli Haat - INA,Pink,Yellow,00:00 to 01:00,3
+Rajouri Garden,Pink,Blue,05:00 to 06:00,66
+Rajouri Garden,Pink,Blue,06:00 to 07:00,635
+Rajouri Garden,Pink,Blue,07:00 to 08:00,1286
+Rajouri Garden,Pink,Blue,08:00 to 09:00,2565
+Rajouri Garden,Pink,Blue,09:00 to 10:00,2997
+Rajouri Garden,Pink,Blue,10:00 to 11:00,2106
+Rajouri Garden,Pink,Blue,11:00 to 12:00,1866
+Rajouri Garden,Pink,Blue,12:00 to 13:00,2175
+Rajouri Garden,Pink,Blue,13:00 to 14:00,2446
+Rajouri Garden,Pink,Blue,14:00 to 15:00,2843
+Rajouri Garden,Pink,Blue,15:00 to 16:00,2832
+Rajouri Garden,Pink,Blue,16:00 to 17:00,3118
+Rajouri Garden,Pink,Blue,17:00 to 18:00,4514
+Rajouri Garden,Pink,Blue,18:00 to 19:00,6124
+Rajouri Garden,Pink,Blue,19:00 to 20:00,4768
+Rajouri Garden,Pink,Blue,20:00 to 21:00,2695
+Rajouri Garden,Pink,Blue,21:00 to 22:00,1462
+Rajouri Garden,Pink,Blue,22:00 to 23:00,583
+Rajouri Garden,Pink,Blue,23:00 to 00:00,77
+Rajouri Garden,Pink,Blue,00:00 to 01:00,1
+Welcome,Pink,Red,05:00 to 06:00,207
+Welcome,Pink,Red,06:00 to 07:00,1129
+Welcome,Pink,Red,07:00 to 08:00,2919
+Welcome,Pink,Red,08:00 to 09:00,5507
+Welcome,Pink,Red,09:00 to 10:00,5714
+Welcome,Pink,Red,10:00 to 11:00,3854
+Welcome,Pink,Red,11:00 to 12:00,2879
+Welcome,Pink,Red,12:00 to 13:00,2737
+Welcome,Pink,Red,13:00 to 14:00,2374
+Welcome,Pink,Red,14:00 to 15:00,2143
+Welcome,Pink,Red,15:00 to 16:00,1953
+Welcome,Pink,Red,16:00 to 17:00,1901
+Welcome,Pink,Red,17:00 to 18:00,2207
+Welcome,Pink,Red,18:00 to 19:00,2832
+Welcome,Pink,Red,19:00 to 20:00,2335
+Welcome,Pink,Red,20:00 to 21:00,1513
+Welcome,Pink,Red,21:00 to 22:00,924
+Welcome,Pink,Red,22:00 to 23:00,428
+Welcome,Pink,Red,23:00 to 00:00,47
+Welcome,Pink,Red,00:00 to 01:00,2
+Lajpat Nagar,Pink,Violet,05:00 to 06:00,66
+Lajpat Nagar,Pink,Violet,06:00 to 07:00,513
+Lajpat Nagar,Pink,Violet,07:00 to 08:00,1349
+Lajpat Nagar,Pink,Violet,08:00 to 09:00,3218
+Lajpat Nagar,Pink,Violet,09:00 to 10:00,3768
+Lajpat Nagar,Pink,Violet,10:00 to 11:00,2235
+Lajpat Nagar,Pink,Violet,11:00 to 12:00,1548
+Lajpat Nagar,Pink,Violet,12:00 to 13:00,1589
+Lajpat Nagar,Pink,Violet,13:00 to 14:00,1581
+Lajpat Nagar,Pink,Violet,14:00 to 15:00,1712
+Lajpat Nagar,Pink,Violet,15:00 to 16:00,1582
+Lajpat Nagar,Pink,Violet,16:00 to 17:00,1633
+Lajpat Nagar,Pink,Violet,17:00 to 18:00,2163
+Lajpat Nagar,Pink,Violet,18:00 to 19:00,2705
+Lajpat Nagar,Pink,Violet,19:00 to 20:00,2116
+Lajpat Nagar,Pink,Violet,20:00 to 21:00,1316
+Lajpat Nagar,Pink,Violet,21:00 to 22:00,771
+Lajpat Nagar,Pink,Violet,22:00 to 23:00,348
+Lajpat Nagar,Pink,Violet,23:00 to 00:00,54
+Lajpat Nagar,Pink,Violet,00:00 to 01:00,2
+Mayur Vihar-I,Pink,Blue,05:00 to 06:00,71
+Mayur Vihar-I,Pink,Blue,06:00 to 07:00,568
+Mayur Vihar-I,Pink,Blue,07:00 to 08:00,968
+Mayur Vihar-I,Pink,Blue,08:00 to 09:00,1873
+Mayur Vihar-I,Pink,Blue,09:00 to 10:00,2008
+Mayur Vihar-I,Pink,Blue,10:00 to 11:00,1306
+Mayur Vihar-I,Pink,Blue,11:00 to 12:00,975
+Mayur Vihar-I,Pink,Blue,12:00 to 13:00,1088
+Mayur Vihar-I,Pink,Blue,13:00 to 14:00,1046
+Mayur Vihar-I,Pink,Blue,14:00 to 15:00,1162
+Mayur Vihar-I,Pink,Blue,15:00 to 16:00,1049
+Mayur Vihar-I,Pink,Blue,16:00 to 17:00,1182
+Mayur Vihar-I,Pink,Blue,17:00 to 18:00,1745
+Mayur Vihar-I,Pink,Blue,18:00 to 19:00,2208
+Mayur Vihar-I,Pink,Blue,19:00 to 20:00,1703
+Mayur Vihar-I,Pink,Blue,20:00 to 21:00,970
+Mayur Vihar-I,Pink,Blue,21:00 to 22:00,587
+Mayur Vihar-I,Pink,Blue,22:00 to 23:00,228
+Mayur Vihar-I,Pink,Blue,23:00 to 00:00,46
+Netaji Subhash Place,Pink,Red,05:00 to 06:00,38
+Netaji Subhash Place,Pink,Red,06:00 to 07:00,297
+Netaji Subhash Place,Pink,Red,07:00 to 08:00,771
+Netaji Subhash Place,Pink,Red,08:00 to 09:00,1630
+Netaji Subhash Place,Pink,Red,09:00 to 10:00,1814
+Netaji Subhash Place,Pink,Red,10:00 to 11:00,1101
+Netaji Subhash Place,Pink,Red,11:00 to 12:00,960
+Netaji Subhash Place,Pink,Red,12:00 to 13:00,1095
+Netaji Subhash Place,Pink,Red,13:00 to 14:00,1140
+Netaji Subhash Place,Pink,Red,14:00 to 15:00,1221
+Netaji Subhash Place,Pink,Red,15:00 to 16:00,1204
+Netaji Subhash Place,Pink,Red,16:00 to 17:00,1272
+Netaji Subhash Place,Pink,Red,17:00 to 18:00,1765
+Netaji Subhash Place,Pink,Red,18:00 to 19:00,2518
+Netaji Subhash Place,Pink,Red,19:00 to 20:00,2015
+Netaji Subhash Place,Pink,Red,20:00 to 21:00,1206
+Netaji Subhash Place,Pink,Red,21:00 to 22:00,652
+Netaji Subhash Place,Pink,Red,22:00 to 23:00,260
+Netaji Subhash Place,Pink,Red,23:00 to 00:00,37
+Netaji Subhash Place,Pink,Red,00:00 to 01:00,1
+Sikanderpur,Rapid,Yellow,05:00 to 06:00,7
+Sikanderpur,Rapid,Yellow,06:00 to 07:00,119
+Sikanderpur,Rapid,Yellow,07:00 to 08:00,264
+Sikanderpur,Rapid,Yellow,08:00 to 09:00,668
+Sikanderpur,Rapid,Yellow,09:00 to 10:00,1078
+Sikanderpur,Rapid,Yellow,10:00 to 11:00,707
+Sikanderpur,Rapid,Yellow,11:00 to 12:00,462
+Sikanderpur,Rapid,Yellow,12:00 to 13:00,501
+Sikanderpur,Rapid,Yellow,13:00 to 14:00,576
+Sikanderpur,Rapid,Yellow,14:00 to 15:00,704
+Sikanderpur,Rapid,Yellow,15:00 to 16:00,982
+Sikanderpur,Rapid,Yellow,16:00 to 17:00,1597
+Sikanderpur,Rapid,Yellow,17:00 to 18:00,3025
+Sikanderpur,Rapid,Yellow,18:00 to 19:00,5572
+Sikanderpur,Rapid,Yellow,19:00 to 20:00,4249
+Sikanderpur,Rapid,Yellow,20:00 to 21:00,1772
+Sikanderpur,Rapid,Yellow,21:00 to 22:00,745
+Sikanderpur,Rapid,Yellow,22:00 to 23:00,71
+Inderlok,Red,Green,05:00 to 06:00,176
+Inderlok,Red,Green,06:00 to 07:00,819
+Inderlok,Red,Green,07:00 to 08:00,1740
+Inderlok,Red,Green,08:00 to 09:00,2767
+Inderlok,Red,Green,09:00 to 10:00,2851
+Inderlok,Red,Green,10:00 to 11:00,2058
+Inderlok,Red,Green,11:00 to 12:00,1824
+Inderlok,Red,Green,12:00 to 13:00,2015
+Inderlok,Red,Green,13:00 to 14:00,2183
+Inderlok,Red,Green,14:00 to 15:00,2318
+Inderlok,Red,Green,15:00 to 16:00,2347
+Inderlok,Red,Green,16:00 to 17:00,2632
+Inderlok,Red,Green,17:00 to 18:00,3196
+Inderlok,Red,Green,18:00 to 19:00,3540
+Inderlok,Red,Green,19:00 to 20:00,3148
+Inderlok,Red,Green,20:00 to 21:00,2169
+Inderlok,Red,Green,21:00 to 22:00,1243
+Inderlok,Red,Green,22:00 to 23:00,517
+Inderlok,Red,Green,23:00 to 00:00,59
+Kashmere Gate,Red,Violet,05:00 to 06:00,109
+Kashmere Gate,Red,Violet,06:00 to 07:00,838
+Kashmere Gate,Red,Violet,07:00 to 08:00,2831
+Kashmere Gate,Red,Violet,08:00 to 09:00,6412
+Kashmere Gate,Red,Violet,09:00 to 10:00,7428
+Kashmere Gate,Red,Violet,10:00 to 11:00,5166
+Kashmere Gate,Red,Violet,11:00 to 12:00,3733
+Kashmere Gate,Red,Violet,12:00 to 13:00,3270
+Kashmere Gate,Red,Violet,13:00 to 14:00,2858
+Kashmere Gate,Red,Violet,14:00 to 15:00,2640
+Kashmere Gate,Red,Violet,15:00 to 16:00,2297
+Kashmere Gate,Red,Violet,16:00 to 17:00,2085
+Kashmere Gate,Red,Violet,17:00 to 18:00,2032
+Kashmere Gate,Red,Violet,18:00 to 19:00,2111
+Kashmere Gate,Red,Violet,19:00 to 20:00,1629
+Kashmere Gate,Red,Violet,20:00 to 21:00,1032
+Kashmere Gate,Red,Violet,21:00 to 22:00,559
+Kashmere Gate,Red,Violet,22:00 to 23:00,261
+Kashmere Gate,Red,Violet,23:00 to 00:00,20
+Kashmere Gate,Red,Yellow,04:00 to 05:00,1
+Kashmere Gate,Red,Yellow,05:00 to 06:00,613
+Kashmere Gate,Red,Yellow,06:00 to 07:00,3096
+Kashmere Gate,Red,Yellow,07:00 to 08:00,8491
+Kashmere Gate,Red,Yellow,08:00 to 09:00,15553
+Kashmere Gate,Red,Yellow,09:00 to 10:00,16185
+Kashmere Gate,Red,Yellow,10:00 to 11:00,11758
+Kashmere Gate,Red,Yellow,11:00 to 12:00,9182
+Kashmere Gate,Red,Yellow,12:00 to 13:00,7953
+Kashmere Gate,Red,Yellow,13:00 to 14:00,6699
+Kashmere Gate,Red,Yellow,14:00 to 15:00,6162
+Kashmere Gate,Red,Yellow,15:00 to 16:00,5428
+Kashmere Gate,Red,Yellow,16:00 to 17:00,4982
+Kashmere Gate,Red,Yellow,17:00 to 18:00,4836
+Kashmere Gate,Red,Yellow,18:00 to 19:00,4895
+Kashmere Gate,Red,Yellow,19:00 to 20:00,3623
+Kashmere Gate,Red,Yellow,20:00 to 21:00,2554
+Kashmere Gate,Red,Yellow,21:00 to 22:00,1526
+Kashmere Gate,Red,Yellow,22:00 to 23:00,704
+Kashmere Gate,Red,Yellow,23:00 to 00:00,59
+Kashmere Gate,Red,Yellow,00:00 to 01:00,1
+Netaji Subhash Place,Red,Pink,05:00 to 06:00,46
+Netaji Subhash Place,Red,Pink,06:00 to 07:00,311
+Netaji Subhash Place,Red,Pink,07:00 to 08:00,979
+Netaji Subhash Place,Red,Pink,08:00 to 09:00,2070
+Netaji Subhash Place,Red,Pink,09:00 to 10:00,2352
+Netaji Subhash Place,Red,Pink,10:00 to 11:00,1642
+Netaji Subhash Place,Red,Pink,11:00 to 12:00,1239
+Netaji Subhash Place,Red,Pink,12:00 to 13:00,1151
+Netaji Subhash Place,Red,Pink,13:00 to 14:00,1126
+Netaji Subhash Place,Red,Pink,14:00 to 15:00,1102
+Netaji Subhash Place,Red,Pink,15:00 to 16:00,1031
+Netaji Subhash Place,Red,Pink,16:00 to 17:00,982
+Netaji Subhash Place,Red,Pink,17:00 to 18:00,1137
+Netaji Subhash Place,Red,Pink,18:00 to 19:00,1305
+Netaji Subhash Place,Red,Pink,19:00 to 20:00,1044
+Netaji Subhash Place,Red,Pink,20:00 to 21:00,667
+Netaji Subhash Place,Red,Pink,21:00 to 22:00,354
+Netaji Subhash Place,Red,Pink,22:00 to 23:00,158
+Netaji Subhash Place,Red,Pink,23:00 to 00:00,10
+Welcome,Red,Pink,05:00 to 06:00,160
+Welcome,Red,Pink,06:00 to 07:00,715
+Welcome,Red,Pink,07:00 to 08:00,1544
+Welcome,Red,Pink,08:00 to 09:00,2419
+Welcome,Red,Pink,09:00 to 10:00,2550
+Welcome,Red,Pink,10:00 to 11:00,1937
+Welcome,Red,Pink,11:00 to 12:00,1827
+Welcome,Red,Pink,12:00 to 13:00,2094
+Welcome,Red,Pink,13:00 to 14:00,2231
+Welcome,Red,Pink,14:00 to 15:00,2458
+Welcome,Red,Pink,15:00 to 16:00,2591
+Welcome,Red,Pink,16:00 to 17:00,3006
+Welcome,Red,Pink,17:00 to 18:00,4010
+Welcome,Red,Pink,18:00 to 19:00,5074
+Welcome,Red,Pink,19:00 to 20:00,4702
+Welcome,Red,Pink,20:00 to 21:00,3360
+Welcome,Red,Pink,21:00 to 22:00,1821
+Welcome,Red,Pink,22:00 to 23:00,815
+Welcome,Red,Pink,23:00 to 00:00,122
+Central Secretariat,Violet,Yellow,05:00 to 06:00,126
+Central Secretariat,Violet,Yellow,06:00 to 07:00,493
+Central Secretariat,Violet,Yellow,07:00 to 08:00,1165
+Central Secretariat,Violet,Yellow,08:00 to 09:00,2071
+Central Secretariat,Violet,Yellow,09:00 to 10:00,2310
+Central Secretariat,Violet,Yellow,10:00 to 11:00,1866
+Central Secretariat,Violet,Yellow,11:00 to 12:00,1893
+Central Secretariat,Violet,Yellow,12:00 to 13:00,2014
+Central Secretariat,Violet,Yellow,13:00 to 14:00,2108
+Central Secretariat,Violet,Yellow,14:00 to 15:00,2312
+Central Secretariat,Violet,Yellow,15:00 to 16:00,2253
+Central Secretariat,Violet,Yellow,16:00 to 17:00,2528
+Central Secretariat,Violet,Yellow,17:00 to 18:00,3866
+Central Secretariat,Violet,Yellow,18:00 to 19:00,4673
+Central Secretariat,Violet,Yellow,19:00 to 20:00,2699
+Central Secretariat,Violet,Yellow,20:00 to 21:00,1506
+Central Secretariat,Violet,Yellow,21:00 to 22:00,768
+Central Secretariat,Violet,Yellow,22:00 to 23:00,338
+Central Secretariat,Violet,Yellow,23:00 to 00:00,52
+Kalkaji Mandir,Violet,Magenta,05:00 to 06:00,147
+Kalkaji Mandir,Violet,Magenta,06:00 to 07:00,950
+Kalkaji Mandir,Violet,Magenta,07:00 to 08:00,2933
+Kalkaji Mandir,Violet,Magenta,08:00 to 09:00,5401
+Kalkaji Mandir,Violet,Magenta,09:00 to 10:00,5264
+Kalkaji Mandir,Violet,Magenta,10:00 to 11:00,3074
+Kalkaji Mandir,Violet,Magenta,11:00 to 12:00,2012
+Kalkaji Mandir,Violet,Magenta,12:00 to 13:00,1825
+Kalkaji Mandir,Violet,Magenta,13:00 to 14:00,1793
+Kalkaji Mandir,Violet,Magenta,14:00 to 15:00,1808
+Kalkaji Mandir,Violet,Magenta,15:00 to 16:00,1759
+Kalkaji Mandir,Violet,Magenta,16:00 to 17:00,2055
+Kalkaji Mandir,Violet,Magenta,17:00 to 18:00,3323
+Kalkaji Mandir,Violet,Magenta,18:00 to 19:00,5045
+Kalkaji Mandir,Violet,Magenta,19:00 to 20:00,3373
+Kalkaji Mandir,Violet,Magenta,20:00 to 21:00,1767
+Kalkaji Mandir,Violet,Magenta,21:00 to 22:00,869
+Kalkaji Mandir,Violet,Magenta,22:00 to 23:00,375
+Kalkaji Mandir,Violet,Magenta,23:00 to 00:00,52
+Mandi House,Violet,Blue,05:00 to 06:00,197
+Mandi House,Violet,Blue,06:00 to 07:00,794
+Mandi House,Violet,Blue,07:00 to 08:00,1906
+Mandi House,Violet,Blue,08:00 to 09:00,3722
+Mandi House,Violet,Blue,09:00 to 10:00,4319
+Mandi House,Violet,Blue,10:00 to 11:00,3222
+Mandi House,Violet,Blue,11:00 to 12:00,2708
+Mandi House,Violet,Blue,12:00 to 13:00,2913
+Mandi House,Violet,Blue,13:00 to 14:00,3233
+Mandi House,Violet,Blue,14:00 to 15:00,3589
+Mandi House,Violet,Blue,15:00 to 16:00,3646
+Mandi House,Violet,Blue,16:00 to 17:00,4492
+Mandi House,Violet,Blue,17:00 to 18:00,7968
+Mandi House,Violet,Blue,18:00 to 19:00,9375
+Mandi House,Violet,Blue,19:00 to 20:00,5705
+Mandi House,Violet,Blue,20:00 to 21:00,3190
+Mandi House,Violet,Blue,21:00 to 22:00,1532
+Mandi House,Violet,Blue,22:00 to 23:00,670
+Mandi House,Violet,Blue,23:00 to 00:00,97
+Lajpat Nagar,Violet,Pink,05:00 to 06:00,82
+Lajpat Nagar,Violet,Pink,06:00 to 07:00,426
+Lajpat Nagar,Violet,Pink,07:00 to 08:00,1205
+Lajpat Nagar,Violet,Pink,08:00 to 09:00,2300
+Lajpat Nagar,Violet,Pink,09:00 to 10:00,2553
+Lajpat Nagar,Violet,Pink,10:00 to 11:00,1693
+Lajpat Nagar,Violet,Pink,11:00 to 12:00,1392
+Lajpat Nagar,Violet,Pink,12:00 to 13:00,1509
+Lajpat Nagar,Violet,Pink,13:00 to 14:00,1618
+Lajpat Nagar,Violet,Pink,14:00 to 15:00,1640
+Lajpat Nagar,Violet,Pink,15:00 to 16:00,1611
+Lajpat Nagar,Violet,Pink,16:00 to 17:00,1791
+Lajpat Nagar,Violet,Pink,17:00 to 18:00,2691
+Lajpat Nagar,Violet,Pink,18:00 to 19:00,3790
+Lajpat Nagar,Violet,Pink,19:00 to 20:00,2443
+Lajpat Nagar,Violet,Pink,20:00 to 21:00,1246
+Lajpat Nagar,Violet,Pink,21:00 to 22:00,620
+Lajpat Nagar,Violet,Pink,22:00 to 23:00,295
+Lajpat Nagar,Violet,Pink,23:00 to 00:00,48
+Kashmere Gate,Violet,Red,05:00 to 06:00,58
+Kashmere Gate,Violet,Red,06:00 to 07:00,333
+Kashmere Gate,Violet,Red,07:00 to 08:00,868
+Kashmere Gate,Violet,Red,08:00 to 09:00,1689
+Kashmere Gate,Violet,Red,09:00 to 10:00,1953
+Kashmere Gate,Violet,Red,10:00 to 11:00,1369
+Kashmere Gate,Violet,Red,11:00 to 12:00,1401
+Kashmere Gate,Violet,Red,12:00 to 13:00,1796
+Kashmere Gate,Violet,Red,13:00 to 14:00,2186
+Kashmere Gate,Violet,Red,14:00 to 15:00,2636
+Kashmere Gate,Violet,Red,15:00 to 16:00,2859
+Kashmere Gate,Violet,Red,16:00 to 17:00,3524
+Kashmere Gate,Violet,Red,17:00 to 18:00,5770
+Kashmere Gate,Violet,Red,18:00 to 19:00,7802
+Kashmere Gate,Violet,Red,19:00 to 20:00,5484
+Kashmere Gate,Violet,Red,20:00 to 21:00,3141
+Kashmere Gate,Violet,Red,21:00 to 22:00,1507
+Kashmere Gate,Violet,Red,22:00 to 23:00,578
+Kashmere Gate,Violet,Red,23:00 to 00:00,75
+Kashmere Gate,Violet,Yellow,05:00 to 06:00,9
+Kashmere Gate,Violet,Yellow,06:00 to 07:00,36
+Kashmere Gate,Violet,Yellow,07:00 to 08:00,71
+Kashmere Gate,Violet,Yellow,08:00 to 09:00,127
+Kashmere Gate,Violet,Yellow,09:00 to 10:00,155
+Kashmere Gate,Violet,Yellow,10:00 to 11:00,184
+Kashmere Gate,Violet,Yellow,11:00 to 12:00,278
+Kashmere Gate,Violet,Yellow,12:00 to 13:00,403
+Kashmere Gate,Violet,Yellow,13:00 to 14:00,511
+Kashmere Gate,Violet,Yellow,14:00 to 15:00,675
+Kashmere Gate,Violet,Yellow,15:00 to 16:00,738
+Kashmere Gate,Violet,Yellow,16:00 to 17:00,889
+Kashmere Gate,Violet,Yellow,17:00 to 18:00,1276
+Kashmere Gate,Violet,Yellow,18:00 to 19:00,1385
+Kashmere Gate,Violet,Yellow,19:00 to 20:00,953
+Kashmere Gate,Violet,Yellow,20:00 to 21:00,661
+Kashmere Gate,Violet,Yellow,21:00 to 22:00,330
+Kashmere Gate,Violet,Yellow,22:00 to 23:00,131
+Kashmere Gate,Violet,Yellow,23:00 to 00:00,17
+Dilli Haat - INA,Yellow,Pink,05:00 to 06:00,193
+Dilli Haat - INA,Yellow,Pink,06:00 to 07:00,579
+Dilli Haat - INA,Yellow,Pink,07:00 to 08:00,1412
+Dilli Haat - INA,Yellow,Pink,08:00 to 09:00,3015
+Dilli Haat - INA,Yellow,Pink,09:00 to 10:00,3710
+Dilli Haat - INA,Yellow,Pink,10:00 to 11:00,2808
+Dilli Haat - INA,Yellow,Pink,11:00 to 12:00,2474
+Dilli Haat - INA,Yellow,Pink,12:00 to 13:00,2720
+Dilli Haat - INA,Yellow,Pink,13:00 to 14:00,2895
+Dilli Haat - INA,Yellow,Pink,14:00 to 15:00,2949
+Dilli Haat - INA,Yellow,Pink,15:00 to 16:00,2824
+Dilli Haat - INA,Yellow,Pink,16:00 to 17:00,3084
+Dilli Haat - INA,Yellow,Pink,17:00 to 18:00,4344
+Dilli Haat - INA,Yellow,Pink,18:00 to 19:00,5194
+Dilli Haat - INA,Yellow,Pink,19:00 to 20:00,4113
+Dilli Haat - INA,Yellow,Pink,20:00 to 21:00,2219
+Dilli Haat - INA,Yellow,Pink,21:00 to 22:00,1140
+Dilli Haat - INA,Yellow,Pink,22:00 to 23:00,584
+Dilli Haat - INA,Yellow,Pink,23:00 to 00:00,106
+Azadpur,Yellow,Pink,05:00 to 06:00,36
+Azadpur,Yellow,Pink,06:00 to 07:00,267
+Azadpur,Yellow,Pink,07:00 to 08:00,765
+Azadpur,Yellow,Pink,08:00 to 09:00,1613
+Azadpur,Yellow,Pink,09:00 to 10:00,1670
+Azadpur,Yellow,Pink,10:00 to 11:00,1115
+Azadpur,Yellow,Pink,11:00 to 12:00,874
+Azadpur,Yellow,Pink,12:00 to 13:00,919
+Azadpur,Yellow,Pink,13:00 to 14:00,1003
+Azadpur,Yellow,Pink,14:00 to 15:00,1017
+Azadpur,Yellow,Pink,15:00 to 16:00,1023
+Azadpur,Yellow,Pink,16:00 to 17:00,1105
+Azadpur,Yellow,Pink,17:00 to 18:00,1500
+Azadpur,Yellow,Pink,18:00 to 19:00,1654
+Azadpur,Yellow,Pink,19:00 to 20:00,1350
+Azadpur,Yellow,Pink,20:00 to 21:00,837
+Azadpur,Yellow,Pink,21:00 to 22:00,451
+Azadpur,Yellow,Pink,22:00 to 23:00,190
+Azadpur,Yellow,Pink,23:00 to 00:00,23
+Central Secretariat,Yellow,Violet,05:00 to 06:00,126
+Central Secretariat,Yellow,Violet,06:00 to 07:00,570
+Central Secretariat,Yellow,Violet,07:00 to 08:00,1454
+Central Secretariat,Yellow,Violet,08:00 to 09:00,3217
+Central Secretariat,Yellow,Violet,09:00 to 10:00,3691
+Central Secretariat,Yellow,Violet,10:00 to 11:00,2513
+Central Secretariat,Yellow,Violet,11:00 to 12:00,1858
+Central Secretariat,Yellow,Violet,12:00 to 13:00,1839
+Central Secretariat,Yellow,Violet,13:00 to 14:00,1877
+Central Secretariat,Yellow,Violet,14:00 to 15:00,1902
+Central Secretariat,Yellow,Violet,15:00 to 16:00,1869
+Central Secretariat,Yellow,Violet,16:00 to 17:00,1993
+Central Secretariat,Yellow,Violet,17:00 to 18:00,2515
+Central Secretariat,Yellow,Violet,18:00 to 19:00,2446
+Central Secretariat,Yellow,Violet,19:00 to 20:00,1937
+Central Secretariat,Yellow,Violet,20:00 to 21:00,1312
+Central Secretariat,Yellow,Violet,21:00 to 22:00,769
+Central Secretariat,Yellow,Violet,22:00 to 23:00,434
+Central Secretariat,Yellow,Violet,23:00 to 00:00,98
+Central Secretariat,Yellow,Violet,00:00 to 01:00,1
+Kashmere Gate,Yellow,Red,05:00 to 06:00,403
+Kashmere Gate,Yellow,Red,06:00 to 07:00,1285
+Kashmere Gate,Yellow,Red,07:00 to 08:00,2317
+Kashmere Gate,Yellow,Red,08:00 to 09:00,3723
+Kashmere Gate,Yellow,Red,09:00 to 10:00,4074
+Kashmere Gate,Yellow,Red,10:00 to 11:00,3287
+Kashmere Gate,Yellow,Red,11:00 to 12:00,3471
+Kashmere Gate,Yellow,Red,12:00 to 13:00,4289
+Kashmere Gate,Yellow,Red,13:00 to 14:00,4998
+Kashmere Gate,Yellow,Red,14:00 to 15:00,5753
+Kashmere Gate,Yellow,Red,15:00 to 16:00,6313
+Kashmere Gate,Yellow,Red,16:00 to 17:00,7754
+Kashmere Gate,Yellow,Red,17:00 to 18:00,12079
+Kashmere Gate,Yellow,Red,18:00 to 19:00,15500
+Kashmere Gate,Yellow,Red,19:00 to 20:00,13657
+Kashmere Gate,Yellow,Red,20:00 to 21:00,8797
+Kashmere Gate,Yellow,Red,21:00 to 22:00,4597
+Kashmere Gate,Yellow,Red,22:00 to 23:00,2038
+Kashmere Gate,Yellow,Red,23:00 to 00:00,395
+Kashmere Gate,Yellow,Red,00:00 to 01:00,1
+Kashmere Gate,Yellow,Violet,05:00 to 06:00,17
+Kashmere Gate,Yellow,Violet,06:00 to 07:00,126
+Kashmere Gate,Yellow,Violet,07:00 to 08:00,368
+Kashmere Gate,Yellow,Violet,08:00 to 09:00,879
+Kashmere Gate,Yellow,Violet,09:00 to 10:00,1030
+Kashmere Gate,Yellow,Violet,10:00 to 11:00,810
+Kashmere Gate,Yellow,Violet,11:00 to 12:00,683
+Kashmere Gate,Yellow,Violet,12:00 to 13:00,650
+Kashmere Gate,Yellow,Violet,13:00 to 14:00,596
+Kashmere Gate,Yellow,Violet,14:00 to 15:00,527
+Kashmere Gate,Yellow,Violet,15:00 to 16:00,455
+Kashmere Gate,Yellow,Violet,16:00 to 17:00,392
+Kashmere Gate,Yellow,Violet,17:00 to 18:00,330
+Kashmere Gate,Yellow,Violet,18:00 to 19:00,239
+Kashmere Gate,Yellow,Violet,19:00 to 20:00,156
+Kashmere Gate,Yellow,Violet,20:00 to 21:00,101
+Kashmere Gate,Yellow,Violet,21:00 to 22:00,61
+Kashmere Gate,Yellow,Violet,22:00 to 23:00,32
+Kashmere Gate,Yellow,Violet,23:00 to 00:00,5
+New Delhi,Yellow,Orange/Airport,05:00 to 06:00,64
+New Delhi,Yellow,Orange/Airport,06:00 to 07:00,190
+New Delhi,Yellow,Orange/Airport,07:00 to 08:00,268
+New Delhi,Yellow,Orange/Airport,08:00 to 09:00,442
+New Delhi,Yellow,Orange/Airport,09:00 to 10:00,444
+New Delhi,Yellow,Orange/Airport,10:00 to 11:00,269
+New Delhi,Yellow,Orange/Airport,11:00 to 12:00,215
+New Delhi,Yellow,Orange/Airport,12:00 to 13:00,225
+New Delhi,Yellow,Orange/Airport,13:00 to 14:00,222
+New Delhi,Yellow,Orange/Airport,14:00 to 15:00,203
+New Delhi,Yellow,Orange/Airport,15:00 to 16:00,207
+New Delhi,Yellow,Orange/Airport,16:00 to 17:00,241
+New Delhi,Yellow,Orange/Airport,17:00 to 18:00,347
+New Delhi,Yellow,Orange/Airport,18:00 to 19:00,367
+New Delhi,Yellow,Orange/Airport,19:00 to 20:00,277
+New Delhi,Yellow,Orange/Airport,20:00 to 21:00,175
+New Delhi,Yellow,Orange/Airport,21:00 to 22:00,98
+New Delhi,Yellow,Orange/Airport,22:00 to 23:00,40
+New Delhi,Yellow,Orange/Airport,23:00 to 00:00,7
+Hauz Khas,Yellow,Magenta,05:00 to 06:00,252
+Hauz Khas,Yellow,Magenta,06:00 to 07:00,1068
+Hauz Khas,Yellow,Magenta,07:00 to 08:00,2754
+Hauz Khas,Yellow,Magenta,08:00 to 09:00,5723
+Hauz Khas,Yellow,Magenta,09:00 to 10:00,6468
+Hauz Khas,Yellow,Magenta,10:00 to 11:00,4301
+Hauz Khas,Yellow,Magenta,11:00 to 12:00,3240
+Hauz Khas,Yellow,Magenta,12:00 to 13:00,3238
+Hauz Khas,Yellow,Magenta,13:00 to 14:00,3427
+Hauz Khas,Yellow,Magenta,14:00 to 15:00,3812
+Hauz Khas,Yellow,Magenta,15:00 to 16:00,4027
+Hauz Khas,Yellow,Magenta,16:00 to 17:00,5111
+Hauz Khas,Yellow,Magenta,17:00 to 18:00,8640
+Hauz Khas,Yellow,Magenta,18:00 to 19:00,12166
+Hauz Khas,Yellow,Magenta,19:00 to 20:00,10807
+Hauz Khas,Yellow,Magenta,20:00 to 21:00,5971
+Hauz Khas,Yellow,Magenta,21:00 to 22:00,2725
+Hauz Khas,Yellow,Magenta,22:00 to 23:00,1137
+Hauz Khas,Yellow,Magenta,23:00 to 00:00,170
+Hauz Khas,Yellow,Magenta,00:00 to 01:00,1
+Sikanderpur,Yellow,Rapid,05:00 to 06:00,41
+Sikanderpur,Yellow,Rapid,06:00 to 07:00,281
+Sikanderpur,Yellow,Rapid,07:00 to 08:00,1544
+Sikanderpur,Yellow,Rapid,08:00 to 09:00,4852
+Sikanderpur,Yellow,Rapid,09:00 to 10:00,6024
+Sikanderpur,Yellow,Rapid,10:00 to 11:00,3628
+Sikanderpur,Yellow,Rapid,11:00 to 12:00,1832
+Sikanderpur,Yellow,Rapid,12:00 to 13:00,1109
+Sikanderpur,Yellow,Rapid,13:00 to 14:00,789
+Sikanderpur,Yellow,Rapid,14:00 to 15:00,687
+Sikanderpur,Yellow,Rapid,15:00 to 16:00,633
+Sikanderpur,Yellow,Rapid,16:00 to 17:00,687
+Sikanderpur,Yellow,Rapid,17:00 to 18:00,1041
+Sikanderpur,Yellow,Rapid,18:00 to 19:00,1282
+Sikanderpur,Yellow,Rapid,19:00 to 20:00,926
+Sikanderpur,Yellow,Rapid,20:00 to 21:00,515
+Sikanderpur,Yellow,Rapid,21:00 to 22:00,243
+Sikanderpur,Yellow,Rapid,22:00 to 23:00,74
+Rajiv Chowk,Yellow,Blue,05:00 to 06:00,932
+Rajiv Chowk,Yellow,Blue,06:00 to 07:00,2821
+Rajiv Chowk,Yellow,Blue,07:00 to 08:00,5318
+Rajiv Chowk,Yellow,Blue,08:00 to 09:00,9889
+Rajiv Chowk,Yellow,Blue,09:00 to 10:00,11337
+Rajiv Chowk,Yellow,Blue,10:00 to 11:00,8806
+Rajiv Chowk,Yellow,Blue,11:00 to 12:00,6998
+Rajiv Chowk,Yellow,Blue,12:00 to 13:00,6964
+Rajiv Chowk,Yellow,Blue,13:00 to 14:00,7283
+Rajiv Chowk,Yellow,Blue,14:00 to 15:00,7536
+Rajiv Chowk,Yellow,Blue,15:00 to 16:00,7679
+Rajiv Chowk,Yellow,Blue,16:00 to 17:00,9294
+Rajiv Chowk,Yellow,Blue,17:00 to 18:00,14448
+Rajiv Chowk,Yellow,Blue,18:00 to 19:00,15966
+Rajiv Chowk,Yellow,Blue,19:00 to 20:00,12932
+Rajiv Chowk,Yellow,Blue,20:00 to 21:00,8054
+Rajiv Chowk,Yellow,Blue,21:00 to 22:00,4221
+Rajiv Chowk,Yellow,Blue,22:00 to 23:00,2137
+Rajiv Chowk,Yellow,Blue,23:00 to 00:00,425
+Rajiv Chowk,Yellow,Blue,00:00 to 01:00,1

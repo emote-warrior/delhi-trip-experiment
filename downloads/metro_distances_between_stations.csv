@@ -1,0 +1,276 @@
+﻿line,from_station,to_station,km_in_timetable,km_along_track
+Yellow,Adarsh Nagar,Jahangirpuri,7.25,1.25
+Yellow,Adarsh Nagar,Azadpur,4.22,1.44
+Green,Mundka Industrial Area (M.I.A),Mundka,3.76,1.3
+Green,Mundka Industrial Area (M.I.A),Ghevra Metro station,0.4,2.08
+Blue,Rajendra Place,Patel Nagar,2.44,0.98
+Pink,Bhikaji Cama Place,Sarojini Nagar,0.0,1.38
+Pink,Dilli Haat - INA,Sarojini Nagar,2.19,1.13
+Yellow,Haiderpur Badli Mor,Rohini Sector 18-19,2.78,1.9
+Violet,Escorts Mujesar,Bata Chowk,2.39,1.76
+Blue,Rajendra Place,Karol Bagh,0.37,1.0
+Violet,Raja Nahar Singh,Sant Surdas (Sihi),2.24,1.64
+Violet,Bata Chowk,Neelam Chowk Ajronda,1.89,1.3
+Violet,Sarai,NHPC Chowk,1.73,2.27
+Violet,Mewala Maharajpur,NHPC Chowk,1.56,1.02
+Pink,Sarai Kale Khan - Nizamuddin,Mayur Vihar-I,4.01,4.46
+Pink,Sarai Kale Khan - Nizamuddin,Ashram,1.49,1.92
+Pink,Lajpat Nagar,South Extension,1.27,1.68
+Pink,Lajpat Nagar,Vinobapuri,1.76,1.39
+Pink,East Vinod Nagar - Mayur Vihar-II,Mandawali - West Vinod Nagar,0.91,0.55
+Pink,Azadpur,Majlis Park,1.89,2.24
+Yellow,Saket,Qutab Minar,1.6,1.94
+Gray,Dhansa Bus Stand,Najafgarh,1.09,0.76
+Yellow,Vishwavidyalaya,Guru Tegh Bahadur Nagar,0.65,0.96
+Blue,Noida Sec-59,Noida Sec-61,1.28,0.98
+Violet,Sector-28,Badkal Mor,2.03,1.73
+Yellow,Rohini Sector 18-19,Samaypur Badli,1.11,0.83
+Blue,Noida Sec-62,Noida Sec-59,0.88,1.16
+Pink,Karkarduma Court,Karkarduma,1.04,1.31
+Violet,Jawahar Lal Nehru Stadium,Jangpura,1.06,0.79
+Green,Ghevra Metro station,Tikri Kalan,1.61,1.86
+Red,Mansrover park,Shahdara,1.39,1.14
+Violet,Jawahar Lal Nehru Stadium,Khan Market,1.39,1.64
+Pink,Karkarduma Court,Krishna Nagar,1.06,0.82
+Yellow,Chawri Bazar,Chandni Chowk,0.83,1.07
+Blue,Tagore Garden,Subash Nagar,1.07,0.83
+Pink,Ashram,Vinobapuri,1.43,1.19
+Red,Welcome,Shahdara,0.94,1.18
+Blue,Tilak Nagar,Subash Nagar,0.73,0.97
+Yellow,Saket,Malviya Nagar,1.08,0.85
+Green,Mundka,Rajdhani Park,1.53,1.3
+Blue,Uttam Nagar East,Janak Puri West,1.57,1.34
+Yellow,Kashmere Gate,Chandni Chowk,1.32,1.09
+Violet,Sector-28,Mewala Maharajpur,0.92,1.15
+Green,Udyog Nagar,Peera Garhi,1.37,1.15
+Green,Maharaja Surajmal Stadium,Udyog Nagar,0.46,0.68
+Blue,Uttam Nagar West,Uttam Nagar East,0.79,1.01
+Violet,Janpath,Mandi House,1.51,1.72
+Violet,Central Secretariat,Janpath,1.48,1.27
+Red,Shastri Nagar,Pratap Nagar,1.52,1.73
+Airport Express (Orange),New Delhi,Shivaji Stadium,2.13,1.92
+Blue,Anand Vihar,Kaushambi,0.65,0.86
+Blue,Jhandewalan,RK Ashram Marg,0.84,1.04
+Blue,Vaishali,Kaushambi,1.82,1.62
+Green,Paschim Vihar (East),Madipur,0.5,0.7
+Pink,Azadpur,Shalimar Bagh,1.53,1.73
+Blue,Rajiv Chowk,RK Ashram Marg,1.49,1.29
+Airport Express (Orange),Dhaula Kuan,Shivaji Stadium,6.52,6.71
+Red,Pratap Nagar,Pul Bangash,1.05,0.86
+Green,Madipur,Shivaji Park,1.08,0.89
+Blue,Ramesh Nagar,Moti Nagar,1.03,1.22
+Blue,Kirti Nagar,Moti Nagar,0.75,0.93
+Yellow,Jahangirpuri,Haiderpur Badli Mor,1.51,1.69
+Violet,Delhi Gate,Jama Masjid,1.12,1.3
+Violet,Old Faridabad,Neelam Chowk Ajronda,1.29,1.47
+Red,Major Mohit Sharma Rajender Nagar,Shyam Park,1.07,1.25
+Violet,Kailash Colony,Nehru Place,1.23,1.07
+Violet,Kailash Colony,Moolchand,1.22,1.38
+Pink,Mayur Vihar Pocket 1,Mayur Vihar-I,0.76,0.61
+Yellow,Green Park,AIIMS,0.94,0.79
+Violet,ITO,Delhi Gate,1.38,1.23
+Green,Kirti Nagar,Satguru Ram Singh Marg,1.14,0.99
+Airport Express (Orange),IGI Airport,Delhi Aerocity,3.29,3.44
+Violet,Old Faridabad,Badkal Mor,1.18,1.32
+Red,Rithala,Rohini West,1.2,1.06
+Pink,Mayur Vihar Pocket 1,Trilokpuri Sanjay Lake,1.59,1.72
+Blue,Laxmi Nagar,Nirman Vihar,1.38,1.26
+Blue,Mayur Vihar-I,Akshardham,1.84,1.96
+Yellow,Jorbagh,Dilli Haat - INA,1.38,1.49
+Gray,Nangli,Dwarka,1.65,1.76
+Blue,Nirman Vihar,Preet Vihar,0.87,0.98
+Rapid,Phase-I (Rapid Metro),Sector 42-43 (Rapid Metro),1.54,1.65
+Violet,Kashmere Gate,Lal Quila,1.57,1.47
+Red,Kanhaiya Nagar,Inderlok,1.24,1.14
+Red,Raj Bagh,Major Mohit Sharma Rajender Nagar,1.24,1.14
+Yellow,Hauz Khas,Green Park,1.76,1.86
+Yellow,Guru Tegh Bahadur Nagar,Model Town,1.37,1.27
+Yellow,New Delhi,Chawri Bazar,0.74,0.84
+Red,Kohat Enclave,Netaji Subash Place,1.27,1.36
+Yellow,New Delhi,Rajiv Chowk,1.24,1.15
+Magenta,Hauz Khas,IIT,1.27,1.35
+Red,Netaji Subash Place,Keshav Puram,1.48,1.4
+Red,Hindon River,Shaheed Sthal (New Bus Adda),0.92,1.0
+Violet,Jasola-Apollo,Sarita Vihar,1.09,1.17
+Pink,Karkarduma,Anand Vihar,1.05,1.13
+Yellow,MG Road,IFFCO Chowk,1.38,1.45
+Blue,Golf Course,Noida City Centre,1.26,1.33
+Magenta,RK Puram,IIT,1.01,0.94
+Magenta,Sadar Bazar Contonment,Terminal 1- IGI Airport,2.09,2.02
+Pink,Gokulpuri,Maujpur - Babarpur,1.31,1.38
+Magenta,Shankar Vihar,Terminal 1- IGI Airport,2.08,2.15
+Violet,Harkesh Nagar Okhla,Jasola-Apollo,1.13,1.06
+Violet,Badarpur Border,Sarai,1.74,1.8
+Yellow,Central Secretariat,Patel Chowk,0.83,0.89
+Blue,Golf Course,Botanical Garden,1.47,1.41
+Violet,ITO,Mandi House,0.81,0.75
+Blue,Dwarka Sector - 8,Dwarka Sector - 9,0.95,1.01
+Magenta,Greater Kailash,Chirag Delhi,0.83,0.89
+Pink,Rajouri Garden,ESI Basai Darapur,1.1,1.04
+Magenta,Okhla NSIC,Kalkaji Mandir,0.79,0.85
+Blue,Barakhamba,Mandi House,1.04,1.09
+Blue,Noida Sec -15,Noida Sec -16,0.97,1.02
+Blue,Mayur Vihar Ext,New Ashok Nagar,1.02,0.97
+Blue,Indraprastha,Yamuna Bank,1.85,1.8
+Magenta,Dabri Mor - Janakpuri South,Dashrath Puri,1.58,1.53
+Magenta,Janak Puri West,Dabri Mor - Janakpuri South,1.7,1.75
+Magenta,Dashrath Puri,Palam,1.49,1.54
+Red,Keshav Puram,Kanhaiya Nagar,0.73,0.78
+Yellow,Sikanderpur,MG Road,1.3,1.25
+Aqua,Noida Sector 50,Noida Sector 51,1.3,1.25
+Pink,Welcome,East Azad Nagar,1.19,1.14
+Pink,South Extension,Dilli Haat - INA,1.31,1.26
+Blue,Supreme Court,Indraprastha,0.79,0.84
+Pink,East Azad Nagar,Krishna Nagar,0.93,0.98
+Blue,Mayur Vihar-I,Mayur Vihar Ext,1.17,1.12
+Magenta,Hauz Khas,Panchsheel Park,1.41,1.36
+Magenta,Vasant Vihar,Shankar Vihar,2.07,2.02
+Rapid,Belvedere Towers (Rapid Metro),Phase 2 (Rapid Metro),0.64,0.68
+Violet,Jama Masjid,Lal Quila,0.87,0.83
+Yellow,Kashmere Gate,Civil Lines,1.09,1.05
+Blue,Mandi House,Supreme Court,0.89,0.85
+Yellow,Rajiv Chowk,Patel Chowk,1.22,1.18
+Magenta,Vasant Vihar,Munirka,1.33,1.37
+Magenta,Sukhdev Vihar,Jamia Millia Islamia,1.23,1.19
+Pink,Netaji Subash Place,Shakurpur,1.18,1.14
+Rapid,Moulsari Avenue (Rapid Metro),Cyber City (Rapid Metro),0.68,0.64
+Blue,Dwarka Sector - 14,Dwarka Sector - 13,0.94,0.9
+Blue,Noida Sec-61,Noida Sec-52,1.35,1.39
+Blue,Noida Sec -18,Noida Sec -16,1.15,1.11
+Pink,Delhi Cantt.,Naraina Vihar,1.88,1.84
+Magenta,Sadar Bazar Contonment,Palam,3.09,3.12
+Aqua,Noida Sector 137,Noida Sector 142,1.69,1.66
+Red,Rohini West,Rohini East,1.28,1.25
+Violet,Tughlakabad Station,Badarpur Border,1.03,1.06
+Pink,Netaji Subash Place,Shalimar Bagh,1.43,1.46
+Pink,Johri Enclave,Gokulpuri,1.29,1.26
+Magenta,Chirag Delhi,Panchsheel Park,0.91,0.88
+Red,Mohan Nagar,Arthala,0.8,0.77
+Rapid,Phase 2 (Rapid Metro),Sikanderpur (Rapid Metro),0.89,0.92
+Aqua,Noida Sector 142,Noida Sector 143,1.07,1.1
+Violet,Lajpat Nagar,Jangpura,1.48,1.45
+Yellow,Model Town,Azadpur,1.42,1.45
+Yellow,Udyog Bhawan,Central Secretariat,0.53,0.5
+Blue,Dwarka Sector - 21,Dwarka Sector - 8,1.72,1.75
+Blue,Dwarka Sector - 13,Dwarka Sector - 12,0.88,0.91
+Violet,Lajpat Nagar,Moolchand,0.73,0.7
+Violet,Govind Puri,Harkesh Nagar Okhla,1.46,1.49
+Green,Tikri Kalan,Tikri Border,1.29,1.32
+Green,Ashok Park Main,Satguru Ram Singh Marg,2.0,1.97
+Magenta,Okhla Vihar,Jasola Vihar Shaheen Bagh,1.84,1.81
+Rapid,Sikanderpur (Rapid Metro),Sikanderpur,0.0,0.03
+Pink,Johri Enclave,Shiv Vihar,0.96,0.93
+Yellow,AIIMS,Dilli Haat - INA,0.79,0.82
+Blue,Noida City Centre,Noida Sec-34,0.93,0.96
+Red,Tis Hazari,Kashmere Gate,1.15,1.12
+Aqua,Noida Sector 147,Noida Sector 148,1.62,1.65
+Magenta,Jasola Vihar Shaheen Bagh,Kalindi Kunj,2.0,2.03
+Aqua,Knowledge Park,Noida Sector 148,2.99,2.97
+Aqua,Noida Sector 146,Noida Sector 145,1.7,1.72
+Red,Kashmere Gate,Shastri Park,2.35,2.37
+Red,Seelam Pur,Welcome,1.07,1.05
+Red,Inderlok,Shastri Nagar,1.21,1.19
+Aqua,Depot Station,GNIDA Office,0.88,0.86
+Pink,Anand Vihar,IP Extension,2.13,2.15
+Violet,Govind Puri,Kalkaji Mandir,0.78,0.8
+Violet,Mohan Estate,Sarita Vihar,1.17,1.19
+Aqua,NSEZ,Noida Sector 83,1.19,1.17
+Aqua,Noida Sector 76,Noida Sector 101,1.16,1.18
+Aqua,Noida Sector 101,Noida Sector 81,0.9,0.92
+Magenta,Sukhdev Vihar,Okhla NSIC,1.15,1.17
+Magenta,Nehru Enclave,Greater Kailash,1.36,1.34
+Magenta,Okhla Bird Sanctuary,Kalindi Kunj,1.59,1.57
+Pink,IP Extension,Mandawali - West Vinod Nagar,1.35,1.37
+Gray,Najafgarh,Nangli,2.43,2.45
+Pink,East Vinod Nagar - Mayur Vihar-II,Trilokpuri Sanjay Lake,1.02,1.0
+Yellow,Arjan Garh,Ghitorni,2.74,2.72
+Rapid,Sector 53-54 (Rapid Metro),Sector 54 Chowk (Rapid Metro),1.54,1.56
+Pink,Mayapuri,Rajouri Garden,1.49,1.51
+Pink,ESI Basai Darapur,Punjabi Bagh West,2.05,2.03
+Red,Shaheed Nagar,Raj Bagh,1.27,1.25
+Aqua,GNIDA Office,Delta 1,1.26,1.28
+Blue,Karkarduma,Anand Vihar,1.15,1.17
+Green,Bahadurgarh City,Brigadier Hoshiyar Singh,1.78,1.76
+Green,Pandit Shree Ram Sharma,Bahadurgarh City,1.54,1.56
+Green,Ashok Park Main,Inderlok,1.6,1.62
+Blue,Dwarka Sector - 10,Dwarka Sector - 11,0.99,0.97
+Blue,Dwarka Sector - 14,Dwarka,1.55,1.53
+Green,Paschim Vihar (West),Peera Garhi,0.94,0.96
+Blue,Rajouri Garden,Ramesh Nagar,0.97,0.95
+Blue,Rajiv Chowk,Barakhamba,0.61,0.63
+Magenta,Jamia Millia Islamia,Okhla Vihar,0.94,0.96
+Blue,Noida Sec-34,Noida Sec-52,1.19,1.17
+Blue,Noida Sec-62,Noida Electronic City,1.27,1.29
+Blue,Akshardham,Yamuna Bank,1.55,1.53
+Blue,Noida Sec -15,New Ashok Nagar,1.23,1.25
+Blue,Janak Puri West,Janak Puri East,0.93,0.95
+Airport Express (Orange),Dhaula Kuan,Delhi Aerocity,6.94,6.93
+Yellow,Gurudronacharya,Arjan Garh,2.48,2.49
+Violet,Mohan Estate,Tughlakabad Station,2.05,2.06
+Rapid,Sector 42-43 (Rapid Metro),Sector 53-54 (Rapid Metro),1.27,1.26
+Magenta,RK Puram,Munirka,1.34,1.35
+Pink,Naraina Vihar,Mayapuri,1.59,1.6
+Rapid,Phase 3 (Rapid Metro),Moulsari Avenue (Rapid Metro),0.95,0.94
+Green,Pandit Shree Ram Sharma,Tikri Border,1.27,1.26
+Green,Shivaji Park,Punjabi Bagh,1.77,1.76
+Green,Nangloi Railway Station,Nangloi,0.83,0.84
+Blue,Shadipur,Patel Nagar,1.29,1.3
+Green,Paschim Vihar (West),Paschim Vihar (East),0.99,1.0
+Green,Nangloi,Maharaja Surajmal Stadium,0.91,0.9
+Blue,Tagore Garden,Rajouri Garden,1.14,1.15
+Blue,Tilak Nagar,Janak Puri East,1.03,1.02
+Yellow,Sultanpur,Ghitorni,1.33,1.34
+Yellow,Chhattarpur,Sultanpur,1.58,1.59
+Yellow,Udyog Bhawan,Lok Kalyan Marg,1.58,1.57
+Blue,Uttam Nagar West,Nawada,1.05,1.06
+Blue,Laxmi Nagar,Yamuna Bank,1.17,1.18
+Blue,Dwarka Sector - 10,Dwarka Sector - 9,1.09,1.1
+Yellow,Vidhan Sabha,Civil Lines,1.28,1.27
+Yellow,Vishwavidyalaya,Vidhan Sabha,1.17,1.18
+Yellow,Qutab Minar,Chhattarpur,1.31,1.3
+Aqua,Alpha 1,Delta 1,1.52,1.51
+Red,Dilshad Garden,Jhilmil,0.89,0.9
+Red,Kohat Enclave,Pitampura,0.99,0.98
+Red,Pitampura,Rohini East,0.83,0.84
+Magenta,Okhla Bird Sanctuary,Botanical Garden,2.0,1.99
+Aqua,Noida Sector 50,Noida Sector 76,1.01,1.02
+Aqua,Noida Sector 143,Noida Sector 144,1.37,1.36
+Yellow,Hauz Khas,Malviya Nagar,1.72,1.71
+Rapid,Cyber City (Rapid Metro),Belvedere Towers (Rapid Metro),0.83,0.82
+Aqua,Noida Sector 137,Noida Sector 83,1.47,1.46
+Red,Pul Bangash,Tis Hazari,0.94,0.95
+Red,Shastri Park,Seelam Pur,1.75,1.74
+Red,Shyam Park,Mohan Nagar,1.31,1.3
+Red,Dilshad Garden,Shaheed Nagar,1.22,1.21
+Pink,Maujpur - Babarpur,Jafrabad,1.12,1.11
+Violet,Sant Surdas (Sihi),Escorts Mujesar,1.74,1.73
+Aqua,Noida Sector 147,Noida Sector 146,1.51,1.5
+Pink,Welcome,Jafrabad,1.97,1.96
+Pink,Shakurpur,Punjabi Bagh West,1.84,1.85
+Airport Express (Orange),IGI Airport,Dwarka Sector - 21,3.11,3.1
+Violet,Central Secretariat,Khan Market,2.27,2.28
+Pink,Bhikaji Cama Place,Sir Vishweshwaraiah Moti Bagh,1.64,1.64
+Pink,Sir Vishweshwaraiah Moti Bagh,Durgabai Deshmukh South Campus,1.35,1.35
+Magenta,Kalkaji Mandir,Nehru Enclave,0.83,0.83
+Pink,Durgabai Deshmukh South Campus,Delhi Cantt.,3.79,3.79
+Blue,Shadipur,Kirti Nagar,0.88,0.88
+Blue,Jhandewalan,Karol Bagh,1.15,1.15
+Blue,Botanical Garden,Noida Sec -18,1.12,1.12
+Yellow,Lok Kalyan Marg,Jorbagh,1.14,1.14
+Yellow,Gurudronacharya,Sikanderpur,0.91,0.91
+Rapid,Sikanderpur,Phase-I (Rapid Metro),1.01,1.01
+Rapid,Sector 54 Chowk (Rapid Metro),Sector 55-56 (Rapid Metro),1.07,1.07
+Aqua,NSEZ,Noida Sector 81,1.99,1.99
+Green,Rajdhani Park,Nangloi Railway Station,1.2,1.2
+Green,Punjabi Bagh,Ashok Park Main,0.91,0.91
+Yellow,IFFCO Chowk,Huda City Centre,1.49,1.49
+Blue,Dwarka Sector - 11,Dwarka Sector - 12,1.07,1.07
+Blue,Dwarka,Dwarka Mor,1.34,1.34
+Blue,Nawada,Dwarka Mor,1.16,1.16
+Blue,Karkarduma,Preet Vihar,1.2,1.2
+Aqua,Pari Chowk,Alpha 1,1.12,1.12
+Red,Jhilmil,Mansrover park,1.1,1.1
+Aqua,Knowledge Park,Pari Chowk,1.06,1.06
+Violet,Kalkaji Mandir,Nehru Place,0.85,0.85
+Aqua,Noida Sector 144,Noida Sector 145,1.22,1.22
+Red,Arthala,Hindon River,1.49,1.49
