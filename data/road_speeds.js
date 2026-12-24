@@ -1,0 +1,2 @@
+/* Speed of cars in Delhi by hour of the day, in km/h: the middle of 24 driving routes, weekdays of November 2026. Worked out from travel times in traffic from Google Maps, collected every hour for this study. Used for cars and two-wheelers in Neighbourhood to neighbourhood. To take it out of the page, delete this file: cars then follow the speeds of the buses seen. */
+window.ROADSPD={"month":"2026-11","routes":24,"days":21,"rows":12072,"kmh":[35.2,38.8,40.1,41.1,42.3,42.5,39.6,34.5,28.8,25.4,21.6,21.6,19.9,19.3,18.8,18.5,17.6,16.9,13.7,14.5,17.0,20.5,25.9,29.4]};
