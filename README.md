@@ -24,22 +24,30 @@ Download this repository (Code, Download ZIP), unpack it and open `index.html`. 
 - `data/`: the data of the page, loaded section by section and day by day.
 - `downloads/`: tables as CSV and two map layers as GeoPackage. `00_tables-index.csv` says what a line of each table means, its dates and its source.
 - `lib/`: MapLibre GL JS 5.24.2, with its licence.
-- `assets/`: pictures of vehicles, modelled for this dashboard.
+- `assets/`: pictures of vehicles, modelled for this dashboard, and the logo of CBAS.
 
 ## Sources and licences
 
 | What | Source | Terms |
 |---|---|---|
 | Bus timetable, stops and routes; live bus positions | [Transport Stack](https://delhi.transportstack.in), Open Transit Data Delhi, Transport Department, Government of Delhi | Transport Stack licence 1.0, with credit. Only results worked out from the live positions are here, not the positions themselves. |
-| Metro timetable, gates, hourly entries and exits, trips between stations | Delhi Metro Rail Corporation, through Transport Stack | Same licence. The counts of passengers are given on request, so they are shown as maps, charts and estimates, not as tables. |
+| Metro timetable, gates, hourly entries and exits, trips between stations | Delhi Metro Rail Corporation, through Transport Stack | Same licence. The counts of passengers are given on request. |
 | Namo Bharat timetable | NCRTC, through Transport Stack | Same licence |
+| Opening dates of new sections | Prime Minister's Office and Business Standard, 22 February 2026; All India Radio News, 8 March 2026; Millennium Post, 13 April 2026 | News |
+| Covid dates in Metro ECG | National Herald, December 2021; Business Standard, 1 March 2022 | News |
 | Shared autos, e-rickshaws and Gramin Sewa | Survey by the Open Transit Data team, IIIT Delhi, January to April 2025, through Transport Stack | MIT licence |
 | Base map; metro tracks, stations and some gates; the line around New Delhi and Delhi Cantonment | © OpenStreetMap contributors, Overture Maps Foundation | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Buildings | OpenStreetMap, Microsoft and Google Open Buildings, through Overture Maps Foundation | ODbL 1.0 |
 | Walks, ways by road and road names | © TomTom, MultiNet, under the licence of the Centre for Science and Environment (CSE) | Only results worked out from the street data are here. |
 | People | [High Resolution Settlement Layer](https://registry.opendata.aws/dataforgood-fb-hrsl/), Meta and CIESIN, Columbia University, 2022. Source imagery © 2016 Maxar | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Neighbourhoods and the edge of Delhi | Geospatial Delhi Limited, through DataMeet and [Indian Admin Boundaries](https://github.com/ramSeraph/indian_admin_boundaries) | CC0 1.0 |
-| Fares | DTC fare chart 2020; metro fares of 25 August 2025; Delhi Gazette, 9 January 2023 (auto and taxi) | Published fares |
+| Neighbourhoods and the edge of Delhi | Geospatial Delhi Limited (localities and PIN code areas), through DataMeet and [Indian Admin Boundaries](https://github.com/ramSeraph/indian_admin_boundaries) | CC0 1.0 |
+| Ward names | State Election Commission, Delhi: [final list of the 250 wards of 2022](https://sec.delhi.gov.in/sites/default/files/SCERT/circulars-orders/wardwise_population_summary.pdf) | Published list. The map of the wards that was used to give each neighbourhood its ward does not say who drew it. |
+| Night light | Night-time light data: SDGSAT-1 Glimmer Imager, International Research Center of Big Data for Sustainable Development Goals (CBAS). Preview picture of 13 December 2026 | Maps made from it are shown with this credit and the logo of CBAS, as its team asks. |
+| Night audit of street light | Safetipin, [report on Delhi](https://safetipin.com/wp-content/uploads/2020/01/Delhi-Report-Print.pdf), ratings of about 2015 | The report states no terms. The ratings close to bus roads were read from its printed maps. They are all in `data/safetipin.js`. |
+| Access index | Method of Transport for London, Assessing transport connectivity in London (2015), adapted | Method only |
+| Fares | DTC fare chart 2020; metro fares of 25 August 2025; Airport Express fares as listed on metrogo.in and delhigpt.in, December 2026; Delhi Gazette, 9 January 2023 (auto and taxi); Motor Vehicle Aggregator Guidelines 2025 (cabs) | Published fares. The e-rickshaw fare is an assumption. |
+| Fuel, charging and parking | Delhi prices of petrol and diesel, 16 December 2026; Indraprastha Gas (CNG), 29 August 2026; Delhi Electricity Regulatory Commission; New Delhi Municipal Council | Published prices |
+| Roads closed to e-rickshaws | Transport Department, Government of Delhi, notification of 11 December 2014; Barapulla Road, 2021 | Published orders |
 | Average car speed | [TomTom Traffic Index](https://www.tomtom.com/traffic-index/city/new-delhi/), New Delhi, 2025 | Published figure |
 | Map drawing | MapLibre GL JS | BSD licence, in `lib/` |
 
